@@ -96,9 +96,9 @@ export default function Home() {
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Discover Your Career —{" "}
+            Find Your Path —{" "}
             <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-400 bg-clip-text text-transparent">
-              Play, Explore, Share
+              Explore, Try, Decide
             </span>
           </h2>
           <p className="text-lg text-indigo-200 mb-8 max-w-2xl mx-auto">
