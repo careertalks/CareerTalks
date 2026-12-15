@@ -133,6 +133,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== PREPARE mE (BETA) ===== */}
+      <section className="py-12 sm:py-14 bg-white">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
+            <div className="flex-1">
+              <span className="inline-block text-xs font-bold tracking-wide uppercase text-violet-700 bg-violet-100 rounded-full px-3 py-1 mb-3">
+                New · Invite-only beta
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
+                Prepare mE — talk it through
+              </h2>
+              <p className="text-gray-600">
+                A short, friendly voice conversation with an AI that asks about what you
+                enjoy and what you are good at, then gives you career ideas to explore.
+                Ten minutes, nothing saved. For ages 18 and above. We are testing it with
+                a small group first, so you will need an access code.
+              </p>
+            </div>
+            <a
+              href="https://prepare-me-pink.vercel.app"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-md hover:bg-indigo-700 transition-colors whitespace-nowrap"
+            >
+              Try Prepare mE (beta) →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ===== CAREER PATHS (TABBED) ===== */}
       <CareerPathsSection
         clusters={clusterOrder.map((clusterId) => ({
