@@ -133,7 +133,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== PREPARE mE (BETA) ===== */}
+      {/* ===== PM READINESS CHECK (BETA) ===== */}
       <section className="py-12 sm:py-14 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6">
           <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
@@ -142,22 +142,22 @@ export default function Home() {
                 New · Invite-only beta
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
-                Prepare mE — talk it through
+                PM Readiness Check
               </h2>
               <p className="text-gray-600">
-                A short, friendly voice conversation with an AI that asks about what you
-                enjoy and what you are good at, then gives you career ideas to explore.
-                Ten minutes, nothing saved. For ages 18 and above. We are testing it with
-                a small group first, so you will need an access code.
+                Could you pass a product manager interview today? Pick an app you know,
+                answer three questions out loud, and get a score out of 10. Three minutes.
+                For ages 18 and above. We are testing it with a small group first, so you
+                will need an access code.
               </p>
             </div>
             <a
-              href="https://prepare-me-pink.vercel.app"
+              href="https://prepare-me-pink.vercel.app/pm"
               target="_blank"
               rel="noopener"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-md hover:bg-indigo-700 transition-colors whitespace-nowrap"
             >
-              Try Prepare mE (beta) →
+              Take the PM check (beta) →
             </a>
           </div>
         </div>
