@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { CareerConfig, ClusterConfig } from "@/lib/career-config";
 
 interface CareerPathCardProps {
@@ -8,8 +7,8 @@ interface CareerPathCardProps {
 }
 
 export default function CareerPathCard({ career, cluster }: CareerPathCardProps) {
-  // Convention-based image path: /images/careers/{slug}.jpg
-  const imagePath = `/images/careers/${career.slug}.jpg`;
+  // No career photos yet, so the card shows its cluster gradient and icon.
+  // To add photos later, put them in /public/images/careers/{slug}.jpg and render them here.
 
   return (
     <Link
@@ -30,19 +29,6 @@ export default function CareerPathCard({ career, cluster }: CareerPathCardProps)
           <div className="absolute -top-4 -right-4 w-24 h-24 rounded-full bg-white/10" />
           <div className="absolute bottom-2 left-6 w-12 h-12 rounded-full bg-white/5" />
         </div>
-
-        {/* Actual image overlay (if it exists, loaded via next/image) */}
-        <Image
-          src={imagePath}
-          alt={career.title}
-          fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          onError={(e) => {
-            // Hide broken image to show gradient fallback
-            (e.target as HTMLImageElement).style.display = "none";
-          }}
-        />
 
         {/* Bottom gradient overlay for text readability */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />

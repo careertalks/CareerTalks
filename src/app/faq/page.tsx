@@ -15,7 +15,7 @@ const faqs = [
   {
     question: "Is everything really free? What's the catch?",
     answer:
-      "Yes, 100% free. No hidden costs, no premium tiers, no content behind paywalls. We believe career guidance is a right, not a privilege. We may ask for your email so we can send you weekly insights, but that's completely optional and never required to access any content. You can read every article, take the career quiz, and explore all 20 career paths without signing up for anything.",
+      "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. We may ask for your email so we can send you weekly insights, but that's completely optional and never required to access any content. You can read every article, take the career quiz, and explore all 20 career paths without signing up for anything. Prepare mE, our interview practice app, is a separate product: Day 1 is free, and the full plan is paid. We always say which part is paid before you start.",
   },
   {
     question: "How do I choose between 20 different career paths?",

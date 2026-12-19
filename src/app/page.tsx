@@ -139,16 +139,16 @@ export default function Home() {
           <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
             <div className="flex-1">
               <span className="inline-block text-xs font-bold tracking-wide uppercase text-violet-700 bg-violet-100 rounded-full px-3 py-1 mb-3">
-                New · Invite-only beta
+                New · Free to try
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
                 PM Readiness Check
               </h2>
               <p className="text-gray-600">
-                Could you pass a product manager interview today? Pick an app you know,
-                answer three questions out loud, and get a score out of 10. Three minutes.
-                For ages 18 and above. We are testing it with a small group first, so you
-                will need an access code.
+                Could you pass a product manager interview today? Get a case about an app
+                you already use, answer five questions out loud, and see your score out of 10
+                and the one thing to fix first. About 6 minutes, free, no code needed. For
+                ages 18 and above.
               </p>
             </div>
             <a
@@ -157,7 +157,7 @@ export default function Home() {
               rel="noopener"
               className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-md hover:bg-indigo-700 transition-colors whitespace-nowrap"
             >
-              Take the PM check (beta) →
+              Take the free PM check →
             </a>
           </div>
         </div>

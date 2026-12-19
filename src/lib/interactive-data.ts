@@ -1653,7 +1653,7 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
   ],
   fintech: [
     "Fintech has reduced the time to send international money from days to seconds.",
-    "The global fintech market is projected to exceed $300 billion by 2025.",
+    "India's UPI system now handles more than 10 billion payments every month.",
     "Cryptocurrency engineers earn some of the highest salaries in tech ($200k+).",
   ],
   "business-entrepreneurship": [
