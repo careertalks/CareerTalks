@@ -1,6 +1,7 @@
 "use client";
 import { useState, useRef } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
 import { rouletteFunFacts } from "@/lib/interactive-data";
@@ -219,7 +220,7 @@ export default function CareerRoulettePage() {
             {/* Result Card */}
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl border border-slate-700 p-8 mb-8 shadow-2xl">
               <div className="text-center mb-8">
-                <div className="text-8xl mb-4">{selectedCareer.icon}</div>
+                <CareerPicture slug={selectedCareer.slug} describe className="mx-auto mb-6 w-full max-w-md aspect-[4/3]" sizes="(min-width: 640px) 448px, 90vw" />
                 <h2 className="text-3xl md:text-4xl font-bold mb-3">
                   {selectedCareer.title}
                 </h2>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { decisionTree } from "@/lib/interactive-data";
 import type { DecisionNode } from "@/lib/interactive-data";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
@@ -196,9 +197,7 @@ export default function CareerNavigator() {
                   <div className="glass-dark rounded-xl p-8 border border-slate-700 hover:border-slate-600 transition-all hover:shadow-lg hover:shadow-indigo-500/20">
                     <div className="flex items-start justify-between mb-6">
                       <div className="flex items-start gap-4">
-                        <div className="text-5xl">
-                          {result.config.icon}
-                        </div>
+                        <CareerPicture slug={result.slug} className="h-[72px] w-24" sizes="96px" />
                         <div>
                           <h3 className="text-2xl font-extrabold text-white group-hover:text-indigo-300 transition-colors">
                             {result.config.title}

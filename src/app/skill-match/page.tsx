@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { skillDefinitions } from "@/lib/interactive-data";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
@@ -333,7 +334,7 @@ export default function SkillMatchPage() {
                         {/* Career info */}
                         <div className="flex-grow min-w-0">
                           <div className="flex items-center gap-2 mb-1">
-                            <span className="text-xl">{career.icon}</span>
+                            <CareerPicture slug={match.slug} className="h-[33px] w-11" sizes="44px" />
                             <h3 className="text-base sm:text-lg font-bold text-gray-900 group-hover:text-indigo-600 transition-colors truncate">
                               {career.title}
                             </h3>

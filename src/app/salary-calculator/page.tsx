@@ -1,5 +1,6 @@
 "use client";
 
+import CareerPicture from "@/components/CareerPicture";
 import { useState, useMemo } from "react";
 import { careerConfigs, clusterConfigs, getClusterForCareer, CareerSlug } from "@/lib/career-config";
 import ShareButton from "@/components/ShareButton";
@@ -427,6 +428,7 @@ export default function SalaryCalculator() {
                   </option>
                 ))}
               </select>
+              <CareerPicture slug={selectedCareer} className="mt-4 w-full aspect-[16/9] rounded-lg" sizes="(min-width: 1024px) 380px, 100vw" />
             </div>
 
             {/* Context Toggle */}

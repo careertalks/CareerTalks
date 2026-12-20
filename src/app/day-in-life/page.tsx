@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { careerConfigs, clusterConfigs, type CareerSlug, type Cluster } from "@/lib/career-config";
 import ShareButton from "@/components/ShareButton";
 import { ConfettiEffect } from "@/components/interactive";
@@ -422,12 +423,7 @@ export default function DayInLifePage() {
                     <div className="p-6">
                       {/* Icon + Title */}
                       <div className="flex items-center gap-4 mb-4">
-                        <div
-                          className="w-14 h-14 rounded-full flex items-center justify-center text-3xl"
-                          style={{ backgroundColor: cluster.accentBg }}
-                        >
-                          {career.icon}
-                        </div>
+                        <CareerPicture slug={career.slug} className="h-[60px] w-20" />
                         <div className="text-left">
                           <h3 className="font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
                             {career.shortTitle}
@@ -495,7 +491,7 @@ export default function DayInLifePage() {
         >
           <div className="max-w-4xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="text-3xl">{career.icon}</div>
+              <CareerPicture slug={career.slug} className="h-[33px] w-11" sizes="44px" />
               <div>
                 <h2 className="font-bold text-gray-900">{career.shortTitle}</h2>
                 <p className="text-xs text-gray-500">{cluster.title}</p>
@@ -738,12 +734,7 @@ export default function DayInLifePage() {
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             <div className="rounded-xl p-8 border-2" style={{ borderColor: cluster.accent }}>
               <div className="flex items-center gap-4 mb-4">
-                <div
-                  className="w-16 h-16 rounded-full flex items-center justify-center text-4xl"
-                  style={{ backgroundColor: cluster.accentBg }}
-                >
-                  {career.icon}
-                </div>
+                <CareerPicture slug={career.slug} className="h-[60px] w-20" />
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900">{career.title}</h3>
                   <p className="text-sm text-gray-500">{cluster.title}</p>

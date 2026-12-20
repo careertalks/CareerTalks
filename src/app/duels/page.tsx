@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
 import {
@@ -228,7 +229,7 @@ export default function CareerPathwaysPage() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-2xl">{item.config.icon}</span>
+                          <CareerPicture slug={item.config.slug} className="h-[33px] w-11" sizes="44px" />
                           <h4 className="font-extrabold text-gray-900">
                             {item.config.title}
                           </h4>
@@ -329,7 +330,7 @@ export default function CareerPathwaysPage() {
         {/* Career Header */}
         <div className="mb-12 rounded-xl bg-white p-6 shadow-sm border border-gray-200">
           <div className="mb-4 flex items-center gap-3">
-            <span className="text-4xl">{currentCareerConfig?.icon}</span>
+            {currentCareerConfig && <CareerPicture slug={currentCareerConfig.slug} className="h-[60px] w-20" />}
             <div>
               <h1 className="text-3xl font-extrabold text-gray-900">
                 {currentCareerConfig?.title}
@@ -576,7 +577,7 @@ function ShareableSummaryCard({
             <span className="text-2xl">{stream?.icon}</span>
             <span>{stream?.shortName}</span>
             <span className="text-xl">→</span>
-            <span className="text-2xl">{career?.icon}</span>
+            {career && <CareerPicture slug={career.slug} className="h-[27px] w-9" sizes="36px" />}
             <span>{career?.title}</span>
           </div>
 

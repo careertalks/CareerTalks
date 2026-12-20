@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import SevenDayPlan, { PM_CHECK_URL, type Step } from "@/components/SevenDayPlan";
 import { careerConfigs, getAllCareerSlugs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
@@ -116,7 +117,8 @@ function Results({ answers, onRestart }: { answers: number[]; onRestart: () => v
     <div className="bg-paper">
       {/* The answer */}
       <section>
-        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 pt-14 pb-10 sm:pt-20 sm:pb-14">
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 pt-14 pb-10 sm:pt-20 sm:pb-14 grid gap-8 grid-cols-[minmax(0,1fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,320px)] md:items-center">
+          <div>
           <HandNote className="text-ink-soft block mb-3">Your result, from {n(total)} answers</HandNote>
           {spread ? (
             <h1 className="font-display text-forest-deep text-[2.4rem] sm:text-6xl leading-[1.05] max-w-[20ch]">
@@ -139,6 +141,8 @@ function Results({ answers, onRestart }: { answers: number[]; onRestart: () => v
                 : `${N(top.because.length)} of your ${n(total)} answers point here. A quiz can only get you this far, so here is a short plan to find out for real.`}
             </p>
           </div>
+          </div>
+          <CareerPicture slug={top.slug} describe priority className="w-full aspect-[4/3] rounded-lg" sizes="(min-width: 768px) 320px, 100vw" />
         </div>
       </section>
 

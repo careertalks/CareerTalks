@@ -1,6 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { Cluster, CareerSlug, CareerConfig } from "@/lib/career-config";
 import { extendedCareerData } from "@/lib/interactive-data";
@@ -325,7 +326,7 @@ export default function CareerExplorerPage() {
                       <div className="mb-4">
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex items-start gap-3 flex-1">
-                            <span className="text-2xl">{career.icon}</span>
+                            <CareerPicture slug={career.slug} className="h-[33px] w-11 mt-0.5" sizes="44px" />
                             <div className="flex-1">
                               <h3 className="font-bold text-gray-900 text-base">
                                 {career.title}
@@ -534,7 +535,7 @@ function ComparisonView({
                 {comparisons.map((comp) => (
                   <th key={comp.career.slug} className="px-6 py-4 text-center">
                     <div className="flex flex-col items-center gap-2">
-                      <span className="text-3xl">{comp.career.icon}</span>
+                      <CareerPicture slug={comp.career.slug} className="h-12 w-16" sizes="64px" />
                       <span className="font-bold text-gray-900">
                         {comp.career.title}
                       </span>
@@ -703,7 +704,7 @@ function ComparisonView({
               }}
             >
               <div className="flex items-start gap-4 mb-6">
-                <span className="text-4xl">{comp.career.icon}</span>
+                <CareerPicture slug={comp.career.slug} className="h-[60px] w-20" />
                 <div className="flex-1">
                   <h3 className="text-xl font-bold text-gray-900 mb-1">
                     {comp.career.title}

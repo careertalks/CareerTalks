@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import { zodiacConfigs } from "@/lib/interactive-data";
 import type { ZodiacSign } from "@/lib/interactive-data";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
@@ -117,14 +118,14 @@ export default function ZodiacPage() {
                     className="group"
                   >
                     <div
-                      className="h-full bg-white rounded-xl border border-gray-200 p-6 hover:shadow-xl hover:scale-105 transition-all duration-300"
+                      className="h-full overflow-hidden bg-white rounded-xl border border-gray-200 p-6 hover:shadow-xl hover:scale-105 transition-all duration-300"
                       style={{
                         borderColor: cluster.accent,
                         boxShadow: `0 0 0 2px ${cluster.accent}10`,
                       }}
                     >
                       {/* Icon and title */}
-                      <div className="text-4xl mb-3">{career.icon}</div>
+                      <CareerPicture slug={match.slug} framed={false} className="-mx-6 -mt-6 mb-4 aspect-[16/9] border-b border-sage" sizes="(min-width: 1024px) 360px, (min-width: 768px) 50vw, 100vw" />
                       <h3 className="text-xl font-extrabold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">
                         {career.title}
                       </h3>

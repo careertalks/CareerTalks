@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import CareerPicture from "@/components/CareerPicture";
 import {
   careerConfigs,
   clusterConfigs,
@@ -745,9 +746,7 @@ export default function CompatibilityPage() {
 
               <div className="bg-gradient-to-br from-slate-800 to-slate-700 rounded-2xl p-12 border border-slate-600 text-center">
                 <div className="mb-6">
-                  <span className="text-7xl">
-                    {careerConfigs[bestTeamCareer].icon}
-                  </span>
+                  <CareerPicture slug={bestTeamCareer} describe className="mx-auto w-full max-w-sm aspect-[4/3]" sizes="384px" />
                 </div>
 
                 <h4 className="text-3xl font-bold text-white mb-4">
@@ -793,7 +792,7 @@ export default function CompatibilityPage() {
                         className="block bg-slate-800 hover:bg-slate-700 rounded-xl p-6 border border-slate-700 transition-all duration-200 hover:border-violet-500"
                       >
                         <div className="flex items-start gap-4">
-                          <span className="text-4xl">{career.icon}</span>
+                          <CareerPicture slug={slug} className="h-[60px] w-20" />
                           <div className="flex-1">
                             <h5 className="font-bold text-white text-lg mb-1">
                               {career.title}
@@ -822,7 +821,7 @@ export default function CompatibilityPage() {
                         className="block bg-slate-800 hover:bg-slate-700 rounded-xl p-6 border border-slate-700 transition-all duration-200 hover:border-violet-500"
                       >
                         <div className="flex items-start gap-4">
-                          <span className="text-4xl">{career.icon}</span>
+                          <CareerPicture slug={slug} className="h-[60px] w-20" />
                           <div className="flex-1">
                             <h5 className="font-bold text-white text-lg mb-1">
                               {career.title}
