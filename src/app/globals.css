@@ -271,6 +271,15 @@ body {
   font-weight: 400;
   letter-spacing: -0.01em;
 }
+/* A hand-drawn marigold stroke under every dark page title. */
+.hero-dark h1::after {
+  content: "";
+  display: block;
+  width: 9rem;
+  height: 0.75rem;
+  margin: 0.6rem auto 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 16' preserveAspectRatio='none'%3E%3Cpath d='M3 11C60 5 140 3 200 6c36 2 66 4 94 1' fill='none' stroke='%23E3A53B' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M40 14c60-4 130-5 200-2' fill='none' stroke='%23E3A53B' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+}
 
 /* ===== ARTICLE CONTENT STYLING ===== */
 .article-content {
@@ -561,20 +570,17 @@ body {
 
 /* ===== Hand-drawn marks ===== */
 /* The one orchestrated motion on a page: a mark drawing itself once. */
-.hand-draw path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+.hand-draw {
+  clip-path: inset(0 100% 0 0);
   animation: hand-draw 0.9s ease-out 0.35s forwards;
 }
-.hand-draw path + path {
-  animation-delay: 0.8s;
-}
 @keyframes hand-draw {
-  to { stroke-dashoffset: 0; }
+  to { clip-path: inset(0 0 0 0); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hand-draw path {
+  .hand-draw {
     animation: none;
-    stroke-dashoffset: 0;
+    clip-path: none;
   }
 }
+

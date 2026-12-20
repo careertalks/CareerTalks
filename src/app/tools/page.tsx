@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HandUnderline, HandNote } from "@/components/HandDrawn";
 
 type Category = "assessment" | "explorer" | "game" | "calculator";
 
@@ -105,6 +106,8 @@ export default function ToolsPage() {
           <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
             Tools
           </h1>
+          <HandUnderline draw className="mt-2 h-3 w-40 text-marigold" />
+          <HandNote className="mt-3 block text-forest">new here? <Link href="/quiz" className="underline decoration-marigold underline-offset-4">start with the 3-minute quiz</Link></HandNote>
           <p className="mt-5 text-lg text-ink-soft max-w-2xl leading-[1.7]">
             Eleven short, free tools to test your interests against real careers. Most take
             under five minutes, and none need a sign-up.

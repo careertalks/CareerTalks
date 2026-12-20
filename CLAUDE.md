@@ -28,6 +28,12 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
 - **Don't use:** gradients, glass, glows, emoji as icons, uppercase tracked labels, or claims we can't
   prove (no "5,000+ students" style stats).
 - **Links:** `.ink-link` gives the marigold underline on hover (also inside `.group`).
+- **Paper, not white:** the page is sage-grey paper #E8ECE4; Tailwind `white` is retuned to an
+  off-white raised surface #F4F6F1, so nothing on the site is pure white (it glared).
+- **Hand-drawn marks** (`src/components/HandDrawn.tsx`, Caveat as `font-hand`): pen circle,
+  underline, arrow, tick box, squiggle and handwritten notes. Use them to point at what matters
+  (the answer, the next step), like a teacher marking a sheet; at most a few per page. `draw` makes
+  a mark wipe in once on load; dark `.hero-dark` titles get a marigold underline from CSS.
 
 ## Career Hub Revamp (April 2026), superseded visually by the refresh above
 

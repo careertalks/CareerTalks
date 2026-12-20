@@ -4,6 +4,7 @@ import { useState } from "react";
 import NewsletterCTA from "@/components/NewsletterCTA";
 
 import { FAQPageJsonLd } from "@/components/JsonLd";
+import { HandUnderline } from "@/components/HandDrawn";
 
 const faqs = [
   {
@@ -94,6 +95,7 @@ export default function FAQPage() {
             <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
               Common questions
             </h1>
+            <HandUnderline draw className="mt-2 h-3 w-40 text-marigold" />
             <p className="mt-5 text-xl text-ink-soft leading-[1.6]">
               How CareerTalks works, what&apos;s free, and where to start if you feel stuck.
             </p>

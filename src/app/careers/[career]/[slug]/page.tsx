@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { Metadata } from "next";
 import { getArticleBySlug, getArticlesByCategory } from "@/lib/articles";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
@@ -101,6 +102,7 @@ export default async function ArticlePage({
           <h1 className="mt-3 font-display text-[2.3rem] sm:text-[2.9rem] leading-[1.1] tracking-[-0.01em] text-forest-deep">
             {article.title}
           </h1>
+          <HandUnderline draw className="mt-2 h-3 w-36 text-marigold" />
 
           <p className="mt-5 text-xl text-ink-soft leading-[1.6]">{article.description}</p>
 

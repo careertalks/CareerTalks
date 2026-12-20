@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import { getArticlesByCategory } from "@/lib/articles";
 import type { CareerSlug } from "@/lib/career-config";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
@@ -25,6 +26,7 @@ export default function RelatedArticles({
   return (
     <section className="py-14 border-t border-sage bg-sage-light">
       <div className="max-w-[720px] mx-auto px-5 sm:px-8">
+        <HandNote className="text-forest block">read next</HandNote>
         <h2 className="font-display text-2xl text-forest-deep mb-5">
           More in {config.shortTitle}
         </h2>

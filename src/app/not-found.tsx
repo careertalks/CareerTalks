@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { HandUnderline, HandNote } from "@/components/HandDrawn";
 
 export const metadata: Metadata = {
   title: "Page Not Found",
@@ -15,6 +16,8 @@ export default function NotFound() {
         <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
           We couldn&apos;t find that page.
         </h1>
+        <HandUnderline draw className="mt-2 h-3 w-40 text-marigold" />
+        <HandNote className="mt-3 block text-forest">it happens. here are some ways back</HandNote>
         <p className="mt-5 text-lg text-ink-soft max-w-xl leading-[1.7]">
           It may have moved or been renamed. These are good places to pick up again:
         </p>

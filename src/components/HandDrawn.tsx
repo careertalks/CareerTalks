@@ -27,7 +27,7 @@ export function HandCircle({ className = "", draw = false }: MarkProps) {
       <path
         {...stroke}
         strokeWidth={2.5}
-        pathLength={1}
+       
         d="M262 14C214 3 120 2 62 10 22 16 4 33 8 54c5 26 58 40 140 40 78 0 136-12 144-38 7-23-30-40-92-46-38-4-70-2-96 3"
       />
     </svg>
@@ -43,8 +43,8 @@ export function HandUnderline({ className = "", draw = false }: MarkProps) {
       aria-hidden
       className={`pointer-events-none ${draw ? "hand-draw" : ""} ${className}`}
     >
-      <path {...stroke} strokeWidth={3} pathLength={1} d="M3 11C60 5 140 3 200 6c36 2 66 4 94 1" />
-      <path {...stroke} strokeWidth={2} pathLength={1} d="M40 14c60-4 130-5 200-2" opacity={0.6} />
+      <path {...stroke} strokeWidth={3} d="M3 11C60 5 140 3 200 6c36 2 66 4 94 1" />
+      <path {...stroke} strokeWidth={2} d="M40 14c60-4 130-5 200-2" opacity={0.6} />
     </svg>
   );
 }

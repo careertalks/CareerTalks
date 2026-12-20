@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { CareerSlug } from "@/lib/career-config";
 import {
   careerConfigs,
@@ -186,6 +187,7 @@ export default function CareerHubPage({
           <h1 className="mt-2 font-display text-[2.5rem] sm:text-[3.25rem] leading-[1.08] tracking-[-0.01em] text-forest-deep">
             {career.title}
           </h1>
+          <HandUnderline draw className="mt-1 h-3 w-40 text-marigold" />
           <p className="mt-4 text-lg text-ink-soft max-w-[600px] leading-[1.7]">
             {career.description}
           </p>
@@ -196,17 +198,24 @@ export default function CareerHubPage({
               <dd className="mt-0.5 font-semibold text-ink">{career.stats.avgSalary} a year</dd>
             </div>
             <div>
-              <dt className="text-sm text-ink-soft">Common starting roles</dt>
+              <dt className="text-sm text-ink-soft">
+                Common starting roles <HandNote className="text-forest text-[1.2rem] ml-1">where most people begin</HandNote>
+              </dt>
               <dd className="mt-0.5 font-semibold text-ink">{career.stats.topRoles.join(", ")}</dd>
             </div>
           </dl>
 
           {careerSlug === "product-management" && (
+            <div className="mt-8 max-w-[720px]">
+            <div className="flex items-end gap-1 text-forest mb-1" aria-hidden>
+              <HandNote>try this before you decide</HandNote>
+              <HandArrow className="h-9 w-9 text-marigold rotate-12" />
+            </div>
             <a
               href="https://prepare-me-pink.vercel.app/pm"
               target="_blank"
               rel="noopener"
-              className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-forest-deep text-paper px-6 py-5 max-w-[720px] group"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-forest-deep text-paper px-6 py-5 group"
             >
               <span>
                 <span className="block font-display text-xl">Could you pass a PM interview today?</span>
@@ -218,6 +227,7 @@ export default function CareerHubPage({
                 Take the free PM check
               </span>
             </a>
+            </div>
           )}
         </div>
       </section>
@@ -309,9 +319,14 @@ export default function CareerHubPage({
       {relatedCareers.length > 0 && (
         <section className="border-t border-sage bg-sage-light">
           <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-12">
-            <h2 className="font-display text-2xl text-forest-deep mb-5">
-              Related careers in {clusterConfigs[career.cluster].title}
-            </h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 mb-5">
+              <h2 className="font-display text-2xl text-forest-deep">
+                Related careers in {clusterConfigs[career.cluster].title}
+              </h2>
+              <HandNote className="text-ink-soft">
+                not quite right? <Link href="/quiz" className="text-forest underline decoration-marigold underline-offset-4">take the quiz</Link>
+              </HandNote>
+            </div>
             <ul className="grid sm:grid-cols-3 gap-x-8 border-t border-sage">
               {relatedCareers.map((related) => (
                 <li key={related.slug} className="border-b border-sage">

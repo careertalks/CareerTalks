@@ -3,6 +3,7 @@ import Link from "next/link";
 import NewsletterCTA from "@/components/NewsletterCTA";
 
 import { ecosystem, buildUtmUrl } from "@/lib/ecosystem-config";
+import { HandUnderline } from "@/components/HandDrawn";
 
 export const metadata: Metadata = {
   title: "About CareerTalks",
@@ -19,6 +20,7 @@ export default function AboutPage() {
             <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
               About CareerTalks
             </h1>
+            <HandUnderline draw className="mt-2 h-3 w-40 text-marigold" />
             <p className="mt-5 text-xl text-ink-soft leading-[1.6]">
               Clear, honest career guidance for students and for anyone thinking about a
               change. No paywalls on the guides, no gatekeeping, no fluff.

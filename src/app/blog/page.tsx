@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getArticlesByCategory } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
 import NewsletterCTA from "@/components/NewsletterCTA";
+import { HandUnderline } from "@/components/HandDrawn";
 
 
 export const metadata: Metadata = {
@@ -29,6 +30,7 @@ export default function BlogPage() {
           <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
             Articles
           </h1>
+          <HandUnderline draw className="mt-2 h-3 w-40 text-marigold" />
           <p className="mt-5 text-lg text-ink-soft max-w-2xl leading-[1.7]">
             Career trends, industry deep dives and practical advice, written in plain language.
           </p>
