@@ -5,6 +5,7 @@ import { careerConfigs, getAllCareerSlugs, clusterConfigs } from "@/lib/career-c
 import type { CareerSlug } from "@/lib/career-config";
 import { getArticlesByCategory } from "@/lib/articles";
 import CareerHubPage from "@/components/CareerHubPage";
+import { careerArt } from "@/lib/career-art";
 import { BreadcrumbJsonLd, OccupationJsonLd } from "@/components/JsonLd";
 
 export async function generateStaticParams() {
@@ -41,6 +42,16 @@ export async function generateMetadata({
       title: `${config.title} Career Path | CareerTalks`,
       description: config.description,
       type: "website",
+      ...(careerArt[career as CareerSlug] && {
+        images: [
+          {
+            url: `https://careertalks.space${careerArt[career as CareerSlug]!.src}`,
+            width: 1200,
+            height: 900,
+            alt: careerArt[career as CareerSlug]!.alt,
+          },
+        ],
+      }),
     },
   };
 }

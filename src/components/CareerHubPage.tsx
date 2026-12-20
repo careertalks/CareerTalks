@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { careerArt } from "@/lib/career-art";
 import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { CareerSlug } from "@/lib/career-config";
 import {
@@ -167,6 +169,8 @@ export default function CareerHubPage({
     []
   );
 
+  const art = careerArt[careerSlug];
+
   return (
     <>
       {/* ═══════ HERO ═══════ */}
@@ -180,6 +184,8 @@ export default function CareerHubPage({
             <span className="text-ink">{career.shortTitle}</span>
           </nav>
 
+          <div className={art ? "grid gap-8 md:grid-cols-[1fr_minmax(0,360px)] md:items-center" : ""}>
+          <div>
           <p className="text-sm font-semibold flex items-center gap-2" style={{ color: cluster.accent }}>
             <span className="w-2 h-2 rounded-full" style={{ background: cluster.accent }} aria-hidden />
             {clusterConfigs[career.cluster].title}
@@ -204,6 +210,21 @@ export default function CareerHubPage({
               <dd className="mt-0.5 font-semibold text-ink">{career.stats.topRoles.join(", ")}</dd>
             </div>
           </dl>
+          </div>
+          {art && (
+            <div className="overflow-hidden rounded-lg border border-sage bg-sage-light aspect-[4/3]">
+              <Image
+                src={art.src}
+                alt={art.alt}
+                width={1200}
+                height={900}
+                priority
+                sizes="(min-width: 768px) 360px, 100vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
+          </div>
 
           {careerSlug === "product-management" && (
             <div className="mt-8 max-w-[720px]">
