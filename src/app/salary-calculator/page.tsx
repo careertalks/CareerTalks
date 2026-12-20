@@ -402,7 +402,7 @@ export default function SalaryCalculator() {
     <div className="min-h-screen bg-white">
       {/* Hero Section */}
       <InteractiveHero
-        badge="💰 Salary Calculator"
+        badge="Salary calculator"
         title="Salary & Growth Calculator"
         subtitle="Project your career earnings over 10 years and discover your growth potential"
       />

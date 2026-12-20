@@ -67,77 +67,49 @@ export default async function BlogArticlePage({
         ]}
       />
 
-      {/* Breadcrumb bar */}
-      <div className="bg-gray-50 border-b border-gray-100">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 py-4">
-          <div className="flex items-center gap-2 text-sm text-gray-500">
-            <Link href="/" className="hover:text-gray-700 transition-colors">Home</Link>
-            <span className="text-gray-300">/</span>
-            <Link href="/blog" className="hover:text-indigo-600 transition-colors">Blog</Link>
-            <span className="text-gray-300">/</span>
-            <span className="text-gray-700 truncate">{article.title}</span>
-          </div>
-        </div>
-      </div>
+      <article className="bg-paper">
+        <header className="max-w-[720px] mx-auto px-5 sm:px-8 pt-10 sm:pt-14 pb-8 border-b border-sage">
+          <nav className="flex items-center gap-2 text-sm text-ink-soft mb-8" aria-label="Breadcrumb">
+            <Link href="/" className="ink-link hover:text-ink">Home</Link>
+            <span aria-hidden>/</span>
+            <Link href="/blog" className="ink-link hover:text-ink">Articles</Link>
+          </nav>
 
-      <article>
-        {/* Article Header */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-10 pb-6">
-          <div className="flex items-center gap-3 mb-4 flex-wrap">
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700">
-              Blog
-            </span>
-            <span className="text-xs text-gray-400">{article.readTime}</span>
-            <span className="text-xs text-gray-400">
-              {new Date(article.date).toLocaleDateString("en-US", {
+          <h1 className="font-display text-[2.3rem] sm:text-[2.9rem] leading-[1.1] tracking-[-0.01em] text-forest-deep">
+            {article.title}
+          </h1>
+
+          <p className="mt-5 text-xl text-ink-soft leading-[1.6]">{article.description}</p>
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-ink-soft">
+              {article.readTime}, published{" "}
+              {new Date(article.date).toLocaleDateString("en-GB", {
                 year: "numeric",
                 month: "long",
                 day: "numeric",
               })}
-            </span>
+            </p>
+            <ShareButton
+              title={article.title}
+              description={article.description}
+              url={articleUrl}
+            />
           </div>
-
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4 leading-tight tracking-tight">
-            {article.title}
-          </h1>
-
-          <p className="text-lg text-gray-500 leading-relaxed mb-6">
-            {article.description}
-          </p>
-
-          {/* Tags */}
-          {article.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-6">
-              {article.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-xs font-medium text-gray-500 bg-gray-100 px-2.5 py-1 rounded-full"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          )}
-
-          <ShareButton
-            title={article.title}
-            description={article.description}
-            url={articleUrl}
-          />
-        </div>
+        </header>
 
         {/* Article Content */}
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 pb-12">
+        <div className="max-w-[720px] mx-auto px-5 sm:px-8 pt-10 pb-14">
           <div
-            className="article-content text-gray-700"
+            className="article-content"
             dangerouslySetInnerHTML={{ __html: article.contentHtml }}
           />
         </div>
       </article>
 
       {/* Newsletter CTA */}
-      <section className="py-12 bg-gray-50/50">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="py-14 bg-paper border-t border-sage">
+        <div className="max-w-[720px] mx-auto px-5 sm:px-8">
           <NewsletterCTA />
         </div>
       </section>

@@ -21,12 +21,12 @@ export default function CareerRoulettePage() {
 
   const getClusterColor = (clusterSlug: string): string => {
     const colors: { [key: string]: string } = {
-      tech: "#3B82F6",
-      business: "#F59E0B",
-      science: "#10B981",
-      creative: "#F43F5E",
+      tech: "#2D5B78",
+      business: "#B97A14",
+      science: "#2F6B4F",
+      creative: "#9A4A55",
     };
-    return colors[clusterSlug] || "#6366F1";
+    return colors[clusterSlug] || "#1F4A42";
   };
 
   const handleSpin = () => {

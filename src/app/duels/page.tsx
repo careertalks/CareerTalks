@@ -365,7 +365,7 @@ export default function CareerPathwaysPage() {
                 <TimelineStage
                   key={`stage-${stage.stage}`}
                   stage={stage}
-                  clusterAccent={currentCluster?.accent || "#3B82F6"}
+                  clusterAccent={currentCluster?.accent || "#2D5B78"}
                   isFirst={idx === 0}
                   context={context}
                 />
@@ -376,7 +376,7 @@ export default function CareerPathwaysPage() {
                 <ForkSection
                   fork={currentCareer.fork}
                   onSelectFork={setSelectedFork}
-                  clusterAccent={currentCluster?.accent || "#3B82F6"}
+                  clusterAccent={currentCluster?.accent || "#2D5B78"}
                   context={context}
                 />
               )}
@@ -388,7 +388,7 @@ export default function CareerPathwaysPage() {
                     <TimelineStage
                       key={`fork-stage-${stage.stage}`}
                       stage={stage}
-                      clusterAccent={currentCluster?.accent || "#3B82F6"}
+                      clusterAccent={currentCluster?.accent || "#2D5B78"}
                       isFirst={false}
                       context={context}
                     />
@@ -412,7 +412,7 @@ export default function CareerPathwaysPage() {
             career={currentCareerConfig}
             specialization={selectedSpecialization}
             context={context}
-            clusterAccent={currentCluster?.accent || "#3B82F6"}
+            clusterAccent={currentCluster?.accent || "#2D5B78"}
           />
         )}
       </div>

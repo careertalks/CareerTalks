@@ -16,10 +16,10 @@ const ClusterGlow: React.FC<ClusterGlowProps> = ({
   intensity = 'medium',
 }) => {
   const clusterColorMap: Record<string, string> = {
-    tech: '#3B82F6',
-    business: '#F59E0B',
-    science: '#10B981',
-    creative: '#F43F5E',
+    tech: '#2D5B78',
+    business: '#B97A14',
+    science: '#2F6B4F',
+    creative: '#9A4A55',
   };
 
   const intensityMap: Record<string, { blur: string; spread: string; opacity: string }> = {

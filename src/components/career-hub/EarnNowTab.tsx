@@ -104,7 +104,7 @@ export default function EarnNowTab({
         {[1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="bg-gray-50 border border-gray-100 rounded-xl p-4 animate-pulse"
+            className="bg-sage-light border border-sage rounded-lg p-4 animate-pulse"
           >
             <div className="flex justify-between mb-2">
               <div className="h-4 bg-gray-200 rounded w-1/2" />
@@ -120,11 +120,10 @@ export default function EarnNowTab({
   if (error) {
     return (
       <div className="text-center py-12">
-        <span className="text-3xl block mb-3">💼</span>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-soft">
           Could not load job listings right now.
         </p>
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="text-xs text-ink-soft mt-1">
           We&apos;ll try again on the next page load.
         </p>
       </div>
@@ -134,8 +133,7 @@ export default function EarnNowTab({
   if (jobs.length === 0) {
     return (
       <div className="text-center py-12">
-        <span className="text-3xl block mb-3">🔍</span>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-soft">
           No job listings found yet. Check back soon!
         </p>
       </div>
@@ -145,14 +143,13 @@ export default function EarnNowTab({
   return (
     <div>
       {/* Earn banner */}
-      <div className="bg-gradient-to-r from-emerald-50 to-green-50 border border-emerald-200 rounded-xl p-4 mb-5">
+      <div className="border-l-2 border-marigold pl-4 mb-6">
         <div className="flex gap-3">
-          <span className="text-2xl">💸</span>
           <div>
-            <div className="text-sm font-semibold text-gray-900 mb-1">
-              Start Earning in This Field
+            <div className="font-semibold text-ink mb-1">
+              Start earning in this field
             </div>
-            <p className="text-xs text-gray-600 leading-relaxed">
+            <p className="text-xs text-ink-soft leading-relaxed">
               Remote gigs curated for students and early-career aspirants. No
               degree required — just skills and motivation.
             </p>
@@ -169,10 +166,10 @@ export default function EarnNowTab({
               setActiveFilter(filter);
               setVisibleCount(10);
             }}
-            className={`text-[11px] px-3 py-1.5 rounded-full border-none cursor-pointer transition-colors ${
+            className={`text-xs px-3 py-1.5 rounded-full border-none cursor-pointer transition-colors ${
               activeFilter === filter
                 ? "bg-emerald-50 text-emerald-700 font-semibold"
-                : "bg-gray-50 text-gray-500 hover:bg-gray-100"
+                : "bg-sage-light text-ink-soft hover:bg-gray-100"
             }`}
           >
             {filter}
@@ -185,15 +182,15 @@ export default function EarnNowTab({
         {displayJobs.map((job) => (
           <div
             key={job.id}
-            className="bg-white border border-gray-100 rounded-xl p-4 hover:border-gray-200 hover:shadow-sm transition-all"
+            className="bg-white border border-sage rounded-lg p-4 hover:border-sage  transition-all"
           >
             {/* Header: title + salary */}
             <div className="flex justify-between items-start mb-2.5 flex-wrap gap-2">
               <div>
-                <div className="text-sm font-semibold text-gray-900">
+                <div className="text-sm font-semibold text-ink">
                   {job.title}
                 </div>
-                <div className="text-xs text-gray-500 mt-0.5">
+                <div className="text-xs text-ink-soft mt-0.5">
                   {job.company}
                 </div>
               </div>
@@ -207,17 +204,17 @@ export default function EarnNowTab({
             {/* Meta tags */}
             <div className="flex gap-2 mb-2.5 flex-wrap">
               {job.type && (
-                <span className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded">
-                  🕐 {job.type}
+                <span className="text-xs text-ink-soft bg-sage-light px-2 py-0.5 rounded">
+                  {job.type}
                 </span>
               )}
               {job.location && (
-                <span className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded">
-                  🌍 {job.location}
+                <span className="text-xs text-ink-soft bg-sage-light px-2 py-0.5 rounded">
+                  {job.location}
                 </span>
               )}
               {job.postedAt && (
-                <span className="text-[11px] text-gray-400">
+                <span className="text-xs text-ink-soft">
                   {timeAgo(job.postedAt)}
                 </span>
               )}
@@ -228,7 +225,7 @@ export default function EarnNowTab({
               {job.tags.slice(0, 4).map((tag) => (
                 <span
                   key={tag}
-                  className="text-[10px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded"
+                  className="text-xs text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded"
                 >
                   {tag}
                 </span>
@@ -237,7 +234,7 @@ export default function EarnNowTab({
 
             {/* Footer: source + apply */}
             <div className="flex justify-between items-center">
-              <span className="text-[11px] text-gray-400">
+              <span className="text-xs text-ink-soft">
                 via {job.source}
               </span>
               {job.url ? (
@@ -251,7 +248,7 @@ export default function EarnNowTab({
                   Apply ↗
                 </a>
               ) : (
-                <span className="text-xs text-gray-400 italic">
+                <span className="text-xs text-ink-soft italic">
                   Link unavailable
                 </span>
               )}
@@ -274,7 +271,7 @@ export default function EarnNowTab({
 
       {/* Disclaimer */}
       <div className="mt-5 text-center">
-        <p className="text-[10px] text-gray-400 max-w-md mx-auto leading-relaxed">
+        <p className="text-xs text-ink-soft max-w-md mx-auto leading-relaxed">
           These opportunities are sourced from Remotive, Jobicy, Himalayas
           &amp; Adzuna. CareerTalks does not employ or endorse these listings.
         </p>

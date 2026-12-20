@@ -210,10 +210,6 @@ export default function QuizPage() {
         {/* Results Hero */}
         <section className="relative overflow-hidden hero-dark noise-overlay">
           <div className="absolute inset-0 dot-pattern opacity-20" />
-          <div
-            className="absolute top-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-30 animate-pulse"
-            style={{ background: topConfig.accent }}
-          />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
             <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6 animate-fade-in-up">
@@ -244,7 +240,7 @@ export default function QuizPage() {
 
           <div className="absolute bottom-0 left-0 right-0">
             <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-              <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 35C840 40 960 50 1080 50C1200 50 1320 40 1380 35L1440 30V60H1380C1320 60 1200 60 1080 60C960 60 840 60 720 60C600 60 480 60 360 60C240 60 120 60 60 60H0Z" fill="white"/>
+              <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 35C840 40 960 50 1080 50C1200 50 1320 40 1380 35L1440 30V60H1380C1320 60 1200 60 1080 60C960 60 840 60 720 60C600 60 480 60 360 60C240 60 120 60 60 60H0Z" fill="#F6F7F4"/>
             </svg>
           </div>
         </section>
@@ -354,7 +350,6 @@ export default function QuizPage() {
       {/* Quiz Hero */}
       <section className="relative overflow-hidden hero-dark noise-overlay">
         <div className="absolute inset-0 dot-pattern opacity-20" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl" />
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
           <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6">
@@ -374,7 +369,7 @@ export default function QuizPage() {
 
         <div className="absolute bottom-0 left-0 right-0">
           <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0 40L60 37C120 34 240 28 360 25C480 22 600 22 720 25C840 28 960 34 1080 34C1200 34 1320 28 1380 25L1440 22V40H0Z" fill="white"/>
+            <path d="M0 40L60 37C120 34 240 28 360 25C480 22 600 22 720 25C840 28 960 34 1080 34C1200 34 1320 28 1380 25L1440 22V40H0Z" fill="#F6F7F4"/>
           </svg>
         </div>
       </section>

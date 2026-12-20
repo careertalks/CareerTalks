@@ -23,42 +23,32 @@ export default function RelatedArticles({
   const cluster = clusterConfigs[config.cluster];
 
   return (
-    <section className="py-10 border-t border-gray-100">
-      <div className="max-w-3xl mx-auto px-4 sm:px-6">
-        <h2 className="text-lg font-bold text-gray-900 mb-5">
+    <section className="py-14 border-t border-sage bg-sage-light">
+      <div className="max-w-[720px] mx-auto px-5 sm:px-8">
+        <h2 className="font-display text-2xl text-forest-deep mb-5">
           More in {config.shortTitle}
         </h2>
-        <div className="grid gap-3">
+        <ul className="border-t border-sage">
           {related.map((article) => (
-            <Link
-              key={article.slug}
-              href={`/careers/${career}/${article.slug}`}
-              className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 hover:border-indigo-200 hover:bg-gray-50/50 transition-colors group"
-            >
-              <div
-                className={`flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center text-sm font-bold ${cluster.badgeClass}`}
+            <li key={article.slug} className="border-b border-sage">
+              <Link
+                href={`/careers/${career}/${article.slug}`}
+                className="group flex items-baseline justify-between gap-6 py-4"
               >
-                {article.type === "guide" ? "G" : "A"}
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors line-clamp-2">
+                <span className="ink-link font-semibold text-ink group-hover:text-forest-deep">
                   {article.title}
-                </h3>
-                <p className="text-xs text-gray-400 mt-1">
-                  {article.readTime}
-                </p>
-              </div>
-            </Link>
+                </span>
+                <span className="text-sm text-ink-soft whitespace-nowrap">{article.readTime}</span>
+              </Link>
+            </li>
           ))}
-        </div>
-        <div className="mt-4">
-          <Link
-            href={`/careers/${career}`}
-            className="text-sm font-semibold text-indigo-600 hover:text-violet-600 transition-colors"
-          >
-            View all {config.shortTitle} articles &rarr;
-          </Link>
-        </div>
+        </ul>
+        <Link
+          href={`/careers/${career}`}
+          className="inline-block mt-6 ink-link font-semibold text-forest"
+        >
+          All {config.shortTitle} guides
+        </Link>
       </div>
     </section>
   );

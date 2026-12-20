@@ -87,7 +87,7 @@ export default function ShareButton({ url, title, description, prefilledMessage 
     <div className="relative">
       <button
         onClick={handleNativeShare}
-        className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition-colors"
+        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-forest border border-sage hover:border-forest rounded-md transition-colors"
         aria-label="Share this page"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -109,7 +109,7 @@ export default function ShareButton({ url, title, description, prefilledMessage 
             className="fixed inset-0 z-40"
             onClick={() => setIsOpen(false)}
           />
-          <div className="absolute right-0 top-full mt-2 z-50 w-52 bg-white rounded-xl shadow-lg border border-gray-100 py-2 animate-fade-in-up">
+          <div className="absolute right-0 top-full mt-2 z-50 w-52 bg-white rounded-md shadow-md border border-sage py-2">
             {shareLinks.map((link) => (
               <a
                 key={link.label}
@@ -117,7 +117,7 @@ export default function ShareButton({ url, title, description, prefilledMessage 
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setIsOpen(false)}
-                className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                className="flex items-center gap-3 px-4 py-2.5 text-sm text-ink hover:bg-sage-light transition-colors"
               >
                 {link.icon}
                 {link.label}
@@ -128,7 +128,7 @@ export default function ShareButton({ url, title, description, prefilledMessage 
                 handleCopyLink();
                 setIsOpen(false);
               }}
-              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+              className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-ink hover:bg-sage-light transition-colors"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path

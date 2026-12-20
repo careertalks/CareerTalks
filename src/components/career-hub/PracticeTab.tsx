@@ -131,12 +131,12 @@ export default function PracticeTab({
   return (
     <div>
       {/* Progress summary card */}
-      <div className="bg-white border border-gray-100 rounded-xl p-4 mb-5 flex items-center justify-between flex-wrap gap-3">
+      <div className="bg-white border border-sage rounded-lg p-4 mb-5 flex items-center justify-between flex-wrap gap-3">
         <div>
-          <span className="text-sm font-semibold text-gray-900">
+          <span className="text-sm font-semibold text-ink">
             Your Practice Progress
           </span>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-ink-soft mt-1">
             {progress.done} of {items.length} modules completed this cycle
           </p>
         </div>
@@ -162,39 +162,38 @@ export default function PracticeTab({
               key={item.id}
               href={item.href}
               onClick={onComplete}
-              className="group relative bg-white border border-gray-100 rounded-xl p-4 hover:border-gray-200 hover:shadow-sm transition-all block no-underline"
+              className="group relative bg-white border border-sage rounded-lg p-4 hover:border-sage  transition-all block no-underline"
             >
               {/* Completion badge */}
               {isCompleted && (
-                <span className="absolute top-3 right-3 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+                <span className="absolute top-3 right-3 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
                   ✓ Done
                 </span>
               )}
 
               {/* Icon */}
-              <div className="text-2xl mb-2.5">{item.icon}</div>
 
               {/* Title */}
-              <div className="text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors mb-1.5">
+              <div className="text-sm font-semibold text-ink group-hover:text-forest transition-colors mb-1.5">
                 {item.title}
               </div>
 
               {/* Description */}
-              <p className="text-xs text-gray-500 leading-relaxed mb-2.5">
+              <p className="text-xs text-ink-soft leading-relaxed mb-2.5">
                 {item.description}
               </p>
 
               {/* Tags */}
               <div className="flex gap-1.5 flex-wrap mb-3">
-                <span className="text-[10px] text-gray-500 bg-gray-50 px-2 py-0.5 rounded">
+                <span className="text-xs text-ink-soft bg-sage-light px-2 py-0.5 rounded">
                   ⏱ {item.duration}
                 </span>
                 <span
-                  className={`text-[10px] font-medium px-2 py-0.5 rounded ${item.difficultyClass}`}
+                  className={`text-xs font-medium px-2 py-0.5 rounded ${item.difficultyClass}`}
                 >
                   {item.difficulty}
                 </span>
-                <span className="text-[10px] text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
+                <span className="text-xs text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
                   {item.type}
                 </span>
               </div>
@@ -203,7 +202,7 @@ export default function PracticeTab({
               <div
                 className={`text-xs font-semibold w-full text-center py-2 rounded-lg transition-colors ${
                   isCompleted
-                    ? "text-gray-500 bg-gray-50"
+                    ? "text-ink-soft bg-sage-light"
                     : "text-blue-600 bg-blue-50 group-hover:bg-blue-100"
                 }`}
               >
@@ -216,7 +215,7 @@ export default function PracticeTab({
 
       {/* Footer */}
       <div className="mt-5 text-center">
-        <p className="text-[11px] text-gray-400">
+        <p className="text-xs text-ink-soft">
           New practice challenges added every cycle ·{" "}
           <span className="text-blue-500 cursor-pointer">
             Suggest a challenge →

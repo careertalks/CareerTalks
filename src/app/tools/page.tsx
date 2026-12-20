@@ -1,338 +1,150 @@
-"use client";
-
 import Link from "next/link";
-import { useState, useRef, useEffect } from "react";
+
+type Category = "assessment" | "explorer" | "game" | "calculator";
 
 interface Tool {
-  id: number;
-  emoji: string;
   name: string;
-  tagline: string;
-  timeEstimate: string;
+  text: string;
+  minutes: number;
   href: string;
-  featured?: boolean;
-  category: "assessment" | "game" | "calculator" | "explorer";
+  category: Category;
 }
 
 const tools: Tool[] = [
   {
-    id: 1,
-    emoji: "🎯",
     name: "Career Assessment",
-    tagline: "Discover careers that match your personality & interests",
-    timeEstimate: "~5 min",
+    text: "Answer questions about how you like to work and see which careers suit your personality and interests.",
+    minutes: 5,
     href: "/assessment",
-    featured: true,
     category: "assessment",
   },
   {
-    id: 2,
-    emoji: "⭐",
-    name: "Zodiac Career Match",
-    tagline: "What does your zodiac sign say about your career?",
-    timeEstimate: "~2 min",
-    href: "/zodiac",
-    category: "game",
-  },
-  {
-    id: 3,
-    emoji: "🧩",
     name: "Career Quiz",
-    tagline: "Answer 7 fun questions to find your career cluster",
-    timeEstimate: "~3 min",
+    text: "Seven quick questions to narrow 20 careers down to one group.",
+    minutes: 3,
     href: "/quiz",
     category: "assessment",
   },
   {
-    id: 4,
-    emoji: "🎡",
-    name: "Career Roulette",
-    tagline: "Spin the wheel and discover a surprise career!",
-    timeEstimate: "~1 min",
-    href: "/roulette",
-    category: "game",
-  },
-  {
-    id: 5,
-    emoji: "📊",
     name: "Skill Match",
-    tagline: "Rate your skills and find careers that fit",
-    timeEstimate: "~3 min",
+    text: "Rate the skills you have today and find the careers that use them.",
+    minutes: 3,
     href: "/skill-match",
     category: "assessment",
   },
   {
-    id: 6,
-    emoji: "📚",
-    name: "Career Pathways",
-    tagline: "Map your high school stream to a 10-year career journey",
-    timeEstimate: "~5 min",
-    href: "/duels",
-    category: "explorer",
-  },
-  {
-    id: 7,
-    emoji: "🧭",
-    name: "Career Navigator",
-    tagline: "Choose your own adventure through career decisions",
-    timeEstimate: "~5 min",
-    href: "/career-navigator",
-    category: "explorer",
-  },
-  {
-    id: 8,
-    emoji: "🔍",
     name: "Career Explorer",
-    tagline: "Filter, compare, and research 20+ careers",
-    timeEstimate: "~5 min",
+    text: "Filter and compare all 20 careers side by side.",
+    minutes: 5,
     href: "/career-explorer",
     category: "explorer",
   },
   {
-    id: 9,
-    emoji: "🎮",
+    name: "Career Pathways",
+    text: "Map your school stream to the jobs it can lead to over ten years.",
+    minutes: 5,
+    href: "/duels",
+    category: "explorer",
+  },
+  {
+    name: "Career Navigator",
+    text: "Make a series of career decisions and see where each choice takes you.",
+    minutes: 5,
+    href: "/career-navigator",
+    category: "explorer",
+  },
+  {
     name: "Day in the Life",
-    tagline: "Experience a typical day in different careers",
-    timeEstimate: "~5 min",
+    text: "Walk through a typical working day in a career before you commit to it.",
+    minutes: 5,
     href: "/day-in-life",
     category: "game",
   },
   {
-    id: 10,
-    emoji: "👯",
     name: "Career Compatibility",
-    tagline: "Compare career interests with a friend!",
-    timeEstimate: "~3 min",
+    text: "Answer the same questions as a friend and compare which careers suit you both.",
+    minutes: 3,
     href: "/compatibility",
     category: "game",
   },
   {
-    id: 11,
-    emoji: "💰",
+    name: "Career Roulette",
+    text: "Spin for a random career and learn something you might not have considered.",
+    minutes: 1,
+    href: "/roulette",
+    category: "game",
+  },
+  {
+    name: "Zodiac Career Match",
+    text: "A light-hearted match between your star sign and a career. For fun, not for decisions.",
+    minutes: 2,
+    href: "/zodiac",
+    category: "game",
+  },
+  {
     name: "Salary Calculator",
-    tagline: "Project your career earnings over 10 years",
-    timeEstimate: "~3 min",
+    text: "See how earnings in a career can grow over ten years.",
+    minutes: 3,
     href: "/salary-calculator",
     category: "calculator",
   },
 ];
 
-const categories = [
-  { id: "all" as const, label: "All Tools", count: tools.length },
-  { id: "assessment" as const, label: "Assessments", count: tools.filter((t) => t.category === "assessment").length },
-  { id: "game" as const, label: "Games", count: tools.filter((t) => t.category === "game").length },
-  { id: "explorer" as const, label: "Explorers", count: tools.filter((t) => t.category === "explorer").length },
-  { id: "calculator" as const, label: "Calculators", count: tools.filter((t) => t.category === "calculator").length },
+const groups: { id: Category; title: string; text: string }[] = [
+  { id: "assessment", title: "Find what suits you", text: "Start here if you are not sure where to look." },
+  { id: "explorer", title: "Compare careers", text: "For when you have a few options and want to weigh them." },
+  { id: "game", title: "Try a career on", text: "Shorter, lighter ways to get a feel for the work." },
+  { id: "calculator", title: "Plan the money", text: "Rough numbers to help you think ahead." },
 ];
-
-const clusterAccents = [
-  "from-indigo-500/20 to-indigo-600/10",
-  "from-violet-500/20 to-violet-600/10",
-  "from-blue-500/20 to-blue-600/10",
-  "from-cyan-500/20 to-cyan-600/10",
-  "from-indigo-500/20 to-violet-600/10",
-  "from-violet-500/20 to-indigo-600/10",
-  "from-blue-500/20 to-cyan-600/10",
-  "from-cyan-500/20 to-blue-600/10",
-  "from-indigo-500/20 to-cyan-600/10",
-  "from-violet-500/20 to-blue-600/10",
-  "from-blue-500/20 to-indigo-600/10",
-];
-
-type FilterCategory = "all" | "assessment" | "game" | "calculator" | "explorer";
 
 export default function ToolsPage() {
-  const [activeFilter, setActiveFilter] = useState<FilterCategory>("all");
-
-  const filteredTools =
-    activeFilter === "all" ? tools : tools.filter((t) => t.category === activeFilter);
-
   return (
-    <>
-      {/* Hero Section */}
-      <section className="relative overflow-hidden hero-dark noise-overlay">
-        <div className="absolute inset-0 dot-pattern opacity-20" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-indigo-500/10 rounded-full blur-3xl" />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-24 text-center">
-          <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6">
-            <span className="text-sm">🎮</span>
-            <span className="text-xs font-semibold text-indigo-200 tracking-wide">
-              11 Interactive Tools &middot; 100% Free
-            </span>
-          </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 tracking-tight leading-tight">
-            Tools &{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-400 bg-clip-text text-transparent">
-              Games
-            </span>
+    <div className="bg-paper">
+      <header className="border-b border-sage">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-20 sm:pb-14">
+          <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
+            Tools
           </h1>
-
-          <p className="text-lg sm:text-xl text-indigo-200 max-w-2xl mx-auto mb-8 leading-relaxed">
-            Play, explore, and share. Discover your ideal career through
-            interactive assessments, simulations, and calculators.
+          <p className="mt-5 text-lg text-ink-soft max-w-2xl leading-[1.7]">
+            Eleven short, free tools to test your interests against real careers. Most take
+            under five minutes, and none need a sign-up.
           </p>
-
-          {/* Stats row */}
-          <div className="flex justify-center gap-8 sm:gap-12">
-            {[
-              { num: "11", label: "Tools" },
-              { num: "20", label: "Careers Covered" },
-              { num: "~35 min", label: "Total Play Time" },
-            ].map((s) => (
-              <div key={s.label} className="text-center">
-                <div className="text-2xl sm:text-3xl font-extrabold text-white font-mono">{s.num}</div>
-                <div className="text-xs text-indigo-300 font-medium mt-0.5">{s.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
+      </header>
 
-        {/* Wave separator */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path
-              d="M0 80L60 74.7C120 69 240 59 360 53.3C480 48 600 48 720 53.3C840 59 960 69 1080 69.3C1200 69 1320 59 1380 53.3L1440 48V80H1380C1320 80 1200 80 1080 80C960 80 840 80 720 80C600 80 480 80 360 80C240 80 120 80 60 80H0Z"
-              fill="white"
-            />
-          </svg>
-        </div>
-      </section>
-
-      {/* Category Filters */}
-      <section className="py-8 bg-white border-b border-gray-100 sticky top-16 z-40 backdrop-blur-lg bg-white/90">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="flex gap-2 overflow-x-auto scrollbar-hide">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setActiveFilter(cat.id)}
-                className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all ${
-                  activeFilter === cat.id
-                    ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                }`}
-              >
-                {cat.label}
-                <span
-                  className={`ml-1.5 text-xs ${
-                    activeFilter === cat.id ? "text-indigo-200" : "text-gray-400"
-                  }`}
-                >
-                  {cat.count}
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Tools Grid */}
-      <section className="py-12 sm:py-16 bg-white">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filteredTools.map((tool) => {
-              const originalIndex = tools.findIndex((t) => t.id === tool.id);
-              return (
-                <ToolCard
-                  key={tool.id}
-                  tool={tool}
-                  accentGradient={clusterAccents[originalIndex]}
-                />
-              );
-            })}
-          </div>
-
-          {filteredTools.length === 0 && (
-            <div className="text-center py-16 text-gray-400">
-              <p className="text-lg">No tools in this category yet.</p>
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 space-y-14">
+        {groups.map((group) => (
+          <section key={group.id} className="grid lg:grid-cols-[280px_1fr] gap-6 lg:gap-12">
+            <div>
+              <h2 className="font-display text-[1.9rem] leading-tight text-forest-deep">{group.title}</h2>
+              <p className="mt-2 text-ink-soft">{group.text}</p>
             </div>
-          )}
-        </div>
-      </section>
+            <ul className="border-t border-sage">
+              {tools
+                .filter((t) => t.category === group.id)
+                .map((tool) => (
+                  <li key={tool.href} className="border-b border-sage">
+                    <Link href={tool.href} className="group grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1 py-5">
+                      <span className="text-lg font-semibold text-ink group-hover:text-forest-deep">
+                        <span className="ink-link">{tool.name}</span>
+                      </span>
+                      <span className="text-sm text-ink-soft sm:text-right sm:row-span-2 sm:self-center whitespace-nowrap">
+                        About {tool.minutes} {tool.minutes === 1 ? "minute" : "minutes"}
+                      </span>
+                      <span className="text-ink-soft leading-relaxed">{tool.text}</span>
+                    </Link>
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
 
-      {/* Bottom CTA */}
-      <section className="py-12 bg-gradient-to-b from-white to-indigo-50/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <p className="text-lg text-gray-600 mb-2">
-            🏆 Complete all tools to unlock{" "}
-            <span className="font-bold text-gray-900">Achievement Badges</span>
-          </p>
-          <Link
-            href="/badges"
-            className="inline-flex items-center gap-2 text-indigo-600 hover:text-indigo-700 font-semibold transition-colors"
-          >
-            View Your Badges →
+        <p className="text-ink-soft">
+          Finish tools to collect badges.{" "}
+          <Link href="/badges" className="ink-link font-semibold text-forest">
+            See your badges
           </Link>
-        </div>
-      </section>
-    </>
-  );
-}
-
-interface ToolCardProps {
-  tool: Tool;
-  accentGradient: string;
-}
-
-function ToolCard({ tool, accentGradient }: ToolCardProps) {
-  const categoryColors: Record<string, string> = {
-    assessment: "bg-violet-100 text-violet-700",
-    game: "bg-blue-100 text-blue-700",
-    explorer: "bg-emerald-100 text-emerald-700",
-    calculator: "bg-amber-100 text-amber-700",
-  };
-
-  const categoryLabels: Record<string, string> = {
-    assessment: "Assessment",
-    game: "Game",
-    explorer: "Explorer",
-    calculator: "Calculator",
-  };
-
-  return (
-    <div className="group relative bg-white rounded-2xl p-6 border border-gray-200 hover:border-indigo-300 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/10">
-      {/* Featured badge */}
-      {tool.featured && (
-        <div className="absolute -top-3 -right-3 bg-gradient-to-br from-indigo-500 to-violet-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">
-          Featured
-        </div>
-      )}
-
-      <div className="flex flex-col h-full">
-        {/* Top row: emoji + category */}
-        <div className="flex items-start justify-between mb-3">
-          <div className="text-4xl group-hover:scale-110 transition-transform duration-300">
-            {tool.emoji}
-          </div>
-          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${categoryColors[tool.category]}`}>
-            {categoryLabels[tool.category]}
-          </span>
-        </div>
-
-        {/* Name */}
-        <h3 className="text-lg font-bold text-gray-900 mb-1.5 group-hover:text-indigo-600 transition-colors">
-          {tool.name}
-        </h3>
-
-        {/* Tagline */}
-        <p className="text-sm text-gray-500 mb-4 flex-grow line-clamp-2">
-          {tool.tagline}
         </p>
-
-        {/* Bottom row: time + play button */}
-        <div className="flex items-center justify-between">
-          <span className="text-xs text-gray-400 font-medium">{tool.timeEstimate}</span>
-          <Link
-            href={tool.href}
-            className="inline-flex items-center gap-1.5 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold rounded-lg transition-all duration-200 group-hover:shadow-md group-hover:shadow-indigo-500/20"
-          >
-            Play Now
-            <span className="group-hover:translate-x-0.5 transition-transform">→</span>
-          </Link>
-        </div>
       </div>
     </div>
   );

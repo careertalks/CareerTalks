@@ -17,8 +17,8 @@ const elementColors: Record<string, string> = {
 const elementAccents: Record<string, string> = {
   Fire: "#EF4444",
   Earth: "#22C55E",
-  Air: "#3B82F6",
-  Water: "#06B6D4",
+  Air: "#2D5B78",
+  Water: "#2D5B78",
 };
 
 export default function ZodiacPage() {

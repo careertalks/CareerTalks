@@ -71,7 +71,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Science (PCM)",
     shortName: "PCM",
     icon: "🧮",
-    color: "#3B82F6",
+    color: "#2D5B78",
     description:
       "Physics, Chemistry, Mathematics focus for engineering and technology careers",
     coreSubjects: ["Physics", "Chemistry", "Mathematics"],
@@ -93,7 +93,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Science (PCB)",
     shortName: "PCB",
     icon: "🧬",
-    color: "#10B981",
+    color: "#2F6B4F",
     description:
       "Physics, Chemistry, Biology focus for medical and life sciences careers",
     coreSubjects: ["Physics", "Chemistry", "Biology"],
@@ -106,7 +106,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Science (PCMB)",
     shortName: "PCMB",
     icon: "🔬",
-    color: "#8B5CF6",
+    color: "#1F4A42",
     description:
       "All sciences combined for maximum flexibility across engineering, medicine, and research",
     coreSubjects: ["Physics", "Chemistry", "Mathematics", "Biology"],
@@ -130,7 +130,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Commerce (with Maths)",
     shortName: "Commerce + Maths",
     icon: "📊",
-    color: "#F59E0B",
+    color: "#B97A14",
     description: "Accounting, Business, Economics, and Mathematics for finance-focused careers",
     coreSubjects: ["Accountancy", "Business Studies", "Economics", "Mathematics"],
     optionalSubjects: ["Informatics Practices", "Legal Studies"],
@@ -168,7 +168,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Humanities / Arts",
     shortName: "Humanities",
     icon: "📚",
-    color: "#EC4899",
+    color: "#9A4A55",
     description:
       "History, Politics, Sociology, and Languages for law, education, and social impact careers",
     coreSubjects: ["History", "Political Science", "Sociology or Psychology", "Languages"],
@@ -194,7 +194,7 @@ export const subjectStreams: SubjectStream[] = [
     name: "Vocational / Skill-based",
     shortName: "Vocational",
     icon: "🛠️",
-    color: "#14B8A6",
+    color: "#2F6B4F",
     description:
       "Practical skill training in IT, Hospitality, Media, Retail, and Fashion for direct employment",
     coreSubjects: [

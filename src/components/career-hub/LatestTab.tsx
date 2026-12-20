@@ -99,7 +99,7 @@ export default function LatestTab({
         {[1, 2, 3, 4, 5].map((i) => (
           <div
             key={i}
-            className="bg-gray-50 border border-gray-100 rounded-xl p-4 animate-pulse"
+            className="bg-sage-light border border-sage rounded-lg p-4 animate-pulse"
           >
             <div className="h-4 bg-gray-200 rounded w-3/4 mb-2" />
             <div className="h-3 bg-gray-100 rounded w-1/2" />
@@ -112,11 +112,10 @@ export default function LatestTab({
   if (error) {
     return (
       <div className="text-center py-12">
-        <span className="text-3xl block mb-3">📡</span>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-soft">
           Could not load latest content right now.
         </p>
-        <p className="text-xs text-gray-400 mt-1">
+        <p className="text-xs text-ink-soft mt-1">
           We&apos;ll try again on the next page load.
         </p>
       </div>
@@ -126,8 +125,7 @@ export default function LatestTab({
   if (items.length === 0) {
     return (
       <div className="text-center py-12">
-        <span className="text-3xl block mb-3">📰</span>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-ink-soft">
           No articles found yet. Check back soon!
         </p>
       </div>
@@ -145,7 +143,7 @@ export default function LatestTab({
           className="w-1.5 h-1.5 rounded-full"
           style={{ background: clusterColor }}
         />
-        <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">
+        <span className="text-xs font-semibold text-ink-soft">
           Articles &amp; Industry News
         </span>
       </div>
@@ -165,7 +163,7 @@ export default function LatestTab({
               target={item.url.startsWith("/") ? "_self" : "_blank"}
               rel={item.url.startsWith("/") ? undefined : "noopener noreferrer"}
               onClick={onArticleRead}
-              className="group bg-white border border-gray-100 rounded-xl p-4 hover:border-gray-200 hover:shadow-sm transition-all block"
+              className="group bg-white border border-sage rounded-lg p-4 hover:border-sage  transition-all block"
             >
               <div className="flex gap-3 items-start">
                 {/* Icon or image */}
@@ -176,38 +174,30 @@ export default function LatestTab({
                     className="w-10 h-10 rounded-lg object-cover flex-shrink-0"
                     loading="lazy"
                   />
-                ) : (
-                  <span className="text-xl flex-shrink-0">
-                    {item.sourceType === "reddit"
-                      ? "💬"
-                      : item.sourceType === "devto"
-                      ? "👩‍💻"
-                      : "📰"}
-                  </span>
-                )}
+                ) : null}
 
                 <div className="min-w-0 flex-1">
                   {/* Meta row */}
                   <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                     <span
-                      className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+                      className="text-xs font-semibold px-2 py-0.5 rounded"
                       style={{ background: badge.bg, color: badge.color }}
                     >
                       {badge.label}
                     </span>
                     {isNew && (
-                      <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">
                         New
                       </span>
                     )}
-                    <span className="text-[11px] text-gray-400">
+                    <span className="text-xs text-ink-soft">
                       {timeAgo(item.publishedAt)}
                     </span>
                   </div>
 
                   {/* Title */}
                   <div
-                    className={`text-sm font-semibold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-2 ${
+                    className={`text-sm font-semibold text-ink group-hover:text-forest transition-colors line-clamp-2 ${
                       item.url.startsWith("/") ? "" : "font-medium"
                     }`}
                   >
@@ -217,20 +207,20 @@ export default function LatestTab({
                   {/* Meta footer */}
                   <div className="flex items-center gap-2.5 mt-1.5 flex-wrap">
                     {item.readTime && (
-                      <span className="text-[11px] text-gray-400">
-                        📖 {item.readTime}
+                      <span className="text-xs text-ink-soft">
+                        {item.readTime}
                       </span>
                     )}
                     {(item.tags || []).slice(0, 3).map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] text-gray-500 bg-gray-50 px-1.5 py-0.5 rounded"
+                        className="text-xs text-ink-soft bg-sage-light px-1.5 py-0.5 rounded"
                       >
                         {tag}
                       </span>
                     ))}
                     {!item.url.startsWith("/") && (
-                      <span className="text-[11px] text-gray-400">
+                      <span className="text-xs text-ink-soft">
                         ↗ Read on {item.source}
                       </span>
                     )}
@@ -243,13 +233,13 @@ export default function LatestTab({
       </div>
 
       {/* Attribution footer */}
-      <div className="mt-7 pt-5 border-t border-gray-100 text-center">
-        <p className="text-[11px] text-gray-400">
+      <div className="mt-7 pt-5 border-t border-sage text-center">
+        <p className="text-xs text-ink-soft">
           Curated from{" "}
           {uniqueSources.map((src, i) => (
             <span key={src}>
               {i > 0 && " · "}
-              <span className="text-gray-500">{src}</span>
+              <span className="text-ink-soft">{src}</span>
             </span>
           ))}
           {" "}and CareerTalks original content

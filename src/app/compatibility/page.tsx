@@ -308,7 +308,7 @@ export default function CompatibilityPage() {
     return (
       <>
         <InteractiveHero
-          badge="🎤 2-Player Game"
+          badge="A game for two"
           title="Career Compatibility"
           highlightedText="Compatibility"
           subtitle="Compare career interests with a friend! Are you career soulmates or perfect opposites? Find out in 3 minutes."
@@ -609,7 +609,7 @@ export default function CompatibilityPage() {
         <ConfettiEffect trigger={showConfetti} duration={4000} />
 
         <InteractiveHero
-          badge="🎊 Results!"
+          badge="Your results"
           title="Compatibility Results"
           highlightedText="Results"
           subtitle={`${player1Data.name} & ${player2Data.name}'s career match`}

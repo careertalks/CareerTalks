@@ -76,10 +76,10 @@ export default function SearchPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-2">
+      <h1 className="font-display text-[2.6rem] leading-tight font-normal text-forest-deep mb-2">
         Search CareerTalks
       </h1>
-      <p className="text-gray-500 mb-8">
+      <p className="text-ink-soft mb-8">
         Find career paths, tools, salary guides, and more.
       </p>
 
@@ -90,13 +90,13 @@ export default function SearchPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search careers, tools, skills..."
-          className="w-full px-5 py-4 bg-white border-2 border-gray-200 rounded-xl text-gray-900 placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-lg"
+          className="w-full px-5 py-4 bg-white border-2 border-sage rounded-md text-ink placeholder-gray-400 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 text-lg"
           autoFocus
         />
         {query && (
           <button
             onClick={() => setQuery("")}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xl"
+            className="absolute right-4 top-1/2 -translate-y-1/2 text-ink-soft hover:text-ink-soft text-xl"
           >
             &times;
           </button>
@@ -106,13 +106,13 @@ export default function SearchPage() {
       {/* Results */}
       {query.length >= 2 && (
         <div>
-          <p className="text-sm text-gray-400 mb-4">
+          <p className="text-sm text-ink-soft mb-4">
             {results.length} result{results.length !== 1 ? "s" : ""} for &ldquo;{query}&rdquo;
           </p>
 
           {results.length === 0 ? (
             <div className="text-center py-12">
-              <p className="text-gray-500 mb-4">
+              <p className="text-ink-soft mb-4">
                 No results found. Try a different search term.
               </p>
               <Link
@@ -128,14 +128,14 @@ export default function SearchPage() {
                 <Link
                   key={result.href}
                   href={result.href}
-                  className="flex items-start gap-4 p-4 rounded-xl border border-gray-100 hover:border-indigo-200 hover:bg-gray-50/50 transition-colors group"
+                  className="flex items-start gap-4 p-4 rounded-md border border-sage hover:border-indigo-200 hover:bg-gray-50/50 transition-colors group"
                 >
                   <span className="text-2xl flex-shrink-0 mt-0.5">
                     {result.icon}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-sm font-bold text-gray-900 group-hover:text-indigo-600 transition-colors">
+                      <h3 className="text-sm font-bold text-ink group-hover:text-indigo-600 transition-colors">
                         {result.title}
                       </h3>
                       <span
@@ -148,11 +148,11 @@ export default function SearchPage() {
                         {result.type === "career" ? "Career Path" : "Tool"}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-500 line-clamp-2">
+                    <p className="text-xs text-ink-soft line-clamp-2">
                       {result.description}
                     </p>
                     {result.extra && (
-                      <p className="text-xs text-gray-400 mt-1">
+                      <p className="text-xs text-ink-soft mt-1">
                         {result.extra}
                       </p>
                     )}
@@ -167,7 +167,7 @@ export default function SearchPage() {
       {/* Browse when no query */}
       {query.length < 2 && (
         <div>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">
+          <h2 className="text-lg font-semibold text-ink mb-4">
             Browse by Category
           </h2>
           <div className="grid sm:grid-cols-2 gap-3">
@@ -180,9 +180,9 @@ export default function SearchPage() {
                 return (
                   <div
                     key={clusterId}
-                    className="border border-gray-100 rounded-xl p-4"
+                    className="border border-sage rounded-md p-4"
                   >
-                    <h3 className="text-sm font-bold text-gray-900 mb-2">
+                    <h3 className="text-sm font-bold text-ink mb-2">
                       {cluster.title}
                     </h3>
                     <div className="space-y-1">
@@ -190,7 +190,7 @@ export default function SearchPage() {
                         <Link
                           key={career.slug}
                           href={`/careers/${career.slug}`}
-                          className="flex items-center gap-2 text-xs text-gray-500 hover:text-indigo-600 transition-colors py-0.5"
+                          className="flex items-center gap-2 text-xs text-ink-soft hover:text-indigo-600 transition-colors py-0.5"
                         >
                           <span>{career.icon}</span>
                           <span>{career.shortTitle}</span>

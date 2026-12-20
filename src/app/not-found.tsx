@@ -10,35 +10,26 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="min-h-[60vh] flex items-center justify-center px-4">
-      <div className="max-w-lg text-center">
-        <span className="text-6xl block mb-4">🔍</span>
-        <h1 className="text-3xl font-extrabold text-gray-900 mb-3">
-          Page Not Found
+    <section className="bg-paper min-h-[60vh] flex items-center px-5 sm:px-8">
+      <div className="max-w-6xl w-full mx-auto py-20">
+        <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
+          We couldn&apos;t find that page.
         </h1>
-        <p className="text-gray-500 mb-8 leading-relaxed">
-          We couldn&apos;t find what you&apos;re looking for. It may have been
-          moved or renamed. Try one of these instead:
+        <p className="mt-5 text-lg text-ink-soft max-w-xl leading-[1.7]">
+          It may have moved or been renamed. These are good places to pick up again:
         </p>
-
-        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        <div className="mt-8 flex flex-wrap items-center gap-6">
           <Link
             href="/"
-            className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-xl font-semibold hover:shadow-lg transition-all text-sm"
+            className="px-6 py-3.5 rounded-md bg-forest text-paper font-semibold hover:bg-forest-deep transition-colors"
           >
-            Go Home
+            Go to the homepage
           </Link>
-          <Link
-            href="/careers/ai-data-science"
-            className="inline-flex items-center justify-center px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold border-2 border-indigo-200 hover:bg-indigo-50 transition-colors text-sm"
-          >
-            Browse Careers
+          <Link href="/#careers" className="ink-link font-semibold text-forest">
+            The 20 careers
           </Link>
-          <Link
-            href="/tools"
-            className="inline-flex items-center justify-center px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold border-2 border-indigo-200 hover:bg-indigo-50 transition-colors text-sm"
-          >
-            Interactive Tools
+          <Link href="/tools" className="ink-link font-semibold text-forest">
+            Tools
           </Link>
         </div>
       </div>

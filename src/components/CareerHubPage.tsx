@@ -30,16 +30,16 @@ interface ProgressData {
 
 // ─── Cluster color mapping ───
 const CLUSTER_COLORS: Record<string, string> = {
-  tech: "#3B82F6",
-  business: "#F59E0B",
-  science: "#10B981",
-  creative: "#F43F5E",
+  tech: "#2D5B78",
+  business: "#B97A14",
+  science: "#2F6B4F",
+  creative: "#9A4A55",
 };
 
 const TAB_ACTIVE_CLASSES: Record<TabId, string> = {
-  latest: "bg-blue-500/20 text-blue-400",
-  practice: "bg-emerald-500/20 text-emerald-400",
-  earn: "bg-amber-500/20 text-amber-400",
+  latest: "text-paper border-marigold",
+  practice: "text-paper border-marigold",
+  earn: "text-paper border-marigold",
 };
 
 // ─── Default progress (used for SSR and initial client render) ───
@@ -98,7 +98,7 @@ export default function CareerHubPage({
 }: CareerHubPageProps) {
   const career = careerConfigs[careerSlug];
   const cluster = getClusterForCareer(careerSlug);
-  const clusterColor = CLUSTER_COLORS[career.cluster] || "#3B82F6";
+  const clusterColor = CLUSTER_COLORS[career.cluster] || "#2D5B78";
 
   // Tab state
   const [activeTab, setActiveTab] = useState<TabId>("latest");
@@ -168,74 +168,63 @@ export default function CareerHubPage({
 
   return (
     <>
-      {/* ═══════ HERO — light, soft ═══════ */}
-      <section className="bg-gradient-to-br from-gray-50 to-slate-100 border-b border-gray-200">
-        <div className="max-w-[900px] mx-auto px-6 pt-8 pb-7">
-          {/* Breadcrumb */}
-          <nav className="flex items-center gap-1.5 text-xs text-gray-400 mb-5">
-            <Link href="/" className="hover:text-blue-500 transition-colors">
-              Home
-            </Link>
-            <span>/</span>
-            <Link
-              href="/#careers"
-              className="hover:text-blue-500 transition-colors"
-            >
-              Careers
-            </Link>
-            <span>/</span>
-            <span className="text-gray-600 font-medium">{career.title}</span>
+      {/* ═══════ HERO ═══════ */}
+      <section className="bg-paper border-b border-sage">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-8 pt-10 pb-10">
+          <nav className="flex items-center gap-2 text-sm text-ink-soft mb-6" aria-label="Breadcrumb">
+            <Link href="/" className="ink-link hover:text-ink">Home</Link>
+            <span aria-hidden>/</span>
+            <Link href="/#careers" className="ink-link hover:text-ink">Careers</Link>
+            <span aria-hidden>/</span>
+            <span className="text-ink">{career.shortTitle}</span>
           </nav>
 
-          {/* Title row */}
-          <div className="flex items-center gap-3.5 mb-2 flex-wrap">
-            <span className="text-4xl">{career.icon}</span>
-            <h1 className="text-[28px] font-extrabold text-gray-900 tracking-tight">
-              {career.title}
-            </h1>
-            <span
-              className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full"
-              style={{
-                background: cluster.accentBg,
-                color: cluster.accent,
-              }}
-            >
-              {clusterConfigs[career.cluster].title}
-            </span>
-          </div>
-
-          {/* Description */}
-          <p className="text-sm text-gray-500 max-w-[540px] leading-relaxed mb-4">
+          <p className="text-sm font-semibold flex items-center gap-2" style={{ color: cluster.accent }}>
+            <span className="w-2 h-2 rounded-full" style={{ background: cluster.accent }} aria-hidden />
+            {clusterConfigs[career.cluster].title}
+          </p>
+          <h1 className="mt-2 font-display text-[2.5rem] sm:text-[3.25rem] leading-[1.08] tracking-[-0.01em] text-forest-deep">
+            {career.title}
+          </h1>
+          <p className="mt-4 text-lg text-ink-soft max-w-[600px] leading-[1.7]">
             {career.description}
           </p>
 
-          {/* Stats row */}
-          <div className="flex gap-2.5 flex-wrap">
-            <div className="bg-white border border-gray-200 rounded-lg px-3.5 py-1.5 inline-flex items-center gap-2">
-              <span className="text-[11px] text-gray-400">Avg Salary</span>
-              <span className="text-[13px] font-bold text-gray-800">
-                {career.stats.avgSalary}
-              </span>
+          <dl className="mt-7 grid sm:grid-cols-[auto_1fr] gap-x-10 gap-y-4 border-t border-sage pt-5 max-w-[720px]">
+            <div>
+              <dt className="text-sm text-ink-soft">Typical salary (US figure)</dt>
+              <dd className="mt-0.5 font-semibold text-ink">{career.stats.avgSalary} a year</dd>
             </div>
-            <div className="bg-white border border-gray-200 rounded-lg px-3.5 py-1.5 inline-flex items-center gap-2">
-              <span className="text-[11px] text-gray-400">Growth</span>
-              <span className="text-[13px] font-bold text-gray-800">
-                ▲ {career.stats.growthRate}
-              </span>
+            <div>
+              <dt className="text-sm text-ink-soft">Common starting roles</dt>
+              <dd className="mt-0.5 font-semibold text-ink">{career.stats.topRoles.join(", ")}</dd>
             </div>
-            <div className="bg-white border border-gray-200 rounded-lg px-3.5 py-1.5 inline-flex items-center gap-2">
-              <span className="text-[11px] text-gray-400">Top Roles</span>
-              <span className="text-[13px] font-bold text-gray-800">
-                {career.stats.topRoles.join(" · ")}
+          </dl>
+
+          {careerSlug === "product-management" && (
+            <a
+              href="https://prepare-me-pink.vercel.app/pm"
+              target="_blank"
+              rel="noopener"
+              className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-forest-deep text-paper px-6 py-5 max-w-[720px] group"
+            >
+              <span>
+                <span className="block font-display text-xl">Could you pass a PM interview today?</span>
+                <span className="block text-sm text-sage mt-1">
+                  A 6-minute practice interview with a score and the one thing to fix first. Day 1 is free. For ages 18 and over.
+                </span>
               </span>
-            </div>
-          </div>
+              <span className="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-md bg-marigold text-forest-deep font-semibold group-hover:bg-marigold-soft transition-colors">
+                Take the free PM check
+              </span>
+            </a>
+          )}
         </div>
       </section>
 
       {/* ═══════ STICKY PROGRESS BAR — DARK ═══════ */}
-      <div className="sticky top-[56px] z-40 bg-[#0f172a] border-b border-blue-500/20 shadow-lg shadow-black/15">
-        <div className="max-w-[900px] mx-auto px-6">
+      <div className="sticky top-16 z-40 bg-forest-deep">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-8">
           {/* Progress row */}
           <div className="flex items-center justify-between py-3.5 flex-wrap gap-3">
             <ProgressRings
@@ -243,17 +232,15 @@ export default function CareerHubPage({
               clusterColor={clusterColor}
             />
             <div className="text-right">
-              <div className="text-[11px] text-gray-400">
-                {cycle.start} – {cycle.end}
+              <div className="text-xs text-sage/80">
+                {cycle.start ? `Your progress, ${cycle.start} to ${cycle.end}` : "Your progress"}
               </div>
-              <div className="text-[11px] text-amber-400 mt-0.5">
-                🏆 Top students have completed 8/10 this cycle
-              </div>
+              <div className="text-xs text-sage/60 mt-0.5">Saved on this device only</div>
             </div>
           </div>
 
           {/* Tab row */}
-          <div className="flex gap-1 pb-2.5">
+          <div className="flex gap-6" role="tablist">
             {(
               [
                 { id: "latest" as TabId, label: "Latest", count: notifCounts.latest },
@@ -264,19 +251,21 @@ export default function CareerHubPage({
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
+                role="tab"
+                aria-selected={activeTab === tab.id}
                 className={`
-                  relative px-4 py-2 text-xs font-semibold rounded-md
-                  transition-all cursor-pointer border-none
+                  relative pt-1 pb-3 text-sm font-semibold
+                  transition-colors cursor-pointer border-b-2
                   ${
                     activeTab === tab.id
                       ? TAB_ACTIVE_CLASSES[tab.id]
-                      : "text-gray-500 hover:text-gray-200 hover:bg-slate-800/60"
+                      : "text-sage/70 border-transparent hover:text-paper"
                   }
                 `}
               >
                 {tab.label}
                 {tab.count > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full text-[9px] font-bold text-white flex items-center justify-center">
+                  <span className="absolute -top-1 -right-4 min-w-4 h-4 px-1 bg-marigold rounded-full text-[10px] font-bold text-forest-deep flex items-center justify-center">
                     {tab.count}
                   </span>
                 )}
@@ -287,8 +276,8 @@ export default function CareerHubPage({
       </div>
 
       {/* ═══════ CONTENT AREA ═══════ */}
-      <div className="bg-white min-h-[400px]">
-        <div className="max-w-[900px] mx-auto px-6 py-8">
+      <div className="bg-paper min-h-[400px]">
+        <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-10">
           {activeTab === "latest" && (
             <LatestTab
               careerSlug={careerSlug}
@@ -318,33 +307,25 @@ export default function CareerHubPage({
 
       {/* ═══════ RELATED CAREERS ═══════ */}
       {relatedCareers.length > 0 && (
-        <section className="border-t border-gray-200 bg-gray-50">
-          <div className="max-w-[900px] mx-auto px-6 py-8">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-3.5">
-              Related Career Paths
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-              {relatedCareers.map((related) => {
-                const relCluster = clusterConfigs[related.cluster];
-                return (
-                  <Link
-                    key={related.slug}
-                    href={`/careers/${related.slug}`}
-                    className="group flex items-center gap-2.5 bg-white border border-gray-200 rounded-xl p-4 hover:border-gray-300 hover:shadow-sm transition-all"
-                  >
-                    <span className="text-[22px]">{related.icon}</span>
-                    <div>
-                      <div className="text-sm font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                        {related.shortTitle}
-                      </div>
-                      <span className="text-[11px] text-emerald-600">
-                        ▲ {related.stats.growthRate} growth
-                      </span>
-                    </div>
+        <section className="border-t border-sage bg-sage-light">
+          <div className="max-w-[960px] mx-auto px-5 sm:px-8 py-12">
+            <h2 className="font-display text-2xl text-forest-deep mb-5">
+              Related careers in {clusterConfigs[career.cluster].title}
+            </h2>
+            <ul className="grid sm:grid-cols-3 gap-x-8 border-t border-sage">
+              {relatedCareers.map((related) => (
+                <li key={related.slug} className="border-b border-sage">
+                  <Link href={`/careers/${related.slug}`} className="group block py-4">
+                    <span className="ink-link font-semibold text-ink group-hover:text-forest-deep">
+                      {related.shortTitle}
+                    </span>
+                    <span className="block text-sm text-ink-soft mt-1 line-clamp-2">
+                      {related.description}
+                    </span>
                   </Link>
-                );
-              })}
-            </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       )}

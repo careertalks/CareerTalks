@@ -370,7 +370,6 @@ export default function DayInLifePage() {
         {/* Hero Section */}
         <section className="relative overflow-hidden hero-dark noise-overlay">
           <div className="absolute inset-0 dot-pattern opacity-20" />
-          <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl" />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
             <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6 animate-fade-in-up">
@@ -671,10 +670,6 @@ export default function DayInLifePage() {
         {/* Completion Hero */}
         <section className="relative overflow-hidden hero-dark noise-overlay">
           <div className="absolute inset-0 dot-pattern opacity-20" />
-          <div
-            className="absolute top-20 right-10 w-72 h-72 rounded-full blur-3xl opacity-30 animate-pulse"
-            style={{ background: cluster.accent }}
-          />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
             <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6 animate-fade-in-up">

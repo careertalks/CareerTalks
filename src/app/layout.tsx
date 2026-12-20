@@ -91,7 +91,7 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className="min-h-screen flex flex-col bg-white">
+      <body className="min-h-screen flex flex-col bg-paper">
         <WebsiteJsonLd />
         <EducationalOrganizationJsonLd />
         <Navbar />

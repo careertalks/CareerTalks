@@ -171,8 +171,6 @@ export default function InteractiveToolsShowcase() {
     <section className="relative overflow-hidden py-16 sm:py-20 bg-gradient-to-b from-indigo-950 to-gray-900">
       {/* Background decorative elements */}
       <div className="absolute inset-0 dot-pattern opacity-20" />
-      <div className="absolute top-20 right-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-10 left-10 w-80 h-80 bg-violet-500/10 rounded-full blur-3xl" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
         {/* Section header */}

@@ -10,16 +10,16 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
-      <h1 className="text-3xl font-extrabold text-gray-900 mb-8">
+      <h1 className="font-display text-[2.6rem] leading-tight font-normal text-forest-deep mb-8">
         Terms of Use
       </h1>
-      <p className="text-sm text-gray-400 mb-8">
+      <p className="text-sm text-ink-soft mb-8">
         Last updated: March 2026
       </p>
 
-      <div className="prose prose-gray max-w-none space-y-6 text-gray-600 leading-relaxed">
+      <div className="prose prose-gray max-w-none space-y-6 text-ink-soft leading-relaxed">
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Acceptance of Terms
           </h2>
           <p>
@@ -29,7 +29,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Free Access
           </h2>
           <p>
@@ -40,7 +40,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Content & Information
           </h2>
           <p>
@@ -58,7 +58,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Not Professional Advice
           </h2>
           <p>
@@ -70,7 +70,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Interactive Tools
           </h2>
           <p>
@@ -82,7 +82,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Intellectual Property
           </h2>
           <p>
@@ -94,7 +94,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             External Links
           </h2>
           <p>
@@ -105,7 +105,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Changes to Terms
           </h2>
           <p>
@@ -116,7 +116,7 @@ export default function TermsPage() {
         </section>
 
         <section>
-          <h2 className="text-xl font-bold text-gray-900 mt-8 mb-3">
+          <h2 className="text-xl font-semibold text-ink mt-8 mb-3">
             Contact
           </h2>
           <p>
@@ -126,7 +126,7 @@ export default function TermsPage() {
         </section>
       </div>
 
-      <div className="mt-12 pt-8 border-t border-gray-100">
+      <div className="mt-12 pt-8 border-t border-sage">
         <Link
           href="/"
           className="text-sm font-semibold text-indigo-600 hover:text-violet-600 transition-colors"

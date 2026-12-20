@@ -13,9 +13,25 @@ CareerTalks (careertalks.space) is a free career guidance platform built with Ne
 - **Analytics**: GA4 (G-HNDHCJR8L4)
 - **Domain**: `careertalks.space` (non-www is canonical, www redirects via Vercel dashboard)
 
-## Career Hub Revamp (April 2026)
+## Design refresh (December 2026): the current look
 
-### Design System
+Quiet and editorial, meant to read as trustworthy rather than templated.
+- **Colours** (tokens in `src/app/globals.css`): paper #F6F7F4, ink #1B2B28, ink-soft #55655F,
+  forest #1F4A42, forest-deep #15352F, sage #DCE5DF, marigold #E3A53B (accents only).
+- **Type:** Newsreader (serif, `font-display`) for headings; Hanken Grotesk for everything else.
+  Both load via `next/font` in `layout.tsx`.
+- **Old Tailwind colours are retuned in `@theme`:** indigo/violet/purple map to forest, blue/cyan to
+  a muted harbour blue, emerald/teal to green, amber/orange to marigold, rose/pink to clay, slate to
+  green-grey. Old classes therefore render in the new palette; prefer the named tokens in new code.
+- **Old effect classes are neutralised:** `.glass`, `.gradient-text`, `.glow-*`, `.dot-pattern` and
+  `.hero-dark` (now solid forest-deep, serif h1).
+- **Don't use:** gradients, glass, glows, emoji as icons, uppercase tracked labels, or claims we can't
+  prove (no "5,000+ students" style stats).
+- **Links:** `.ink-link` gives the marigold underline on hover (also inside `.group`).
+
+## Career Hub Revamp (April 2026), superseded visually by the refresh above
+
+### Design System (old)
 - **Visual hierarchy**: Light body + single dark sticky progress bar (the focal point)
 - **Theme**: White (#ffffff) body, dark bar (#0f172a), frosted glass navbar
 - **Cluster colors**: Tech #3B82F6 (blue), Business #F59E0B (amber), Science #10B981 (green), Creative #F43F5E (rose)

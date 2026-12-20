@@ -114,10 +114,6 @@ export default function SkillMatchPage() {
         {/* Hero Section */}
         <div className="hero-dark text-white py-20 relative overflow-hidden">
           {/* Accent glow orb */}
-          <div
-            className="absolute top-0 right-1/4 w-96 h-96 rounded-full blur-3xl opacity-20 animate-pulse"
-            style={{ backgroundColor: topCluster?.accent || "#4f46e5" }}
-          />
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
             <div className="inline-block mb-4 px-4 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/40">
               <span className="text-sm font-medium text-indigo-300">

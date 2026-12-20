@@ -156,7 +156,6 @@ export default async function ComparePage({
         {/* Career headers */}
         <div className="grid grid-cols-3 gap-4 mb-8">
           <div className="text-center">
-            <span className="text-3xl block mb-2">{a.icon}</span>
             <Link
               href={`/careers/${slugA}`}
               className="text-sm font-bold text-indigo-600 hover:text-violet-600"
@@ -173,7 +172,6 @@ export default async function ComparePage({
             <span className="text-gray-300 font-bold text-lg">VS</span>
           </div>
           <div className="text-center">
-            <span className="text-3xl block mb-2">{b.icon}</span>
             <Link
               href={`/careers/${slugB}`}
               className="text-sm font-bold text-indigo-600 hover:text-violet-600"

@@ -91,9 +91,9 @@ export default function CareerExplorerPage() {
   };
 
   const getGrowthColor = (growth: number): string => {
-    if (growth >= 20) return "#10B981";
-    if (growth >= 15) return "#3B82F6";
-    if (growth >= 10) return "#F59E0B";
+    if (growth >= 20) return "#2F6B4F";
+    if (growth >= 15) return "#2D5B78";
+    if (growth >= 10) return "#B97A14";
     return "#6B7280";
   };
 

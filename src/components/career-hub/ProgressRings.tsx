@@ -47,7 +47,7 @@ function Ring({
             cy="28"
             r={RING_RADIUS}
             fill="none"
-            stroke="#1e293b"
+            stroke="rgba(255,255,255,0.14)"
             strokeWidth="4"
           />
           {/* Fill arc */}
@@ -67,11 +67,11 @@ function Ring({
           />
         </svg>
         {/* Center text */}
-        <div className="absolute inset-0 flex items-center justify-center text-[11px] font-bold text-gray-100">
+        <div className="absolute inset-0 flex items-center justify-center text-xs font-bold text-gray-100">
           {displayText}
         </div>
       </div>
-      <span className="text-[9px] font-semibold uppercase tracking-wider text-gray-400">
+      <span className="text-xs font-semibold text-ink-soft">
         {label}
       </span>
     </div>
@@ -86,19 +86,19 @@ export default function ProgressRings({
     <div className="flex items-center gap-7">
       <Ring
         label="Knowledge"
-        color="#3B82F6"
+        color="#A9C0CF"
         done={progress.knowledge.done}
         total={progress.knowledge.total}
       />
       <Ring
         label="Skills"
-        color="#10B981"
+        color="#A6C6B5"
         done={progress.skills.done}
         total={progress.skills.total}
       />
       <Ring
         label="Experience"
-        color="#F59E0B"
+        color="#E3A53B"
         done={progress.experience.done}
         total={progress.experience.total}
       />

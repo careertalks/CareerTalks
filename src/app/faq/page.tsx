@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import NewsletterCTA from "@/components/NewsletterCTA";
 
 import { FAQPageJsonLd } from "@/components/JsonLd";
@@ -63,27 +62,23 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="bg-white border border-gray-100 rounded-xl overflow-hidden hover:border-indigo-200 transition-colors">
+    <div className="border-b border-sage">
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full flex items-center justify-between px-6 py-5 text-left"
+        aria-expanded={isOpen}
+        className="group w-full flex items-start justify-between gap-6 py-5 text-left"
       >
-        <span className="font-semibold text-gray-900 text-sm sm:text-base pr-4">
-          {question}
-        </span>
+        <span className="text-lg font-semibold text-ink group-hover:text-forest-deep">{question}</span>
         <span
-          className={`text-indigo-500 text-xl font-light flex-shrink-0 transition-transform duration-200 ${
+          aria-hidden
+          className={`mt-0.5 text-2xl leading-none text-forest transition-transform duration-200 ${
             isOpen ? "rotate-45" : ""
           }`}
         >
           +
         </span>
       </button>
-      {isOpen && (
-        <div className="px-6 pb-5">
-          <p className="text-sm text-gray-500 leading-relaxed">{answer}</p>
-        </div>
-      )}
+      {isOpen && <p className="pb-6 -mt-1 text-ink-soft leading-[1.75] max-w-[640px]">{answer}</p>}
     </div>
   );
 }
@@ -93,67 +88,38 @@ export default function FAQPage() {
     <>
       <FAQPageJsonLd faqs={faqs} />
 
-      {/* Hero */}
-      <section className="relative overflow-hidden hero-dark noise-overlay">
-        <div className="absolute inset-0 dot-pattern opacity-20" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
-          <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6">
-            <span className="text-sm">&#x2753;</span>
-            <span className="text-xs font-semibold text-indigo-200 tracking-wide">
-              Got Questions?
-            </span>
+      <div className="bg-paper">
+        <header className="border-b border-sage">
+          <div className="max-w-[760px] mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-20">
+            <h1 className="font-display text-[2.75rem] sm:text-[3.5rem] leading-[1.05] text-forest-deep">
+              Common questions
+            </h1>
+            <p className="mt-5 text-xl text-ink-soft leading-[1.6]">
+              How CareerTalks works, what&apos;s free, and where to start if you feel stuck.
+            </p>
           </div>
+        </header>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight">
-            Frequently Asked Questions
-          </h1>
-          <p className="text-lg text-indigo-200 max-w-2xl mx-auto leading-relaxed">
-            Everything you need to know about CareerTalks and how to make the most of it.
-          </p>
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 35C840 40 960 50 1080 50C1200 50 1320 40 1380 35L1440 30V60H1380C1320 60 1200 60 1080 60C960 60 840 60 720 60C600 60 480 60 360 60C240 60 120 60 60 60H0Z" fill="white"/>
-          </svg>
-        </div>
-      </section>
-
-      {/* FAQ List */}
-      <section className="py-12 sm:py-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="space-y-3">
+        <section className="max-w-[760px] mx-auto px-5 sm:px-8 py-10 sm:py-14">
+          <div className="border-t border-sage">
             {faqs.map((faq) => (
               <FAQItem key={faq.question} question={faq.question} answer={faq.answer} />
             ))}
           </div>
 
-          <div className="text-center mt-12">
-            <p className="text-gray-500 text-sm mb-4">
-              Still have questions? We&apos;d love to help.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <Link
-                href="/#careers"
-                className="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-xl font-semibold hover:shadow-lg hover:shadow-indigo-500/20 transition-all hover:-translate-y-0.5 text-sm"
-              >
-                Explore Career Paths
-              </Link>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center px-6 py-3 bg-white text-indigo-700 rounded-xl font-semibold border-2 border-indigo-200 hover:bg-indigo-50 hover:border-indigo-300 transition-colors text-sm"
-              >
-                Learn About Us
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+          <p className="mt-10 text-ink-soft">
+            Still have a question? Write to us at{" "}
+            <a href="mailto:hello@careertalks.space" className="ink-link font-semibold text-forest">
+              hello@careertalks.space
+            </a>
+            .
+          </p>
+        </section>
+      </div>
 
       {/* Newsletter */}
-      <section className="py-12 bg-gray-50/50">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
+      <section className="py-14 bg-paper border-t border-sage">
+        <div className="max-w-[760px] mx-auto px-5 sm:px-8">
           <NewsletterCTA />
         </div>
       </section>
