@@ -80,7 +80,12 @@ function CareerFit({ match, result, rank }: { match: Match; result: AssessmentRe
   const warn = watchOut(match);
   return (
     <article className={`rounded-xl border border-sage bg-white ${lead ? "p-6 sm:p-10" : "p-5 sm:p-7"}`}>
-      <div className={lead && careerArt[match.slug] ? "grid gap-8 md:grid-cols-[1.1fr_1fr] items-start" : ""}>
+      <div className={lead && careerArt[match.slug] ? "grid gap-6 md:gap-8 md:grid-cols-[1.1fr_1fr] items-start" : ""}>
+        {lead ? (
+          <Illustration slug={match.slug} className="aspect-[4/3] md:order-last" />
+        ) : (
+          <Illustration slug={match.slug} className="aspect-[16/9] -mt-1 mb-5" />
+        )}
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
             <h3 className={`font-display text-forest-deep ${lead ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{career.title}</h3>
@@ -118,7 +123,6 @@ function CareerFit({ match, result, rank }: { match: Match; result: AssessmentRe
             <span className="ink-link">Read the {career.shortTitle} guide</span>
           </Link>
         </div>
-        {lead && <Illustration slug={match.slug} className="aspect-[4/3]" />}
       </div>
     </article>
   );

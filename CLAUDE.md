@@ -34,6 +34,9 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
   underline, arrow, tick box, squiggle and handwritten notes. Use them to point at what matters
   (the answer, the next step), like a teacher marking a sheet; at most a few per page. `draw` makes
   a mark wipe in once on load; dark `.hero-dark` titles get a marigold underline from CSS.
+- **Career illustrations:** one hand-drawn ink-and-watercolour picture per career in
+  `public/images/careers/<slug>.webp` (1200x900), listed with alt text in `src/lib/career-art.ts`.
+  Used on the Career Assessment result cards. Prompts for new ones: `../illustration-prompts.md`.
 
 ## Career Hub Revamp (April 2026), superseded visually by the refresh above
 
