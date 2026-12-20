@@ -178,17 +178,23 @@
   --color-slate-950: #111B19;
 
   /* ===== 2027 REFRESH: quiet, editorial palette ===== */
-  --color-paper: #F6F7F4;
+  /* Softer, sage-grey paper: less glare than near-white. */
+  --color-paper: #E8ECE4;
+  /* "white" is a raised surface on the paper, never pure #fff. */
+  --color-white: #F4F6F1;
+  --color-gray-50: #EEF1EB;
+  --color-gray-100: #E2E7DF;
   --color-ink: #1B2B28;
   --color-ink-soft: #55655F;
   --color-forest: #1F4A42;
   --color-forest-deep: #15352F;
-  --color-sage: #DCE5DF;
-  --color-sage-light: #ECF1ED;
+  --color-sage: #CDD8CF;
+  --color-sage-light: #DDE5DC;
   --color-marigold: #E3A53B;
   --color-marigold-soft: #F6E3BE;
 
   --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-hand: var(--font-caveat), "Comic Sans MS", cursive;
   --font-sans: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
   --font-heading: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
   --font-body: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
@@ -224,7 +230,7 @@ html {
 body {
   font-family: var(--font-body);
   color: var(--color-ink);
-  background: #ffffff;
+  background: var(--color-paper);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -238,7 +244,7 @@ body {
 }
 
 .glass {
-  background: #ffffff;
+  background: var(--color-white);
   border: 1px solid var(--color-sage);
 }
 
@@ -551,4 +557,24 @@ body {
 
 .animate-confetti-fall {
   animation: confetti-fall 3s ease-in forwards;
+}
+
+/* ===== Hand-drawn marks ===== */
+/* The one orchestrated motion on a page: a mark drawing itself once. */
+.hand-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: hand-draw 0.9s ease-out 0.35s forwards;
+}
+.hand-draw path + path {
+  animation-delay: 0.8s;
+}
+@keyframes hand-draw {
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hand-draw path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }

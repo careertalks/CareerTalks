@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HandArrow, HandCircle, HandNote, HandUnderline } from "@/components/HandDrawn";
 import {
   clusterConfigs,
   careerConfigs,
@@ -77,7 +78,12 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20">
           <div className="max-w-xl">
             <h1 className="font-display text-[2.75rem] sm:text-[3.6rem] leading-[1.05] tracking-[-0.015em] text-forest-deep">
-              Find the work that fits you, then get ready for it.
+              Find the work that{" "}
+              <span className="relative inline-block">
+                fits you
+                <HandUnderline draw className="absolute left-0 bottom-[0.02em] h-[0.18em] w-full text-marigold" />
+              </span>
+              , then get ready for it.
             </h1>
             <p className="mt-7 text-lg leading-[1.7] text-ink-soft">
               Plain-spoken guides to 20 careers: what the work is really like, what it
@@ -95,16 +101,21 @@ export default function Home() {
                 Not sure yet? Take the 3-minute quiz
               </Link>
             </div>
-            <p className="mt-8 text-sm text-ink-soft">
+            <div className="mt-3 hidden sm:flex items-start gap-1 pl-[13.5rem] text-forest" aria-hidden>
+              <HandArrow className="h-10 w-10 -scale-x-100 rotate-180 text-marigold" />
+              <HandNote className="pt-5 whitespace-nowrap">you&rsquo;ll get one career and a 7-day plan</HandNote>
+            </div>
+            <p className="mt-6 sm:mt-2 text-sm text-ink-soft">
               Everything here is free to read, with no sign-up.
             </p>
           </div>
 
           {/* The index: the one memorable element on the page */}
           <div id="careers" className="scroll-mt-24">
-            <h2 className="font-display text-2xl text-forest-deep pb-4 border-b-2 border-forest-deep">
-              The 20 careers
-            </h2>
+            <div className="flex items-end justify-between gap-4 pb-4 border-b-2 border-forest-deep">
+              <h2 className="font-display text-2xl text-forest-deep">The 20 careers</h2>
+              <HandNote className="text-ink-soft whitespace-nowrap text-[1.25rem] -mb-0.5">pick one, read for 10 min</HandNote>
+            </div>
             <div className="grid sm:grid-cols-2 gap-x-10">
               {clusterOrder.map((id) => (
                 <div key={id} className="pt-6">
@@ -165,11 +176,14 @@ export default function Home() {
           <figure className="bg-paper text-ink rounded-lg p-7 sm:p-8 max-w-md lg:justify-self-end w-full">
             <figcaption className="text-sm text-ink-soft">Example result</figcaption>
             <div className="mt-4 flex items-baseline gap-2">
-              <span className="font-display text-6xl text-forest-deep leading-none">6.5</span>
+              <span className="relative font-display text-6xl text-forest-deep leading-none px-2">
+                6.5
+                <HandCircle className="absolute -inset-x-3 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+1.5rem)] text-marigold" />
+              </span>
               <span className="text-ink-soft">out of 10</span>
             </div>
             <div className="mt-6 pt-5 border-t border-sage">
-              <p className="text-sm font-semibold text-forest">Fix this first</p>
+              <HandNote className="text-forest block">fix this first</HandNote>
               <p className="mt-1.5 leading-relaxed">
                 You jumped to features. Start by saying which user you are solving for,
                 and why them.
