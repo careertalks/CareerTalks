@@ -1,753 +1,438 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { careerConfigs, clusterConfigs } from "@/lib/career-config";
-import type { Cluster, CareerSlug, CareerConfig } from "@/lib/career-config";
+import Image from "next/image";
+import { careerConfigs, getAllCareerSlugs } from "@/lib/career-config";
+import type { CareerSlug } from "@/lib/career-config";
+import { careerNotes, compareSlug } from "@/lib/quiz-data";
+import {
+  assessmentQuestions,
+  axes,
+  fitLabel,
+  partNames,
+  portrait,
+  scaleText,
+  scoreAssessment,
+  watchOut,
+  whyItFits,
+  type AssessmentResult,
+  type Match,
+} from "@/lib/assessment";
+import { careerArt } from "@/lib/career-art";
+import SevenDayPlan, { PM_CHECK_URL, type Step } from "@/components/SevenDayPlan";
 import ShareButton from "@/components/ShareButton";
-import { InteractiveHero, ProgressIndicator, ConfettiEffect } from "@/components/interactive";
+import { HandArrow, HandCircle, HandNote, HandSquiggle, HandUnderline } from "@/components/HandDrawn";
 import { unlockBadge } from "@/lib/badges";
 
-// ===== TYPE DEFINITIONS =====
-type PersonalityAxis = "A" | "C" | "I" | "Co" | "S" | "F" | "L" | "Sp";
-type PersonalityArchetype =
-  | "The Analyst"
-  | "The Researcher"
-  | "The Innovator"
-  | "The Designer"
-  | "The Leader"
-  | "The Expert";
+const TOTAL = assessmentQuestions.length;
+const SAVE_KEY = "ct-assessment-answers";
 
-interface AssessmentQuestion {
-  id: number;
-  dimension: "interest" | "personality" | "values";
-  question: string;
-  options: {
-    label: string;
-    clusters?: Cluster[];
-    personalityAxes?: PersonalityAxis[];
-  }[];
+/* ---------- Pieces of the result ---------- */
+
+/** One work-style scale, with a pen dot where the person sits. */
+function Scale({ result, axis }: { result: AssessmentResult; axis: (typeof axes)[number] }) {
+  const v = result.style[axis.id]; // +1 is the left pole
+  const pct = Math.round(((1 - v) / 2) * 100);
+  return (
+    <div>
+      <div className="flex justify-between gap-4 text-sm font-semibold text-ink">
+        <span className={v >= 0.2 ? "text-forest" : "text-ink-soft"}>{axis.left}</span>
+        <span className={`text-right ${v <= -0.2 ? "text-forest" : "text-ink-soft"}`}>{axis.right}</span>
+      </div>
+      <div className="relative h-8 mt-1">
+        <svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden className="absolute inset-x-0 top-3 h-3 w-full text-ink-soft/60">
+          <path d="M2 10 C 60 7, 120 13, 180 9 S 260 11, 298 10" fill="none" stroke="currentColor" strokeWidth={1.5} vectorEffect="non-scaling-stroke" strokeLinecap="round" />
+        </svg>
+        <span
+          className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 h-5 w-5 rounded-full bg-marigold border-2 border-forest-deep"
+          style={{ left: `${Math.min(96, Math.max(4, pct))}%` }}
+          aria-hidden
+        />
+      </div>
+      <p className="mt-1 text-ink leading-relaxed">{scaleText(result.style, axis.id)}</p>
+      <span className="sr-only">
+        {Math.abs(v) < 0.2 ? "You sit in the middle." : `You lean towards ${v >= 0 ? axis.left : axis.right}.`}
+      </span>
+    </div>
+  );
 }
 
-interface PersonalityProfile {
-  A: number;
-  C: number;
-  I: number;
-  Co: number;
-  S: number;
-  F: number;
-  L: number;
-  Sp: number;
+function Illustration({ slug, className = "" }: { slug: CareerSlug; className?: string }) {
+  const art = careerArt[slug];
+  if (!art) return null;
+  return (
+    <div className={`relative overflow-hidden rounded-lg border border-sage bg-sage-light ${className}`}>
+      <Image src={art.src} alt={art.alt} width={1200} height={900} className="h-full w-full object-cover" />
+    </div>
+  );
 }
 
-interface CareerMatch {
-  slug: CareerSlug;
-  title: string;
-  cluster: Cluster;
-  icon: string;
-  matchScore: number;
+function CareerFit({ match, result, rank }: { match: Match; result: AssessmentResult; rank: number }) {
+  const career = careerConfigs[match.slug];
+  const note = careerNotes[match.slug];
+  const lead = rank === 0;
+  const reasons = whyItFits(
+    match,
+    result,
+    lead || careerConfigs[match.slug].cluster !== careerConfigs[result.matches[0].slug].cluster
+  );
+  const warn = watchOut(match);
+  return (
+    <article className={`rounded-xl border border-sage bg-white ${lead ? "p-6 sm:p-10" : "p-5 sm:p-7"}`}>
+      <div className={lead && careerArt[match.slug] ? "grid gap-8 md:grid-cols-[1.1fr_1fr] items-start" : ""}>
+        <div>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+            <h3 className={`font-display text-forest-deep ${lead ? "text-3xl sm:text-4xl" : "text-2xl"}`}>{career.title}</h3>
+            <p className="text-ink-soft">
+              <span className="font-semibold text-ink">{fitLabel(match.score)}</span>, {match.score} out of 100
+            </p>
+          </div>
+          <h4 className="mt-5 font-semibold text-ink">Why it fits you</h4>
+          <ul className="mt-2 space-y-2">
+            {reasons.map((r) => (
+              <li key={r} className="flex gap-3 text-ink leading-relaxed">
+                <span aria-hidden className="text-marigold font-bold">+</span>
+                <span>{r}</span>
+              </li>
+            ))}
+          </ul>
+          {warn && (
+            <>
+              <h4 className="mt-5 font-semibold text-ink">Worth checking</h4>
+              <p className="mt-2 flex gap-3 text-ink leading-relaxed">
+                <span aria-hidden className="text-rose-600 font-bold">!</span>
+                <span>{warn}</span>
+              </p>
+            </>
+          )}
+          {lead && (
+            <>
+              <h4 className="mt-5 font-semibold text-ink">What a week looks like</h4>
+              <p className="mt-2 text-ink leading-relaxed">{note.day}</p>
+              <h4 className="mt-5 font-semibold text-ink">The hard part</h4>
+              <p className="mt-2 text-ink leading-relaxed">{note.hard}</p>
+            </>
+          )}
+          <Link href={`/careers/${match.slug}`} className="group inline-block mt-6 font-semibold text-forest">
+            <span className="ink-link">Read the {career.shortTitle} guide</span>
+          </Link>
+        </div>
+        {lead && <Illustration slug={match.slug} className="aspect-[4/3]" />}
+      </div>
+    </article>
+  );
 }
 
-interface AssessmentResults {
-  clusterScores: Record<Cluster, number>;
-  personalityProfile: PersonalityProfile;
-  archetype: PersonalityArchetype;
-  topCareers: CareerMatch[];
+/** A card made to be screenshotted and shared. */
+function ResultCard({ result }: { result: AssessmentResult }) {
+  const top3 = result.matches.slice(0, 3);
+  return (
+    <div className="mx-auto max-w-[420px] rounded-2xl bg-forest-deep text-[#F4F6F1] p-7 sm:p-8">
+      <HandNote className="text-marigold block">my career portrait</HandNote>
+      <p className="mt-2 font-display text-[2.1rem] leading-tight">{result.name}</p>
+      <div className="mt-6 space-y-4">
+        {axes.map((a) => {
+          const v = result.style[a.id];
+          const pct = Math.min(96, Math.max(4, Math.round(((1 - v) / 2) * 100)));
+          return (
+            <div key={a.id}>
+              <div className="flex justify-between text-xs text-[#C9D6CF]">
+                <span>{a.left}</span>
+                <span>{a.right}</span>
+              </div>
+              <div className="relative mt-1 h-3">
+                <div className="absolute inset-x-0 top-1/2 h-px bg-[#C9D6CF]/50" />
+                <span className="absolute top-1/2 h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-marigold" style={{ left: `${pct}%` }} />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <p className="mt-7 text-sm text-[#C9D6CF]">Careers that fit</p>
+      <ol className="mt-2 space-y-1">
+        {top3.map((m, i) => (
+          <li key={m.slug} className="flex justify-between gap-4">
+            <span className={i === 0 ? "font-semibold" : ""}>
+              {i + 1}. {careerConfigs[m.slug].title}
+            </span>
+            <span className="text-[#C9D6CF]">{m.score}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-7 text-xs text-[#C9D6CF]">Take it free at careertalks.space/assessment</p>
+    </div>
+  );
 }
 
-// ===== ASSESSMENT QUESTIONS (18 total) =====
-const assessmentQuestions: AssessmentQuestion[] = [
-  // Dimension 1: Interest Profile (Q1-Q6)
-  {
-    id: 1,
-    dimension: "interest",
-    question: "What kind of weekend project sounds most exciting?",
-    options: [
-      { label: "Building an app or website", clusters: ["tech"] },
-      { label: "Starting a small business or selling something", clusters: ["business"] },
-      { label: "Conducting a science experiment", clusters: ["science"] },
-      { label: "Creating art, writing, or designing something", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 2,
-    dimension: "interest",
-    question: "You're browsing YouTube. What do you watch first?",
-    options: [
-      { label: "Tech reviews or coding tutorials", clusters: ["tech"] },
-      { label: "Business success stories or finance tips", clusters: ["business"] },
-      { label: "Science documentaries or medical breakthroughs", clusters: ["science"] },
-      { label: "Design inspiration or creative process videos", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 3,
-    dimension: "interest",
-    question: "A friend asks for help. What are you most likely helping with?",
-    options: [
-      { label: "Fixing their computer or phone", clusters: ["tech"] },
-      { label: "Planning their budget or a side hustle idea", clusters: ["business"] },
-      { label: "Explaining a science concept or health question", clusters: ["science"] },
-      { label: "Designing a poster or editing a video", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 4,
-    dimension: "interest",
-    question: "What school subject makes you lose track of time?",
-    options: [
-      { label: "Computer Science or Math", clusters: ["tech"] },
-      { label: "Economics or Accountancy", clusters: ["business"] },
-      { label: "Biology, Chemistry, or Physics", clusters: ["science"] },
-      { label: "Art, Literature, or Social Studies", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 5,
-    dimension: "interest",
-    question: "Which headline grabs your attention?",
-    options: [
-      { label: "'New AI breakthrough changes everything'", clusters: ["tech"] },
-      { label: "'Young entrepreneur builds ₹10Cr company by 25'", clusters: ["business"] },
-      { label: "'Scientists discover new renewable energy source'", clusters: ["science"] },
-      { label: "'Award-winning architect redesigns urban living'", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 6,
-    dimension: "interest",
-    question: "If you had to teach a class, what would it be about?",
-    options: [
-      { label: "How technology works behind the scenes", clusters: ["tech"] },
-      { label: "How money and markets work", clusters: ["business"] },
-      { label: "How the human body or nature works", clusters: ["science"] },
-      { label: "How to express ideas through art or communication", clusters: ["creative"] },
-    ],
-  },
+/* ---------- Result ---------- */
 
-  // Dimension 2: Personality Type (Q7-Q12)
-  {
-    id: 7,
-    dimension: "personality",
-    question: "How do you prefer to solve problems?",
-    options: [
-      { label: "Break them into logical steps", personalityAxes: ["A", "S"] },
-      { label: "Brainstorm creative solutions", personalityAxes: ["C", "F"] },
-      { label: "Research and gather data", personalityAxes: ["A", "I"] },
-      { label: "Discuss with others to find answers", personalityAxes: ["Co", "C"] },
-    ],
-  },
-  {
-    id: 8,
-    dimension: "personality",
-    question: "In a group project, you naturally...",
-    options: [
-      { label: "Take charge and delegate tasks", personalityAxes: ["L", "S"] },
-      { label: "Come up with the creative ideas", personalityAxes: ["C", "F"] },
-      { label: "Do the detailed research and analysis", personalityAxes: ["A", "Sp"] },
-      { label: "Make sure everyone works well together", personalityAxes: ["Co", "L"] },
-    ],
-  },
-  {
-    id: 9,
-    dimension: "personality",
-    question: "Your ideal work environment is...",
-    options: [
-      { label: "A quiet space where you can focus deeply", personalityAxes: ["I", "S"] },
-      { label: "A buzzing creative studio with variety", personalityAxes: ["C", "F"] },
-      { label: "A collaborative office with team energy", personalityAxes: ["Co", "F"] },
-      { label: "A structured lab or well-organized workspace", personalityAxes: ["A", "S"] },
-    ],
-  },
-  {
-    id: 10,
-    dimension: "personality",
-    question: "When making decisions, you tend to...",
-    options: [
-      { label: "Analyze all data before deciding", personalityAxes: ["A", "S"] },
-      { label: "Go with your gut feeling", personalityAxes: ["C", "F"] },
-      { label: "Consider how it affects others", personalityAxes: ["Co", "L"] },
-      { label: "Research what experts recommend", personalityAxes: ["A", "Sp"] },
-    ],
-  },
-  {
-    id: 11,
-    dimension: "personality",
-    question: "What stresses you out the most?",
-    options: [
-      { label: "Having no clear plan or structure", personalityAxes: ["S"] },
-      { label: "Being stuck in a rigid routine", personalityAxes: ["F"] },
-      { label: "Working completely alone for too long", personalityAxes: ["Co"] },
-      { label: "Not having time for deep focused work", personalityAxes: ["I"] },
-    ],
-  },
-  {
-    id: 12,
-    dimension: "personality",
-    question: "What gives you the biggest sense of accomplishment?",
-    options: [
-      { label: "Solving a complex puzzle or problem", personalityAxes: ["A", "I"] },
-      { label: "Creating something beautiful or new", personalityAxes: ["C", "F"] },
-      { label: "Leading a team to success", personalityAxes: ["L", "Co"] },
-      { label: "Mastering a specialized skill", personalityAxes: ["Sp", "S"] },
-    ],
-  },
+function Results({ answers, onRestart }: { answers: number[]; onRestart: () => void }) {
+  const result = useMemo(() => scoreAssessment(answers), [answers]);
+  const [first, second, third] = result.matches;
+  const career = careerConfigs[first.slug];
+  const other = careerConfigs[second.slug];
+  const order = getAllCareerSlugs();
+  const lines = portrait(result, answers);
+  const shareUrl = "https://careertalks.space/assessment";
 
-  // Dimension 3: Values & Motivation (Q13-Q18)
-  {
-    id: 13,
-    dimension: "values",
-    question: "What matters most in your dream career?",
-    options: [
-      { label: "High salary and financial security", clusters: ["business", "tech"] },
-      { label: "Making a positive impact on society", clusters: ["science", "creative"] },
-      { label: "Constant learning and innovation", clusters: ["tech", "science"] },
-      { label: "Creative freedom and self-expression", clusters: ["creative", "business"] },
-    ],
-  },
-  {
-    id: 14,
-    dimension: "values",
-    question: "Where do you see yourself in 10 years?",
-    options: [
-      { label: "Running a team or department", clusters: ["business"] },
-      { label: "Being a top expert in my field", clusters: ["tech", "science"] },
-      { label: "Working on cutting-edge innovations", clusters: ["tech", "science"] },
-      { label: "Making a difference in people's lives", clusters: ["creative", "science"] },
-    ],
-  },
-  {
-    id: 15,
-    dimension: "values",
-    question: "What kind of challenges do you enjoy?",
-    options: [
-      { label: "Technical problems with definite solutions", clusters: ["tech", "science"] },
-      { label: "People problems and negotiations", clusters: ["business", "creative"] },
-      { label: "Research questions that need investigation", clusters: ["science", "tech"] },
-      { label: "Design challenges with open-ended creativity", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 16,
-    dimension: "values",
-    question: "Pick your ideal workplace culture:",
-    options: [
-      { label: "Fast-paced startup with big ambitions", clusters: ["tech", "business"] },
-      { label: "Mission-driven organization making change", clusters: ["science", "creative"] },
-      { label: "Large corporation with clear growth path", clusters: ["business"] },
-      { label: "Small creative team with lots of autonomy", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 17,
-    dimension: "values",
-    question: "If money didn't matter, what would you spend your days doing?",
-    options: [
-      { label: "Building and experimenting with technology", clusters: ["tech"] },
-      { label: "Mentoring and growing businesses", clusters: ["business"] },
-      { label: "Researching and discovering new things", clusters: ["science"] },
-      { label: "Creating, designing, and expressing ideas", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 18,
-    dimension: "values",
-    question: "What's your superpower?",
-    options: [
-      { label: "I can figure out how anything works", clusters: ["tech"] },
-      { label: "I can convince anyone of anything", clusters: ["business"] },
-      { label: "I can stay focused for hours on complex problems", clusters: ["science"] },
-      { label: "I can see beauty and potential everywhere", clusters: ["creative"] },
-    ],
-  },
-];
-
-// ===== HELPER FUNCTIONS =====
-function calculateClusterScores(
-  answers: (number | null)[],
-  questions: AssessmentQuestion[]
-): Record<Cluster, number> {
-  const clusters: Record<Cluster, number> = { tech: 0, business: 0, science: 0, creative: 0 };
-  const clusterMax: Record<Cluster, number> = { tech: 0, business: 0, science: 0, creative: 0 };
-
-  // Count for interest and values dimensions only
-  questions.forEach((q, idx) => {
-    if ((q.dimension === "interest" || q.dimension === "values") && answers[idx] !== null) {
-      const selectedOption = q.options[answers[idx]!];
-      if (selectedOption.clusters) {
-        selectedOption.clusters.forEach((cluster) => {
-          clusters[cluster]++;
-        });
-      }
-    }
-
-    // Track max possible per cluster (for interest + values dimensions)
-    if (q.dimension === "interest" || q.dimension === "values") {
-      q.options.forEach((opt) => {
-        if (opt.clusters) {
-          opt.clusters.forEach((cluster) => {
-            clusterMax[cluster]++;
-          });
+  const steps: Step[] = [
+    {
+      when: "Today, 10 minutes",
+      text: `Read what ${career.shortTitle} work is really like, and how people get their first role.`,
+      href: `/careers/${first.slug}`,
+      linkText: `Open the ${career.shortTitle} guide`,
+    },
+    { when: "This week", text: careerNotes[first.slug].tryThis },
+    first.slug === "product-management"
+      ? {
+          when: "Before day 7",
+          text: "Answer one real product manager interview question out loud and get a score with the one thing to fix. Free, for ages 18 and over.",
+          href: PM_CHECK_URL,
+          linkText: "Take the free PM check",
+          external: true,
         }
-      });
-    }
-  });
-
-  // Calculate percentages
-  const maxPerCluster = 6; // 6 interest + 6 values = 12 questions max per cluster
-  const scores: Record<Cluster, number> = { tech: 0, business: 0, science: 0, creative: 0 };
-  Object.keys(clusters).forEach((cluster) => {
-    scores[cluster as Cluster] = Math.round((clusters[cluster as Cluster] / maxPerCluster) * 100);
-  });
-
-  return scores;
-}
-
-function calculatePersonalityProfile(
-  answers: (number | null)[],
-  questions: AssessmentQuestion[]
-): PersonalityProfile {
-  const profile: PersonalityProfile = { A: 0, C: 0, I: 0, Co: 0, S: 0, F: 0, L: 0, Sp: 0 };
-
-  questions.forEach((q, idx) => {
-    if (q.dimension === "personality" && answers[idx] !== null) {
-      const selectedOption = q.options[answers[idx]!];
-      if (selectedOption.personalityAxes) {
-        selectedOption.personalityAxes.forEach((axis) => {
-          profile[axis]++;
-        });
-      }
-    }
-  });
-
-  return profile;
-}
-
-function getPersonalityArchetype(profile: PersonalityProfile): PersonalityArchetype {
-  // Determine dominant traits
-  const isAnalytical = profile.A > profile.C;
-  const isStructured = profile.S > profile.F;
-  const isLeader = profile.L > profile.Sp;
-  const isIndependent = profile.I > profile.Co;
-
-  if (isAnalytical && isStructured) return "The Analyst";
-  if (isAnalytical && !isStructured) return "The Researcher";
-  if (!isAnalytical && !isStructured) return "The Innovator";
-  if (!isAnalytical && isStructured) return "The Designer";
-  if (isLeader && !isIndependent) return "The Leader";
-  return "The Expert";
-}
-
-function calculateCareerMatches(
-  clusterScores: Record<Cluster, number>,
-  personalityProfile: PersonalityProfile,
-  archetype: PersonalityArchetype
-): CareerMatch[] {
-  const matches: CareerMatch[] = [];
-
-  Object.entries(careerConfigs).forEach(([slug, career]) => {
-    const clusterScore = clusterScores[career.cluster];
-
-    // Personality fit based on career cluster
-    let personalityFit = 50;
-    if (career.cluster === "tech") {
-      const analyticScore = personalityProfile.A - personalityProfile.C;
-      personalityFit = 50 + analyticScore * 5;
-    } else if (career.cluster === "business") {
-      const leaderScore = personalityProfile.L - personalityProfile.Sp;
-      const collab = personalityProfile.Co - personalityProfile.I;
-      personalityFit = 50 + (leaderScore + collab) * 3;
-    } else if (career.cluster === "science") {
-      const analyticScore = personalityProfile.A - personalityProfile.C;
-      personalityFit = 50 + analyticScore * 5;
-    } else if (career.cluster === "creative") {
-      const creativeScore = personalityProfile.C - personalityProfile.A;
-      personalityFit = 50 + creativeScore * 5;
-    }
-
-    // Value alignment (all careers benefit from learning and growth)
-    const valueAlignment = 70;
-
-    // Final score: weighted average
-    const matchScore = Math.round(
-      clusterScore * 0.6 + personalityFit * 0.25 + valueAlignment * 0.15
-    );
-
-    matches.push({
-      slug: slug as CareerSlug,
-      title: career.title,
-      cluster: career.cluster,
-      icon: career.icon,
-      matchScore,
-    });
-  });
-
-  // Sort by match score (descending) and return top 5
-  return matches.sort((a, b) => b.matchScore - a.matchScore).slice(0, 5);
-}
-
-// ===== MAIN COMPONENT =====
-export default function AssessmentPage() {
-  const [phase, setPhase] = useState<"welcome" | "questions" | "results">("welcome");
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(Array(18).fill(null));
-  const [results, setResults] = useState<AssessmentResults | null>(null);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
-
-  // Calculate results when all questions answered
-  const handleAnswer = (optionIndex: number) => {
-    const newAnswers = [...answers];
-    newAnswers[currentQuestion] = optionIndex;
-    setAnswers(newAnswers);
-
-    // Auto-advance after small delay
-    setIsTransitioning(true);
-    setTimeout(() => {
-      if (currentQuestion < 17) {
-        setCurrentQuestion(currentQuestion + 1);
-        setIsTransitioning(false);
-      } else {
-        // All questions answered, calculate results
-        const clusterScores = calculateClusterScores(newAnswers, assessmentQuestions);
-        const personalityProfile = calculatePersonalityProfile(newAnswers, assessmentQuestions);
-        const archetype = getPersonalityArchetype(personalityProfile);
-        const topCareers = calculateCareerMatches(
-          clusterScores,
-          personalityProfile,
-          archetype
-        );
-
-        setResults({
-          clusterScores,
-          personalityProfile,
-          archetype,
-          topCareers,
-        });
-
-        // Show analyzing animation
-        setTimeout(() => {
-          setPhase("results");
-          setShowConfetti(true);
-          unlockBadge("assessment-master");
-        }, 2000);
-      }
-    }, 500);
-  };
-
-  const getDimensionLabel = (idx: number): string => {
-    if (idx < 6) return "Interest Profile";
-    if (idx < 12) return "Personality Type";
-    return "Values & Motivation";
-  };
-
-  // Personality axes visualization
-  const personalityAxes = results ? [
-    { label: "Analytical", left: results.personalityProfile.A, right: results.personalityProfile.C, rightLabel: "Creative" },
-    { label: "Independent", left: results.personalityProfile.I, right: results.personalityProfile.Co, rightLabel: "Collaborative" },
-    { label: "Structured", left: results.personalityProfile.S, right: results.personalityProfile.F, rightLabel: "Flexible" },
-    { label: "Leader", left: results.personalityProfile.L, right: results.personalityProfile.Sp, rightLabel: "Specialist" },
-  ] : [];
+      : {
+          when: "Day 7",
+          text: `Decide: keep going with ${career.shortTitle}, or look harder at ${other.shortTitle}? Put them side by side before you choose.`,
+          href: `/compare/${compareSlug(first.slug, second.slug, order)}`,
+          linkText: `Compare ${career.shortTitle} and ${other.shortTitle}`,
+        },
+  ];
 
   return (
-    <>
-      <ConfettiEffect trigger={showConfetti} duration={3000} />
+    <div className="bg-paper">
+      {/* Portrait */}
+      <section>
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 pt-14 pb-10 sm:pt-20">
+          <HandNote className="text-ink-soft block mb-3">your portrait, from {TOTAL} answers</HandNote>
+          <h1 className="font-display text-forest-deep text-[2.6rem] sm:text-6xl leading-[1.05]">
+            <span className="relative inline-block px-1">
+              {result.name}
+              <HandCircle draw className="hidden sm:block absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] text-marigold" />
+              <HandUnderline draw className="sm:hidden absolute left-0 -bottom-2 h-3 w-2/3 text-marigold" />
+            </span>
+          </h1>
+          <div className="mt-8 space-y-4 font-display text-[1.3rem] sm:text-[1.45rem] leading-[1.5] text-ink max-w-[62ch]">
+            {lines.map((l) => (
+              <p key={l}>{l}</p>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      {phase === "welcome" && (
-        <div className="min-h-screen flex flex-col">
-          <InteractiveHero
-            badge="Interactive Assessment"
-            title="Career Assessment"
-            subtitle="Discover careers that match your personality, interests, and values"
-            accentColor="indigo"
-          />
+      {/* Work style */}
+      <section className="border-t border-sage">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+          <h2 className="font-display text-3xl sm:text-4xl text-forest-deep">How you like to work</h2>
+          <p className="mt-2 text-ink-soft">From your answers to questions 7 to 12. The dot shows where you lean.</p>
+          <div className="mt-8 grid gap-9 sm:grid-cols-2">
+            {axes.map((a) => (
+              <Scale key={a.id} result={result} axis={a} />
+            ))}
+          </div>
+        </div>
+      </section>
 
-          <div className="flex-1 bg-white py-16 px-6">
-            <div className="max-w-2xl mx-auto text-center space-y-8">
-              <div className="space-y-4">
-                <p className="text-lg text-gray-600">
-                  A quick 18-question psychometric-style assessment (~5 minutes)
-                </p>
-                <p className="text-gray-500">
-                  Inspired by professional assessments, gamified and fun for students
-                </p>
-              </div>
-
-              <div className="flex justify-center gap-6 pt-4">
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-indigo-600 mb-2">18</div>
-                  <p className="text-sm text-gray-600">Questions</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-indigo-600 mb-2">~5</div>
-                  <p className="text-sm text-gray-600">Minutes</p>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-indigo-600 mb-2">20</div>
-                  <p className="text-sm text-gray-600">Career Matches</p>
-                </div>
-              </div>
-
-              <button
-                onClick={() => setPhase("questions")}
-                className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-500/30 transition-all duration-300 animate-pulse-glow"
-              >
-                Start Assessment
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
+      {/* Careers */}
+      <section className="border-t border-sage">
+        <div className="max-w-[980px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+          <div className="flex flex-wrap items-end gap-x-5 gap-y-1">
+            <h2 className="font-display text-3xl sm:text-4xl text-forest-deep">Careers that fit you</h2>
+            <HandNote className="text-forest">best fit first</HandNote>
+          </div>
+          <p className="mt-2 text-ink-soft max-w-[62ch]">
+            Each score out of 100 is 60% how well the career matches your interests and 40% how well its day-to-day work matches your style.
+          </p>
+          <div className="mt-8 space-y-5">
+            <CareerFit match={first} result={result} rank={0} />
+            <div className="grid gap-5 md:grid-cols-2">
+              <CareerFit match={second} result={result} rank={1} />
+              <CareerFit match={third} result={result} rank={2} />
             </div>
           </div>
         </div>
-      )}
+      </section>
 
-      {phase === "questions" && currentQuestion < 18 && (
-        <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 flex flex-col py-12 px-6">
-          <div className="max-w-2xl mx-auto w-full flex flex-col gap-8">
-            {/* Progress Indicator */}
-            <div className="space-y-2">
-              <div className="text-sm text-gray-400 mb-4">
-                {getDimensionLabel(currentQuestion)}
-              </div>
-              <ProgressIndicator
-                current={currentQuestion + 1}
-                total={18}
-                label="Question"
+      {/* Plan */}
+      <section className="border-t border-sage bg-sage-light/60">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+          <h2 className="relative inline-block font-display text-3xl sm:text-4xl text-forest-deep">
+            Your next 7 days
+            <HandUnderline draw className="absolute left-0 -bottom-2 h-3 w-full text-marigold" />
+          </h2>
+          <p className="mt-4 text-ink-soft max-w-[60ch]">
+            A test can only point. A week of small, real steps will tell you more about {career.shortTitle} than any score.
+          </p>
+          <div className="mt-8">
+            <SevenDayPlan steps={steps} storageKey={`ct-assessment-plan-${first.slug}`} />
+          </div>
+        </div>
+      </section>
+
+      {/* Share */}
+      <section className="border-t border-sage">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-12 sm:py-16 grid gap-10 md:grid-cols-[1fr_1.1fr] items-center">
+          <div>
+            <h2 className="font-display text-3xl text-forest-deep">Send it to a friend</h2>
+            <p className="mt-3 text-ink leading-relaxed">
+              Screenshot your card, or send the link. Comparing portraits with a friend is a good way to check whether it sounds like you.
+            </p>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <ShareButton
+                url={shareUrl}
+                title="Career Assessment"
+                prefilledMessage={`I'm ${result.name}. My best fit is ${career.title}. Take the free career assessment:`}
               />
-            </div>
-
-            {/* Question Container */}
-            <div
-              className={`space-y-6 ${isTransitioning ? "opacity-0" : "opacity-100"} transition-opacity duration-300`}
-            >
-              {/* Question Text */}
-              <div className="text-center space-y-4">
-                <h2 className="text-2xl md:text-3xl font-bold text-white">
-                  {assessmentQuestions[currentQuestion].question}
-                </h2>
-              </div>
-
-              {/* Answer Options - 2x2 Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {assessmentQuestions[currentQuestion].options.map((option, idx) => (
-                  <button
-                    key={idx}
-                    onClick={() => handleAnswer(idx)}
-                    className="group relative p-6 rounded-xl glass-dark border border-gray-700 hover:border-indigo-500/50 text-left transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/20 card-hover"
-                  >
-                    {/* Icon circle */}
-                    <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-indigo-500/20 group-hover:bg-indigo-500/40 flex items-center justify-center transition-colors">
-                      <svg className="w-4 h-4 text-indigo-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </div>
-
-                    {/* Option Text */}
-                    <p className="text-base md:text-lg font-medium text-gray-100 pr-8">
-                      {option.label}
-                    </p>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Question counter */}
-            <div className="text-center text-sm text-gray-500">
-              Question {currentQuestion + 1} of 18
-            </div>
-          </div>
-        </div>
-      )}
-
-      {phase === "results" && results && (
-        <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 py-16 px-6">
-          <div className="max-w-4xl mx-auto space-y-16">
-            {/* Section 1: Personality Archetype */}
-            <section className="animate-fade-in-up space-y-6">
-              <div className="text-center space-y-4">
-                <div className="text-5xl md:text-6xl mb-4">
-                  {results.archetype === "The Analyst" && "🔬"}
-                  {results.archetype === "The Researcher" && "🔍"}
-                  {results.archetype === "The Innovator" && "💡"}
-                  {results.archetype === "The Designer" && "🎨"}
-                  {results.archetype === "The Leader" && "🦁"}
-                  {results.archetype === "The Expert" && "🏆"}
-                </div>
-                <h2 className="text-3xl md:text-4xl font-bold text-white">
-                  {results.archetype}
-                </h2>
-                <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                  {results.archetype === "The Analyst" && "You're a methodical problem solver who excels with data, logic, and structured approaches."}
-                  {results.archetype === "The Researcher" && "You're a curious investigator who loves exploring new ideas and understanding complex concepts."}
-                  {results.archetype === "The Innovator" && "You're an imaginative creator who thrives on bringing new ideas to life and breaking conventions."}
-                  {results.archetype === "The Designer" && "You're an organized creative who combines artistic vision with structured execution."}
-                  {results.archetype === "The Leader" && "You're a natural team captain who excels at inspiring and guiding others toward common goals."}
-                  {results.archetype === "The Expert" && "You're a deep knowledge seeker who finds fulfillment in mastering specialized skills."}
-                </p>
-              </div>
-            </section>
-
-            {/* Section 2: Cluster Scores */}
-            <section className="animate-fade-in-up space-y-6" style={{ animationDelay: "0.1s" }}>
-              <h3 className="text-2xl font-bold text-white">Your Cluster Strengths</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {(Object.keys(clusterConfigs) as Cluster[]).map((cluster) => {
-                  const config = clusterConfigs[cluster];
-                  const score = results.clusterScores[cluster];
-                  return (
-                    <div key={cluster} className="space-y-2">
-                      <div className="flex justify-between items-center">
-                        <span className="text-sm font-semibold text-gray-300">{config.title}</span>
-                        <span className="text-sm font-bold text-white">{score}%</span>
-                      </div>
-                      <div className="w-full h-3 bg-gray-700 rounded-full overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-1000 ease-out"
-                          style={{
-                            width: `${score}%`,
-                            backgroundColor: config.accent,
-                          }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Section 3: Top 5 Career Matches */}
-            <section className="animate-fade-in-up space-y-6" style={{ animationDelay: "0.2s" }}>
-              <h3 className="text-2xl font-bold text-white">Your Top 5 Career Matches</h3>
-              <div className="space-y-4">
-                {results.topCareers.map((career, idx) => {
-                  const clusterConfig = clusterConfigs[career.cluster];
-                  const isTopMatch = idx === 0;
-                  return (
-                    <Link
-                      key={career.slug}
-                      href={`/careers/${career.slug}`}
-                      className={`group block ${isTopMatch ? "scale-105" : ""} transition-transform`}
-                    >
-                      <div
-                        className={`p-6 rounded-xl border transition-all duration-300 card-hover ${
-                          isTopMatch
-                            ? "bg-gradient-to-r from-indigo-600/20 to-violet-600/20 border-indigo-500/50 shadow-lg shadow-indigo-500/20"
-                            : "glass-dark border-gray-700 hover:border-gray-600"
-                        }`}
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <div className="flex items-start gap-4 flex-1">
-                            <div className="text-4xl">{career.icon}</div>
-                            <div className="flex-1">
-                              <h4 className="text-lg md:text-xl font-bold text-white mb-1">
-                                {career.title}
-                              </h4>
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span
-                                  className={`text-xs font-semibold px-3 py-1 rounded-full ${clusterConfig.badgeClass}`}
-                                >
-                                  {clusterConfig.title}
-                                </span>
-                                {isTopMatch && (
-                                  <span className="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300">
-                                    Best Match
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                          <div className="text-right">
-                            <div className="text-2xl md:text-3xl font-bold text-white">
-                              {career.matchScore}%
-                            </div>
-                            <p className="text-xs text-gray-400">Match</p>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Section 4: Personality Breakdown */}
-            <section className="animate-fade-in-up space-y-6" style={{ animationDelay: "0.3s" }}>
-              <h3 className="text-2xl font-bold text-white">Your Personality Profile</h3>
-              <div className="space-y-8 glass-dark rounded-xl p-8 border border-gray-700">
-                {personalityAxes.map((axis, idx) => {
-                  const total = axis.left + axis.right;
-                  const leftPercent = total > 0 ? (axis.left / total) * 100 : 50;
-                  return (
-                    <div key={idx} className="space-y-3">
-                      <div className="flex justify-between items-center text-sm">
-                        <span className="text-gray-300 font-medium">{axis.label}</span>
-                        <span className="text-gray-400 text-xs">
-                          {axis.left} · {axis.right}
-                        </span>
-                        <span className="text-gray-300 font-medium text-right">{axis.rightLabel}</span>
-                      </div>
-                      <div className="relative h-3 bg-gray-700 rounded-full overflow-hidden">
-                        <div
-                          className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 transition-all duration-1000"
-                          style={{ width: `${leftPercent}%` }}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* Section 5: Share & Actions */}
-            <section className="animate-fade-in-up text-center space-y-6" style={{ animationDelay: "0.4s" }}>
-              <div className="space-y-4">
-                <h3 className="text-xl font-bold text-white">Share Your Results</h3>
-                <div className="flex justify-center">
-                  <ShareButton
-                    url={typeof window !== "undefined" ? window.location.href : ""}
-                    title="CareerTalks Career Assessment"
-                    description={`I took the CareerTalks Career Assessment and I'm ${results.archetype}! My top match is ${results.topCareers[0]?.title}.`}
-                    prefilledMessage={`I took the CareerTalks Career Assessment and I'm ${results.archetype}! My top match is ${results.topCareers[0]?.title}. Discover yours at careertalks.in`}
-                  />
-                </div>
-              </div>
-
-              <button
-                onClick={() => {
-                  setPhase("welcome");
-                  setCurrentQuestion(0);
-                  setAnswers(Array(18).fill(null));
-                  setResults(null);
-                  setShowConfetti(false);
-                }}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-700 hover:bg-gray-600 text-white font-semibold rounded-lg transition-colors"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                Retake Assessment
+              <button onClick={onRestart} className="px-4 py-2 rounded-lg border border-sage text-forest font-semibold hover:bg-sage-light">
+                Retake
               </button>
-            </section>
-          </div>
-        </div>
-      )}
-
-      {phase === "results" && !results && (
-        <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 flex flex-col items-center justify-center py-16 px-6">
-          <div className="space-y-8 text-center">
-            <div className="space-y-4">
-              <div className="w-16 h-16 mx-auto rounded-full bg-gradient-to-r from-indigo-500 to-violet-500 animate-spin" />
-              <h2 className="text-2xl md:text-3xl font-bold text-white">
-                Analyzing your responses...
-              </h2>
-              <p className="text-gray-300">
-                We're matching you with the perfect careers
-              </p>
+            </div>
+            <div className="hidden md:flex items-center gap-2 mt-8 text-forest">
+              <HandNote>screenshot this</HandNote>
+              <HandArrow className="w-16 h-8" />
             </div>
           </div>
+          <ResultCard result={result} />
         </div>
-      )}
-    </>
+      </section>
+
+      {/* Honest close */}
+      <section className="border-t border-sage">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-12">
+          <HandSquiggle className="w-24 h-4 text-sage mb-6" />
+          <p className="text-ink-soft leading-relaxed max-w-[64ch]">
+            This is a starting point, not a verdict. It is built from 18 answers, and how you answer can change with your mood or the year you are in. If a result surprises you, read about it before you rule it out. Your answers stay on this device; we don&apos;t send them anywhere.
+          </p>
+          <p className="mt-4 text-ink-soft">
+            Want a quicker read? The{" "}
+            <Link href="/quiz" className="group font-semibold text-forest">
+              <span className="ink-link">3-minute career quiz</span>
+            </Link>{" "}
+            picks one place to start.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}
+
+/* ---------- Page ---------- */
+
+export default function AssessmentPage() {
+  const [phase, setPhase] = useState<"welcome" | "questions" | "results">("welcome");
+  const [current, setCurrent] = useState(0);
+  const [answers, setAnswers] = useState<number[]>([]);
+
+  // Returning visitors see their last result.
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) ?? "null");
+      if (Array.isArray(saved) && saved.length === TOTAL) {
+        setAnswers(saved);
+        setPhase("results");
+      }
+    } catch {}
+  }, []);
+
+  const choose = (i: number) => {
+    const next = [...answers.slice(0, current), i];
+    setAnswers(next);
+    if (current + 1 < TOTAL) {
+      setCurrent(current + 1);
+    } else {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify(next));
+      } catch {}
+      unlockBadge("assessment-master");
+      setPhase("results");
+      window.scrollTo({ top: 0 });
+    }
+  };
+
+  const restart = () => {
+    try {
+      localStorage.removeItem(SAVE_KEY);
+    } catch {}
+    setAnswers([]);
+    setCurrent(0);
+    setPhase("questions");
+    window.scrollTo({ top: 0 });
+  };
+
+  if (phase === "results" && answers.length === TOTAL) {
+    return <Results answers={answers} onRestart={restart} />;
+  }
+
+  if (phase === "welcome") {
+    return (
+      <div className="bg-paper">
+        <div className="max-w-[860px] mx-auto px-5 sm:px-8 py-16 sm:py-24">
+          <HandNote className="text-ink-soft block mb-3">18 questions, about 5 minutes</HandNote>
+          <h1 className="font-display text-forest-deep text-[2.6rem] sm:text-6xl leading-[1.05] max-w-[18ch]">
+            Find work that fits how you think
+          </h1>
+          <p className="mt-6 text-xl text-ink leading-relaxed max-w-[56ch]">
+            Answer honestly, not the way you think you should. You&apos;ll get:
+          </p>
+          <ul className="mt-5 space-y-3 text-lg text-ink max-w-[56ch]">
+            <li className="flex gap-3"><span aria-hidden className="text-marigold font-bold">+</span>a short portrait of how you work, written from your own answers</li>
+            <li className="flex gap-3"><span aria-hidden className="text-marigold font-bold">+</span>three careers that fit, with the reasons and what to check</li>
+            <li className="flex gap-3"><span aria-hidden className="text-marigold font-bold">+</span>a 7-day plan to test your best fit in real life</li>
+          </ul>
+          <div className="mt-10 flex flex-wrap items-center gap-5">
+            <button
+              onClick={() => setPhase("questions")}
+              className="px-7 py-4 rounded-lg bg-forest text-[#F4F6F1] font-semibold text-lg hover:bg-forest-deep"
+            >
+              Start the assessment
+            </button>
+            <Link href="/quiz" className="group text-forest font-semibold">
+              <span className="ink-link">Short on time? Take the 3-minute quiz</span>
+            </Link>
+          </div>
+          <p className="mt-8 text-sm text-ink-soft">No sign-up. Your answers stay on this device.</p>
+        </div>
+      </div>
+    );
+  }
+
+  const q = assessmentQuestions[current];
+  return (
+    <div className="bg-paper min-h-[80vh]">
+      <div className="max-w-[760px] mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        <div className="flex items-center justify-between gap-4">
+          <HandNote className="text-forest">
+            part {q.part} of 3: {partNames[q.part]}
+          </HandNote>
+          <span className="text-sm text-ink-soft">
+            {current + 1} of {TOTAL}
+          </span>
+        </div>
+        <div className="mt-3 h-1.5 rounded-full bg-sage" aria-hidden>
+          <div className="h-full rounded-full bg-forest transition-all" style={{ width: `${(current / TOTAL) * 100}%` }} />
+        </div>
+        <h2 className="mt-10 font-display text-3xl sm:text-4xl text-forest-deep leading-tight">{q.question}</h2>
+        <div className="mt-8 grid gap-3">
+          {q.options.map((o, i) => (
+            <button
+              key={o.label}
+              onClick={() => choose(i)}
+              aria-pressed={answers[current] === i}
+              className={`text-left px-5 py-4 rounded-lg border text-lg transition-colors ${
+                answers[current] === i ? "border-forest bg-sage-light" : "border-sage bg-white hover:border-forest"
+              }`}
+            >
+              {o.label}
+            </button>
+          ))}
+        </div>
+        {current > 0 && (
+          <button onClick={() => setCurrent(current - 1)} className="mt-6 text-forest font-semibold">
+            Back
+          </button>
+        )}
+      </div>
+    </div>
   );
 }

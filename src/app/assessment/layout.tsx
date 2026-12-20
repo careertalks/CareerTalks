@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Career Assessment",
   description:
-    "Take our free 18-question career assessment to discover your personality type and top career matches across 20 industries. No signup required.",
+    "A free 18-question career assessment. Get a portrait of how you like to work, three careers that fit with the reasons, and a 7-day plan to test your best fit. No sign-up.",
   keywords: [
     "career assessment",
     "career test",
