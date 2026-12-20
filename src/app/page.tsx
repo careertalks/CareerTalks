@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { careerArt } from "@/lib/career-art";
 import { HandArrow, HandCircle, HandNote, HandUnderline } from "@/components/HandDrawn";
 import {
   clusterConfigs,
@@ -128,8 +130,18 @@ export default function Home() {
                       <li key={career.slug} className="border-b border-sage last:border-b-0">
                         <Link
                           href={`/careers/${career.slug}`}
-                          className="group flex items-baseline justify-between gap-3 py-2 text-[0.98rem] text-ink hover:text-forest-deep"
+                          className="group flex items-center gap-2.5 py-1.5 text-[0.98rem] text-ink hover:text-forest-deep"
                         >
+                          {careerArt[career.slug] && (
+                            <Image
+                              src={careerArt[career.slug]!.src}
+                              alt=""
+                              width={1200}
+                              height={900}
+                              sizes="44px"
+                              className="h-[33px] w-11 shrink-0 lg:hidden xl:block rounded-sm border border-sage object-cover transition-opacity group-hover:opacity-85"
+                            />
+                          )}
                           <span className="ink-link">
                             {career.shortTitle}
                           </span>
