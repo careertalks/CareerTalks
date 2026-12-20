@@ -36,7 +36,8 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
   a mark wipe in once on load; dark `.hero-dark` titles get a marigold underline from CSS.
 - **Career illustrations:** one hand-drawn ink-and-watercolour picture per career in
   `public/images/careers/<slug>.webp` (1200x900), listed with alt text in `src/lib/career-art.ts`.
-  Used in each career page hero, as its link-preview image, as small thumbnails in the homepage
+  Used in each career page hero, at the top of that career's articles (16:9), as link-preview and
+  Article schema image, as small thumbnails in the homepage
   career index (hidden at lg only, where the column is too narrow), and on assessment result cards. Prompts for new ones: `../illustration-prompts.md`.
 
 ## Career Hub Revamp (April 2026), superseded visually by the refresh above

@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { careerArt } from "@/lib/career-art";
 import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { Metadata } from "next";
 import { getArticleBySlug, getArticlesByCategory } from "@/lib/articles";
@@ -47,6 +49,16 @@ export async function generateMetadata({
       type: "article",
       publishedTime: article.date,
       url: `https://careertalks.space/careers/${career}/${slug}`,
+      ...(careerArt[career as CareerSlug] && {
+        images: [
+          {
+            url: `https://careertalks.space${careerArt[career as CareerSlug]!.src}`,
+            width: 1200,
+            height: 900,
+            alt: careerArt[career as CareerSlug]!.alt,
+          },
+        ],
+      }),
     },
   };
 }
@@ -66,6 +78,7 @@ export default async function ArticlePage({
 
   const cluster = clusterConfigs[careerConfig.cluster];
   const articleUrl = `https://careertalks.space/careers/${career}/${slug}`;
+  const art = careerArt[career as CareerSlug];
 
   return (
     <>
@@ -74,6 +87,7 @@ export default async function ArticlePage({
         description={article.description}
         url={articleUrl}
         datePublished={article.date}
+        image={art ? `https://careertalks.space${art.src}` : undefined}
       />
       <BreadcrumbJsonLd
         items={[
@@ -121,6 +135,20 @@ export default async function ArticlePage({
               url={articleUrl}
             />
           </div>
+
+          {art && (
+            <div className="mt-8 overflow-hidden rounded-lg border border-sage bg-sage-light aspect-[16/9]">
+              <Image
+                src={art.src}
+                alt={art.alt}
+                width={1200}
+                height={900}
+                priority
+                sizes="(min-width: 720px) 656px, 100vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
         </header>
 
         {/* Article Content */}
