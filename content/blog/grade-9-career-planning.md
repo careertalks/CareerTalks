@@ -6,6 +6,7 @@ readTime: "7 min read"
 tags: ["high-school", "career-planning", "grade-9", "students"]
 type: "article"
 featured: true
+image: "/images/careers/education-social-work.webp"
 ---
 
 If you are in grade 9, career planning might feel like something that belongs in the distant future. College applications, job interviews, resumes -- that is all years away, right? The truth is, freshman year is one of the best times to start exploring. Not because you need to have everything figured out, but because the earlier you start looking, the more options you will have when decisions actually matter.

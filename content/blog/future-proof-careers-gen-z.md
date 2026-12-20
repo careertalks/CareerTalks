@@ -6,6 +6,7 @@ readTime: "8 min read"
 tags: ["gen-z", "future-careers", "2025", "career-planning"]
 type: "article"
 featured: true
+image: "/images/careers/clean-tech.webp"
 ---
 
 The job market is shifting faster than ever, and Gen Z is stepping into a world that looks nothing like the one previous generations navigated. Entire industries are being reshaped by technology, climate priorities, and evolving consumer expectations. The good news? That means enormous opportunity for those who position themselves wisely.

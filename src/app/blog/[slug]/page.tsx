@@ -1,5 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import { careerArt } from "@/lib/career-art";
 import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { Metadata } from "next";
 import { getArticleBySlug, getArticlesByCategory } from "@/lib/articles";
@@ -36,6 +38,9 @@ export async function generateMetadata({
       type: "article",
       publishedTime: article.date,
       url: `https://careertalks.space/blog/${slug}`,
+      ...(article.image && {
+        images: [{ url: `https://careertalks.space${article.image}`, width: 1200, height: 900 }],
+      }),
     },
   };
 }
@@ -51,6 +56,8 @@ export default async function BlogArticlePage({
   if (!article) notFound();
 
   const articleUrl = `https://careertalks.space/blog/${slug}`;
+  const imageAlt =
+    Object.values(careerArt).find((a) => a?.src === article.image)?.alt ?? "";
 
   return (
     <>
@@ -59,6 +66,7 @@ export default async function BlogArticlePage({
         description={article.description}
         url={articleUrl}
         datePublished={article.date}
+        image={article.image ? `https://careertalks.space${article.image}` : undefined}
       />
       <BreadcrumbJsonLd
         items={[
@@ -98,6 +106,20 @@ export default async function BlogArticlePage({
               url={articleUrl}
             />
           </div>
+
+          {article.image && (
+            <div className="mt-8 overflow-hidden rounded-lg border border-sage bg-sage-light aspect-[16/9]">
+              <Image
+                src={article.image}
+                alt={imageAlt}
+                width={1200}
+                height={900}
+                priority
+                sizes="(min-width: 720px) 656px, 100vw"
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
         </header>
 
         {/* Article Content */}

@@ -36,7 +36,7 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
   a mark wipe in once on load; dark `.hero-dark` titles get a marigold underline from CSS.
 - **Career illustrations:** one hand-drawn ink-and-watercolour picture per career in
   `public/images/careers/<slug>.webp` (1200x900), listed with alt text in `src/lib/career-art.ts`.
-  Used in each career page hero, at the top of that career's articles (16:9), as link-preview and
+  Used in each career page hero, at the top of that career's articles and of blog posts (16:9; a blog post picks one via `image:` front matter, which also shows on its card on /blog), as link-preview and
   Article schema image, as small thumbnails in the homepage
   career index (hidden at lg only, where the column is too narrow), and on assessment result cards. Prompts for new ones: `../illustration-prompts.md`.
 

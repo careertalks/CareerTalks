@@ -6,6 +6,7 @@ readTime: "6 min read"
 tags: ["college", "career-change", "skills", "mindset"]
 type: "article"
 featured: true
+image: "/images/careers/human-resources.webp"
 ---
 
 Choosing a college major can feel like one of the biggest decisions of your life. Pick the wrong one, and you might worry that you are stuck forever in a career you hate. But here is the reality that most students do not hear often enough: **your major is a starting point, not a life sentence.**
