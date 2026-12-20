@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { Cluster, CareerSlug } from "@/lib/career-config";
@@ -88,49 +88,22 @@ const questions: Question[] = [
   },
 ];
 
-function getTopCareers(scores: Record<Cluster, number>): { cluster: Cluster; careers: typeof careerConfigs[CareerSlug][] }[] {
+function getTopCareers(scores: Record<Cluster, number>): { cluster: Cluster; score: number; careers: typeof careerConfigs[CareerSlug][] }[] {
   const sorted = (Object.entries(scores) as [Cluster, number][])
     .sort((a, b) => b[1] - a[1]);
 
-  const topCluster = sorted[0][0];
-  const secondCluster = sorted[1][0];
+  const careersIn = (cluster: Cluster, n: number) =>
+    Object.values(careerConfigs).filter((c) => c.cluster === cluster).slice(0, n);
 
-  const topCareers = Object.values(careerConfigs)
-    .filter((c) => c.cluster === topCluster)
-    .slice(0, 3);
-
-  const secondCareers = Object.values(careerConfigs)
-    .filter((c) => c.cluster === secondCluster)
-    .slice(0, 2);
-
-  return [
-    { cluster: topCluster, careers: topCareers },
-    { cluster: secondCluster, careers: secondCareers },
-  ];
+  const results = [{ cluster: sorted[0][0], score: sorted[0][1], careers: careersIn(sorted[0][0], 3) }];
+  // Only suggest a second group if at least one answer pointed to it.
+  if (sorted[1][1] > 0) {
+    results.push({ cluster: sorted[1][0], score: sorted[1][1], careers: careersIn(sorted[1][0], 2) });
+  }
+  return results;
 }
 
 const confettiEmojis = ["🎉", "✨", "🌟", "💫", "🎊"];
-
-function Confetti() {
-  return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
-      {Array.from({ length: 25 }).map((_, i) => (
-        <span
-          key={i}
-          className="fixed text-2xl animate-confetti-fall"
-          style={{
-            left: `${Math.random() * 100}%`,
-            top: `-20px`,
-            animationDelay: `${Math.random() * 0.5}s`,
-            animationDuration: `${2 + Math.random() * 1}s`,
-          }}
-        >
-          {confettiEmojis[Math.floor(Math.random() * confettiEmojis.length)]}
-        </span>
-      ))}
-    </div>
-  );
-}
 
 function ScoreBreakdownBar({ cluster, score }: { cluster: Cluster; score: number }) {
   const config = clusterConfigs[cluster];
@@ -140,10 +113,10 @@ function ScoreBreakdownBar({ cluster, score }: { cluster: Cluster; score: number
   return (
     <div className="mb-6">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-semibold text-gray-900">{config.title}</span>
-        <span className="text-sm font-bold text-gray-700">{score}/{maxScore}</span>
+        <span className="text-sm font-semibold text-ink">{config.title}</span>
+        <span className="text-sm text-ink-soft">{score} of {maxScore}</span>
       </div>
-      <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+      <div className="h-2 bg-sage-light rounded-full overflow-hidden">
         <div
           className="h-full rounded-full transition-all duration-1000 ease-out"
           style={{
@@ -201,39 +174,29 @@ export default function QuizPage() {
     const results = getTopCareers(scores);
     const topCluster = results[0].cluster;
     const topConfig = clusterConfigs[topCluster];
-    const shareMessage = `I'm a ${topConfig.title} Explorer! 🎯 Discover your career match:`;
+    const shareMessage = `My CareerTalks quiz result: ${topConfig.title}. Take the 3-minute quiz:`;
     const shareUrl = typeof window !== "undefined" ? window.location.href : "";
 
     return (
       <>
-        <Confetti />
         {/* Results Hero */}
         <section className="relative overflow-hidden hero-dark noise-overlay">
           <div className="absolute inset-0 dot-pattern opacity-20" />
 
           <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
-            <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6 animate-fade-in-up">
-              <span className="text-sm">✨</span>
-              <span className="text-xs font-semibold text-indigo-200 tracking-wide">
-                Your Results Are In
-              </span>
-            </div>
+            <p className="text-sm text-sage mb-4">Your quiz result</p>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
               You&apos;re a{" "}
               <span
                 className="inline-block relative"
-                style={{ color: topConfig.accentLight }}
+                style={{ color: "#F6E3BE" }}
               >
                 {topConfig.title}
-                <div
-                  className="absolute inset-0 opacity-20 blur-xl -z-10"
-                  style={{ background: topConfig.accent }}
-                />
               </span>{" "}
               Explorer
             </h1>
-            <p className="text-lg text-indigo-200 max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+            <p className="text-lg text-sage max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
               Based on your answers, careers in {topConfig.title.toLowerCase()} align best with your interests and strengths.
             </p>
           </div>
@@ -246,9 +209,10 @@ export default function QuizPage() {
         </section>
 
         {/* Score Breakdown */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-12 sm:py-14 bg-paper">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="text-2xl font-extrabold text-gray-900 mb-8">Your Score Breakdown</h2>
+            <h2 className="font-display text-3xl text-forest-deep mb-2">How your answers split</h2>
+            <p className="text-ink-soft mb-8">Each of the {questions.length} answers points to one group of careers.</p>
             <div className="grid sm:grid-cols-2 gap-8">
               <ScoreBreakdownBar cluster="tech" score={scores.tech} />
               <ScoreBreakdownBar cluster="business" score={scores.business} />
@@ -259,17 +223,18 @@ export default function QuizPage() {
         </section>
 
         {/* Results Content */}
-        <section className="py-12 sm:py-16 bg-white">
+        <section className="py-12 sm:py-14 bg-paper">
           <div className="max-w-4xl mx-auto px-4 sm:px-6">
             {results.map((result, idx) => (
               <div key={result.cluster} className="mb-10">
                 <div className="flex items-center gap-3 mb-5">
                   <span
-                    className="w-3 h-3 rounded-full"
+                    className="w-2.5 h-2.5 rounded-full"
                     style={{ background: clusterConfigs[result.cluster].accent }}
                   />
-                  <h2 className="text-lg font-bold text-gray-900">
-                    {idx === 0 ? "Top Match" : "Strong Match"}: {clusterConfigs[result.cluster].title}
+                  <h2 className="font-display text-2xl text-forest-deep">
+                    {idx === 0 ? "Your best match" : "Also worth a look"}: {clusterConfigs[result.cluster].title}
+                    <span className="font-sans text-base text-ink-soft"> ({result.score} of {questions.length} answers)</span>
                   </h2>
                 </div>
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -279,31 +244,20 @@ export default function QuizPage() {
                       <Link
                         key={career.slug}
                         href={`/careers/${career.slug}`}
-                        className="group relative block rounded-xl bg-white border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 result-card-enter"
-                        style={{ animationDelay: `${careerIdx * 0.1}s` }}
+                        className="group relative block rounded-lg bg-white border border-sage overflow-hidden transition-colors hover:border-forest"
                       >
                         <div
                           className="absolute left-0 top-0 bottom-0 w-[3px] opacity-60 group-hover:opacity-100 transition-opacity"
                           style={{ backgroundColor: cluster.accent }}
                         />
                         <div className="p-5 pl-6">
-                          <div className="flex items-center gap-3 mb-3">
-                            <div
-                              className="w-10 h-10 rounded-full flex items-center justify-center text-lg"
-                              style={{ background: cluster.accentBg }}
-                            >
-                              {career.icon}
-                            </div>
-                            <div>
-                              <h3 className="font-semibold text-gray-900 group-hover:text-indigo-600 transition-colors">
-                                {career.shortTitle}
-                              </h3>
-                              <p className="text-xs text-gray-400">
-                                {career.stats.avgSalary} &middot; {career.stats.growthRate} growth
-                              </p>
-                            </div>
-                          </div>
-                          <p className="text-sm text-gray-500 line-clamp-2 leading-relaxed">
+                          <h3 className="font-display text-xl text-forest-deep mb-1">
+                            <span className="ink-link">{career.shortTitle}</span>
+                          </h3>
+                          <p className="text-sm text-ink-soft mb-3">
+                            Typical salary (US figure): {career.stats.avgSalary} a year
+                          </p>
+                          <p className="text-sm text-ink-soft line-clamp-2 leading-relaxed">
                             {career.description}
                           </p>
                         </div>
@@ -315,18 +269,18 @@ export default function QuizPage() {
             ))}
 
             {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-4 mt-10 pt-8 border-t border-gray-100">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10 pt-8 border-t border-sage">
               <button
                 onClick={handleRestart}
-                className="px-6 py-3 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors"
+                className="px-5 py-3 text-sm font-semibold text-forest border border-forest hover:bg-sage-light rounded-md transition-colors"
               >
-                Retake Quiz
+                Retake the quiz
               </button>
               <Link
                 href="/#careers"
-                className="px-6 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 rounded-xl hover:shadow-lg hover:shadow-indigo-500/20 transition-all text-center"
+                className="px-5 py-3 text-sm font-semibold text-white bg-forest hover:bg-forest-deep rounded-md transition-colors text-center"
               >
-                Browse All Career Paths
+                Browse all 20 careers
               </Link>
               <div className="ml-auto">
                 <ShareButton
@@ -353,14 +307,13 @@ export default function QuizPage() {
 
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
           <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6">
-            <span className="text-sm">🧭</span>
-            <span className="text-xs font-semibold text-indigo-200 tracking-wide">
-              Career Quiz
+            <span className="text-xs font-semibold text-sage">
+              Career quiz
             </span>
           </div>
 
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight">
-            Which Career Path Fits You?
+            Which group of careers fits you?
           </h1>
           <p className="text-indigo-200 max-w-lg mx-auto text-sm sm:text-base">
             Answer {questions.length} quick questions and discover career paths that match your interests and strengths.
@@ -382,7 +335,7 @@ export default function QuizPage() {
         </div>
         <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-500"
+            className="h-full bg-forest rounded-full transition-all duration-500"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -406,10 +359,10 @@ export default function QuizPage() {
                     setSelectedOption(idx);
                     handleAnswer(option.clusters);
                   }}
-                  className={`w-full text-left p-5 rounded-xl border-2 transition-all duration-200 transform ${
+                  className={`w-full text-left p-5 rounded-lg border transition-colors duration-200 ${
                     selectedOption === idx
-                      ? "border-indigo-500 bg-indigo-50 shadow-md shadow-indigo-500/10 scale-[1.02]"
-                      : "border-gray-100 bg-white hover:border-indigo-200 hover:bg-indigo-50/30 hover:shadow-sm hover:scale-[1.02]"
+                      ? "border-forest bg-sage-light"
+                      : "border-sage bg-white hover:border-forest"
                   }`}
                   style={{
                     animation: !fadeOut ? `fade-in-up 0.4s ease-out forwards` : undefined,
