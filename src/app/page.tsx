@@ -1,282 +1,270 @@
 import Link from "next/link";
-import { clusterConfigs, getCareersByCluster, type Cluster } from "@/lib/career-config";
-import { getLatestArticles } from "@/lib/articles";
-import ArticleCard from "@/components/ArticleCard";
-import NewsletterCTA from "@/components/NewsletterCTA";
-
-import CareerPathsSection from "@/components/CareerPathsSection";
+import {
+  clusterConfigs,
+  careerConfigs,
+  getCareersByCluster,
+  type Cluster,
+  type CareerSlug,
+} from "@/lib/career-config";
+import { getLatestArticles, type ArticleMeta } from "@/lib/articles";
 
 const clusterOrder: Cluster[] = ["tech", "business", "science", "creative"];
 
+const PM_CHECK_URL = "https://prepare-me-pink.vercel.app/pm";
+
+const tools = [
+  {
+    name: "Career Assessment",
+    href: "/assessment",
+    time: "5 minutes",
+    text: "Answer questions about how you like to work and see which careers suit you.",
+  },
+  {
+    name: "Day in the Life",
+    href: "/day-in-life",
+    time: "5 minutes",
+    text: "Walk through a typical working day in a career before you commit to it.",
+  },
+  {
+    name: "Skill Match",
+    href: "/skill-match",
+    time: "3 minutes",
+    text: "Rate the skills you have today and find the careers that use them.",
+  },
+  {
+    name: "Career Explorer",
+    href: "/career-explorer",
+    time: "5 minutes",
+    text: "Filter and compare all 20 careers side by side.",
+  },
+  {
+    name: "Salary Calculator",
+    href: "/salary-calculator",
+    time: "3 minutes",
+    text: "See how earnings in a career can grow over ten years.",
+  },
+  {
+    name: "Career Quiz",
+    href: "/quiz",
+    time: "3 minutes",
+    text: "Seven quick questions to narrow 20 careers down to one group.",
+  },
+];
+
+const faqs = [
+  "What if I’m completely confused about my future career?",
+  "Is everything really free? What’s the catch?",
+  "How do I choose between 20 different career paths?",
+];
+
+function articleHref(a: ArticleMeta) {
+  return a.category === "blog" ? `/blog/${a.slug}` : `/careers/${a.category}/${a.slug}`;
+}
+
+function articleSection(a: ArticleMeta) {
+  if (a.category === "blog") return "Blog";
+  return careerConfigs[a.category as CareerSlug]?.shortTitle ?? "Article";
+}
+
 export default function Home() {
-  const latestArticles = getLatestArticles(6);
+  const latestArticles = getLatestArticles(5);
+  const [lead, ...rest] = latestArticles;
 
   return (
-    <>
-      {/* ===== HERO SECTION ===== */}
-      <section className="relative overflow-hidden hero-dark noise-overlay">
-        {/* Background decorative elements */}
-        <div className="absolute inset-0 dot-pattern opacity-30" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-indigo-500/5 to-violet-500/5 rounded-full blur-3xl" />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-8">
-            <span className="text-sm">&#x1F3AF;</span>
-            <span className="text-xs font-semibold text-indigo-200 tracking-wide">
-              20 Career Paths &middot; 100% Free &middot; No Signups Required
-            </span>
-          </div>
-
-          {/* Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-            Shape Your{" "}
-            <span className="gradient-text">Tomorrow,</span>
-            <br className="hidden sm:block" />
-            Today
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-lg sm:text-xl text-indigo-200 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Real career guidance for students and young professionals.
-            Explore 20 industries, build skills, and find your path &mdash; all free, no walls.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-14">
-            <Link
-              href="#careers"
-              className="inline-flex items-center justify-center px-8 py-4 bg-white text-indigo-700 font-bold rounded-xl shadow-lg shadow-white/10 hover:shadow-xl hover:shadow-white/20 transition-all hover:-translate-y-0.5"
-            >
-              Explore Career Paths
-            </Link>
-            <Link
-              href="/quiz"
-              className="inline-flex items-center justify-center px-8 py-4 border-2 border-indigo-400/30 text-white font-bold rounded-xl hover:bg-white/5 hover:border-indigo-400/50 transition-all"
-            >
-              Take the Career Quiz
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-3xl mx-auto">
-            {[
-              { number: "20", label: "Career Paths" },
-              { number: "100+", label: "Articles & Guides" },
-              { number: "5,000+", label: "Students Guided" },
-              { number: "100%", label: "Free Resources" },
-            ].map((stat) => (
-              <div key={stat.label} className="glass-dark rounded-xl px-4 py-3">
-                <div className="text-2xl font-extrabold text-white font-mono">
-                  {stat.number}
-                </div>
-                <div className="text-xs text-indigo-300 font-medium mt-0.5">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Wave separator */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0 80L60 74.7C120 69 240 59 360 53.3C480 48 600 48 720 53.3C840 59 960 69 1080 69.3C1200 69 1320 59 1380 53.3L1440 48V80H1380C1320 80 1200 80 1080 80C960 80 840 80 720 80C600 80 480 80 360 80C240 80 120 80 60 80H0Z" fill="white"/>
-          </svg>
-        </div>
-      </section>
-
-      {/* ===== TOOLS & GAMES CTA ===== */}
-      <section className="py-12 sm:py-16 bg-gradient-to-b from-indigo-950 to-gray-900 relative overflow-hidden">
-        <div className="absolute inset-0 dot-pattern opacity-20" />
-        <div className="absolute top-10 right-10 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 left-10 w-48 h-48 bg-indigo-500/10 rounded-full blur-3xl" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-3">
-            Find Your Path —{" "}
-            <span className="bg-gradient-to-r from-indigo-400 via-violet-400 to-indigo-400 bg-clip-text text-transparent">
-              Explore, Try, Decide
-            </span>
-          </h2>
-          <p className="text-lg text-indigo-200 mb-8 max-w-2xl mx-auto">
-            11 free interactive tools — assessments, simulations, calculators, and games
-            to help you find your perfect career match.
-          </p>
-
-          {/* Quick preview of 4 featured tools */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8 max-w-2xl mx-auto">
-            {[
-              { emoji: "🎯", name: "Assessment" },
-              { emoji: "🎮", name: "Day in the Life" },
-              { emoji: "👯", name: "Compatibility" },
-              { emoji: "💰", name: "Salary Calc" },
-            ].map((t) => (
-              <div
-                key={t.name}
-                className="glass-dark rounded-xl px-3 py-3 border border-indigo-500/20"
+    <div className="bg-paper text-ink">
+      {/* ===== HERO: headline + the index of 20 careers ===== */}
+      <section className="border-b border-sage">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20">
+          <div className="max-w-xl">
+            <h1 className="font-display text-[2.75rem] sm:text-[3.6rem] leading-[1.05] tracking-[-0.015em] text-forest-deep">
+              Find the work that fits you, then get ready for it.
+            </h1>
+            <p className="mt-7 text-lg leading-[1.7] text-ink-soft">
+              Plain-spoken guides to 20 careers: what the work is really like, what it
+              pays, and how people get in. Written for students, and for anyone
+              thinking about a change.
+            </p>
+            <div className="mt-9 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+              <Link
+                href="#careers"
+                className="inline-flex justify-center whitespace-nowrap px-6 py-3.5 rounded-md bg-forest text-paper font-semibold hover:bg-forest-deep transition-colors"
               >
-                <div className="text-2xl mb-1">{t.emoji}</div>
-                <div className="text-xs font-semibold text-indigo-200">{t.name}</div>
-              </div>
-            ))}
-          </div>
-
-          <Link
-            href="/tools"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-white text-indigo-700 font-bold rounded-xl shadow-lg shadow-white/10 hover:shadow-xl hover:shadow-white/20 transition-all hover:-translate-y-0.5 text-lg"
-          >
-            Explore All 11 Tools →
-          </Link>
-        </div>
-      </section>
-
-      {/* ===== PM READINESS CHECK (BETA) ===== */}
-      <section className="py-12 sm:py-14 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="rounded-2xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-violet-50 p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-6">
-            <div className="flex-1">
-              <span className="inline-block text-xs font-bold tracking-wide uppercase text-violet-700 bg-violet-100 rounded-full px-3 py-1 mb-3">
-                New · Free to try
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">
-                PM Readiness Check
-              </h2>
-              <p className="text-gray-600">
-                Could you pass a product manager interview today? Get a case about an app
-                you already use, answer five questions out loud, and see your score out of 10
-                and the one thing to fix first. About 6 minutes, free, no code needed. For
-                ages 18 and above.
-              </p>
+                Browse the 20 careers
+              </Link>
+              <Link href="/quiz" className="ink-link font-semibold text-forest sm:whitespace-nowrap">
+                Not sure yet? Take the 3-minute quiz
+              </Link>
             </div>
-            <a
-              href="https://prepare-me-pink.vercel.app/pm"
-              target="_blank"
-              rel="noopener"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-indigo-600 text-white font-bold rounded-xl shadow-md hover:bg-indigo-700 transition-colors whitespace-nowrap"
-            >
-              Take the free PM check →
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== CAREER PATHS (TABBED) ===== */}
-      <CareerPathsSection
-        clusters={clusterOrder.map((clusterId) => ({
-          cluster: clusterConfigs[clusterId],
-          careers: getCareersByCluster(clusterId),
-        }))}
-      />
-
-      {/* ===== HOW IT WORKS ===== */}
-      <section className="py-16 bg-gray-50/50">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-gray-900 mb-3">
-              How CareerTalks Works
-            </h2>
-            <p className="text-gray-500">
-              No signups, no paywalls. Just clear career guidance.
+            <p className="mt-8 text-sm text-ink-soft">
+              Everything here is free to read, with no sign-up.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-8">
-            {[
-              {
-                step: "1",
-                title: "Explore",
-                description: "Browse 20 career paths across tech, business, science, and creative industries. Every guide is free.",
-              },
-              {
-                step: "2",
-                title: "Learn",
-                description: "Read in-depth articles, salary guides, skill roadmaps, and real industry stories from professionals.",
-              },
-              {
-                step: "3",
-                title: "Act",
-                description: "Build a personalized career plan. Save articles, track interests, and get weekly insights in your inbox.",
-              },
-            ].map((item) => (
-              <div key={item.step} className="text-center">
-                <div className="w-14 h-14 rounded-full bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center text-xl font-bold mx-auto mb-4 shadow-lg shadow-indigo-500/20">
-                  {item.step}
+          {/* The index: the one memorable element on the page */}
+          <div id="careers" className="scroll-mt-24">
+            <h2 className="font-display text-2xl text-forest-deep pb-4 border-b-2 border-forest-deep">
+              The 20 careers
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-x-10">
+              {clusterOrder.map((id) => (
+                <div key={id} className="pt-6">
+                  <h3 className="text-sm font-semibold text-forest mb-2 flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-marigold" aria-hidden />
+                    {clusterConfigs[id].title}
+                  </h3>
+                  <ul>
+                    {getCareersByCluster(id).map((career) => (
+                      <li key={career.slug} className="border-b border-sage last:border-b-0">
+                        <Link
+                          href={`/careers/${career.slug}`}
+                          className="group flex items-baseline justify-between gap-3 py-2 text-[0.98rem] text-ink hover:text-forest-deep"
+                        >
+                          <span className="ink-link">
+                            {career.shortTitle}
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{item.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{item.description}</p>
-              </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PREPARE mE: PM interview practice ===== */}
+      <section className="bg-forest-deep text-paper">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
+          <div className="max-w-xl">
+            <p className="text-marigold font-semibold">Prepare mE, from CareerTalks</p>
+            <h2 className="mt-3 font-display text-4xl sm:text-[2.75rem] leading-[1.1]">
+              Could you pass a product manager interview today?
+            </h2>
+            <p className="mt-6 text-lg leading-[1.7] text-sage">
+              Get a case about an app you already use and answer five questions out
+              loud. You&rsquo;ll get a score out of 10 and the one thing to fix first.
+              It takes about six minutes.
+            </p>
+            <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+              <a
+                href={PM_CHECK_URL}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex justify-center whitespace-nowrap px-6 py-3.5 rounded-md bg-marigold text-forest-deep font-semibold hover:bg-marigold-soft transition-colors"
+              >
+                Take the free PM check
+              </a>
+              <span className="text-sm text-sage/80">
+                Day 1 is free. The full 28-day plan is paid. For ages 18 and over.
+              </span>
+            </div>
+          </div>
+
+          {/* An example of what you get, labelled as an example */}
+          <figure className="bg-paper text-ink rounded-lg p-7 sm:p-8 max-w-md lg:justify-self-end w-full">
+            <figcaption className="text-sm text-ink-soft">Example result</figcaption>
+            <div className="mt-4 flex items-baseline gap-2">
+              <span className="font-display text-6xl text-forest-deep leading-none">6.5</span>
+              <span className="text-ink-soft">out of 10</span>
+            </div>
+            <div className="mt-6 pt-5 border-t border-sage">
+              <p className="text-sm font-semibold text-forest">Fix this first</p>
+              <p className="mt-1.5 leading-relaxed">
+                You jumped to features. Start by saying which user you are solving for,
+                and why them.
+              </p>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      {/* ===== TOOLS ===== */}
+      <section className="border-b border-sage">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-xl">
+              <h2 className="font-display text-4xl text-forest-deep">Try before you choose</h2>
+              <p className="mt-3 text-ink-soft leading-relaxed">
+                Short, free tools to test your interests against real careers.
+              </p>
+            </div>
+            <Link href="/tools" className="ink-link text-forest font-semibold">
+              See all 11 tools
+            </Link>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 border-t border-sage">
+            {tools.map((tool) => (
+              <Link key={tool.href} href={tool.href} className="group py-6 border-b border-sage">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-lg font-semibold text-ink group-hover:text-forest">
+                    <span className="ink-link">{tool.name}</span>
+                  </h3>
+                  <span className="text-sm text-ink-soft whitespace-nowrap">{tool.time}</span>
+                </div>
+                <p className="mt-2 text-ink-soft leading-relaxed">{tool.text}</p>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* ===== LATEST ARTICLES ===== */}
-      {latestArticles.length > 0 && (
-        <section className="py-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-extrabold text-gray-900">Latest Articles</h2>
-              <Link
-                href="/blog"
-                className="text-sm font-semibold text-indigo-600 hover:text-violet-600 transition-colors"
-              >
-                View all &rarr;
+      {lead && (
+        <section className="border-b border-sage">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+            <div className="flex items-end justify-between gap-4 mb-10">
+              <h2 className="font-display text-4xl text-forest-deep">Recent reading</h2>
+              <Link href="/blog" className="ink-link text-forest font-semibold">
+                All articles
               </Link>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {latestArticles.map((article) => (
-                <ArticleCard key={article.slug} article={article} />
-              ))}
+            <div className="grid lg:grid-cols-[1.3fr_1fr] gap-10 lg:gap-16">
+              <Link href={articleHref(lead)} className="group block">
+                <p className="text-sm font-semibold text-forest">{articleSection(lead)}</p>
+                <h3 className="mt-3 font-display text-3xl sm:text-[2.2rem] leading-[1.15] text-ink group-hover:text-forest-deep">
+                  <span className="ink-link">{lead.title}</span>
+                </h3>
+                <p className="mt-4 text-lg text-ink-soft leading-[1.7]">{lead.description}</p>
+                <p className="mt-4 text-sm text-ink-soft">{lead.readTime}</p>
+              </Link>
+              <ul className="border-t border-sage">
+                {rest.map((a) => (
+                  <li key={a.slug} className="border-b border-sage">
+                    <Link href={articleHref(a)} className="group block py-5">
+                      <p className="text-sm text-forest font-semibold">{articleSection(a)}</p>
+                      <h3 className="mt-1.5 text-lg leading-snug font-semibold text-ink group-hover:text-forest-deep">
+                        <span className="ink-link">{a.title}</span>
+                      </h3>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
       )}
 
-      {/* ===== NEWSLETTER CTA ===== */}
-      <section className="py-12">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <NewsletterCTA />
-        </div>
-      </section>
-
-      {/* ===== FAQ PREVIEW ===== */}
-      <section className="py-16 bg-gray-50/50">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl font-extrabold text-gray-900">Frequently Asked Questions</h2>
-          </div>
-
-          <div className="space-y-3">
-            {[
-              "What if I\u2019m completely confused about my future career?",
-              "Is everything really free? What\u2019s the catch?",
-              "How do I choose between 20 different career paths?",
-            ].map((question) => (
-              <Link
-                key={question}
-                href="/faq"
-                className="bg-white border border-gray-100 rounded-xl px-5 py-4 flex items-center justify-between hover:border-indigo-200 transition-colors"
-              >
-                <span className="font-semibold text-gray-900 text-sm">{question}</span>
-                <span className="text-gray-400 text-lg">+</span>
-              </Link>
-            ))}
-          </div>
-
-          <div className="text-center mt-6">
-            <Link
-              href="/faq"
-              className="text-sm font-semibold text-indigo-600 hover:text-violet-600 transition-colors"
-            >
-              View all FAQs &rarr;
+      {/* ===== FAQ ===== */}
+      <section>
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20">
+          <div className="max-w-2xl">
+            <h2 className="font-display text-3xl text-forest-deep mb-6">Common questions</h2>
+            <ul className="border-t border-sage">
+              {faqs.map((q) => (
+                <li key={q} className="border-b border-sage">
+                  <Link href="/faq" className="group block py-4 text-ink hover:text-forest-deep">
+                    <span className="ink-link">{q}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href="/faq" className="inline-block mt-6 ink-link text-forest font-semibold">
+              Read all the answers
             </Link>
           </div>
         </div>
       </section>
-
-    </>
+    </div>
   );
 }

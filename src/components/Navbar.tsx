@@ -2,97 +2,89 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
 const navLinks = [
   { label: "Careers", href: "/#careers" },
-  { label: "Tools & Games", href: "/tools" },
-  { label: "Blog", href: "/blog" },
+  { label: "Tools", href: "/tools" },
+  { label: "Articles", href: "/blog" },
   { label: "About", href: "/about" },
   { label: "FAQ", href: "/faq" },
 ];
+
+const PM_CHECK_URL = "https://prepare-me-pink.vercel.app/pm";
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-indigo-100/50">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+    <nav className="sticky top-0 z-50 bg-paper/95 backdrop-blur border-b border-sage">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <Image
-              src="/images/ct-logo.svg"
-              alt="CareerTalks"
-              width={36}
-              height={36}
-              className="rounded-lg shadow-md group-hover:shadow-lg transition-shadow"
-            />
-            <span className="text-lg font-bold tracking-tight">
-              <span className="text-slate-900">Career</span>
-              <span className="text-violet-600">Talks</span>
-            </span>
+          <Link
+            href="/"
+            className="font-display text-[1.6rem] leading-none tracking-tight text-forest-deep"
+          >
+            CareerTalks
           </Link>
 
-          {/* Desktop navigation */}
-          <div className="hidden md:flex items-center gap-1">
+          <div className="hidden md:flex items-center gap-7">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="px-3.5 py-2 text-sm font-medium text-gray-600 hover:text-indigo-600 rounded-lg hover:bg-indigo-50/60 transition-colors"
+                className="ink-link text-[0.95rem] text-ink-soft hover:text-ink"
               >
                 {link.label}
               </Link>
             ))}
-
-            <Link
-              href="/#careers"
-              className="ml-3 px-5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm"
+            <a
+              href={PM_CHECK_URL}
+              target="_blank"
+              rel="noopener"
+              className="ml-2 px-4 py-2 text-[0.9rem] font-semibold text-paper bg-forest hover:bg-forest-deep rounded-md transition-colors"
             >
-              Get Started
-            </Link>
+              Practise a PM interview
+            </a>
           </div>
 
-          {/* Mobile hamburger */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden p-2 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors"
-            aria-label="Toggle menu"
+            className="md:hidden p-2 -mr-2 text-ink"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeWidth={1.75} d="M6 18L18 6M6 6l12 12" />
               </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeWidth={1.75} d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             )}
           </button>
         </div>
 
-        {/* Mobile menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-indigo-100/50 py-3 space-y-1">
+          <div className="md:hidden border-t border-sage py-4 space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 text-sm font-medium text-gray-700 hover:text-indigo-600 hover:bg-indigo-50/60 rounded-lg transition-colors"
+                className="block py-2.5 text-base text-ink"
               >
                 {link.label}
               </Link>
             ))}
-
-            <Link
-              href="/#careers"
-              onClick={() => setMobileOpen(false)}
-              className="block mx-3 mt-2 px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors text-center shadow-sm"
+            <a
+              href={PM_CHECK_URL}
+              target="_blank"
+              rel="noopener"
+              className="block mt-3 px-4 py-3 text-base font-semibold text-paper bg-forest rounded-md text-center"
             >
-              Get Started
-            </Link>
+              Practise a PM interview
+            </a>
           </div>
         )}
       </div>

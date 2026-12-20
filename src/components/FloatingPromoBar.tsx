@@ -42,26 +42,25 @@ export default function FloatingPromoBar() {
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 animate-slide-up">
-      <div className="bg-gradient-to-r from-gray-950 to-gray-900 border-t-2 border-indigo-500/50 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]">
+      <div className="bg-forest-deep border-t border-white/10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-center gap-3">
-          <span className="text-lg flex-shrink-0">{project.icon}</span>
-          <span className="text-sm text-gray-300 font-medium hidden sm:inline">
+          <span className="text-sm text-sage hidden sm:inline">
             {project.tagline}
           </span>
-          <span className="text-sm text-gray-300 font-medium sm:hidden">
+          <span className="text-sm text-sage sm:hidden">
             {project.name}
           </span>
           <a
             href={buildUtmUrl(project.url, "floating_bar")}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${project.ctaBg} ${project.ctaHoverBg} text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap`}
+            className="bg-marigold hover:bg-marigold-soft text-forest-deep text-sm font-semibold px-3.5 py-1.5 rounded-md transition-colors whitespace-nowrap"
           >
             {project.ctaLabel}
           </a>
           <button
             onClick={handleDismiss}
-            className="text-gray-500 hover:text-gray-300 transition-colors p-1 flex-shrink-0 ml-1"
+            className="text-sage/60 hover:text-paper transition-colors p-1 flex-shrink-0 ml-1"
             aria-label="Dismiss"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -74,7 +73,7 @@ export default function FloatingPromoBar() {
                 <span
                   key={i}
                   className={`w-1.5 h-1.5 rounded-full transition-colors ${
-                    i === currentIndex ? "bg-violet-400" : "bg-gray-700"
+                    i === currentIndex ? "bg-marigold" : "bg-white/20"
                   }`}
                 />
               ))}

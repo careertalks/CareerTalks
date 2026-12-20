@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatingPromoBar from "@/components/FloatingPromoBar";
 import { WebsiteJsonLd, EducationalOrganizationJsonLd } from "@/components/JsonLd";
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const hanken = Hanken_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-hanken",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://careertalks.space"),
@@ -62,7 +76,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${newsreader.variable} ${hanken.variable}`}>
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-HNDHCJR8L4"

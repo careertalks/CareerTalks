@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 
 const techCareers = [
   { label: "AI & Data Science", href: "/careers/ai-data-science" },
@@ -80,184 +79,84 @@ export default function Footer() {
     }
   };
 
+  const columns = [
+    { title: "Tech & Data", items: techCareers },
+    { title: "Business", items: businessCareers },
+    { title: "Science & Health", items: scienceCareers },
+    { title: "People & Creative", items: creativeCareers },
+    { title: "CareerTalks", items: resources },
+  ];
+
   return (
-    <footer className="bg-gray-950 text-gray-400">
-      {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-        {/* Top: Brand + Newsletter */}
-        <div className="flex flex-col lg:flex-row items-start justify-between gap-8 mb-14">
+    <footer className="bg-forest-deep text-sage">
+      <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-16 pb-12">
+        <div className="flex flex-col lg:flex-row items-start justify-between gap-10 pb-12 border-b border-white/10">
           <div className="max-w-md">
-            <Link href="/" className="flex items-center gap-2.5 mb-4">
-              <Image
-                src="/images/ct-logo.svg"
-                alt="CareerTalks"
-                width={36}
-                height={36}
-                className="rounded-lg"
-              />
-              <span className="text-lg font-bold tracking-tight">
-                <span className="text-white">Career</span>
-                <span className="text-violet-400">Talks</span>
-              </span>
+            <Link href="/" className="font-display text-3xl text-paper">
+              CareerTalks
             </Link>
-            <p className="text-sm leading-relaxed text-gray-500">
-              Comprehensive career guidance for 20+ industries across Tech, Business, Science, and Creative tracks. Interactive tools, skill roadmaps, and expert insights to help you find your path.
+            <p className="mt-4 leading-relaxed text-sage/80">
+              Free, plain-spoken guides to 20 careers, for students and for anyone
+              thinking about a change.
             </p>
           </div>
 
-          <div className="w-full lg:w-auto lg:min-w-[340px]">
-            <h4 className="text-xs font-semibold text-violet-400 uppercase tracking-widest mb-3">
-              Stay Updated
-            </h4>
+          <div className="w-full lg:w-auto lg:min-w-[360px]">
+            <p className="font-semibold text-paper mb-3">Career notes, by email</p>
             {status === "success" ? (
-              <p className="text-sm text-emerald-400">Thanks for subscribing!</p>
+              <p className="text-marigold">You\u2019re subscribed. Check your inbox to confirm.</p>
             ) : (
               <>
                 <form onSubmit={handleSubscribe} className="flex gap-2">
+                  <label htmlFor="footer-email" className="sr-only">Email address</label>
                   <input
+                    id="footer-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email"
+                    placeholder="Your email address"
                     required
                     disabled={status === "loading"}
-                    className="flex-1 min-w-0 px-3 py-2 text-sm bg-gray-900 border border-gray-800 rounded-lg text-white placeholder:text-gray-600 focus:outline-none focus:border-violet-500 transition-colors disabled:opacity-60"
+                    className="flex-1 min-w-0 px-3.5 py-2.5 bg-white/5 border border-white/15 rounded-md text-paper placeholder:text-sage/50 focus:outline-none focus:border-marigold disabled:opacity-60"
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="px-4 py-2 text-sm font-semibold text-white bg-violet-600 hover:bg-violet-700 rounded-lg transition-colors whitespace-nowrap disabled:opacity-60"
+                    className="px-4 py-2.5 font-semibold text-forest-deep bg-marigold hover:bg-marigold-soft rounded-md transition-colors whitespace-nowrap disabled:opacity-60"
                   >
-                    {status === "loading" ? "..." : "Subscribe"}
+                    {status === "loading" ? "Subscribing" : "Subscribe"}
                   </button>
                 </form>
                 {status === "error" && errorMsg && (
-                  <p className="text-xs text-red-400 mt-2">{errorMsg}</p>
+                  <p className="text-sm text-red-300 mt-2">{errorMsg}</p>
                 )}
               </>
             )}
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="border-t border-gray-800/60 mb-12" />
-
-        {/* Career columns + Resources */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 lg:gap-6">
-          {/* Tech & Data */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest mb-4">
-              <span className="text-blue-400">Tech & Data</span>
-            </h4>
-            <ul className="space-y-2.5">
-              {techCareers.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-gray-500 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Business & Commerce */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest mb-4">
-              <span className="text-amber-400">Business</span>
-            </h4>
-            <ul className="space-y-2.5">
-              {businessCareers.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-gray-500 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Science & Health */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest mb-4">
-              <span className="text-emerald-400">Science & Health</span>
-            </h4>
-            <ul className="space-y-2.5">
-              {scienceCareers.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-gray-500 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* People & Creative */}
-          <div>
-            <h4 className="text-xs font-semibold uppercase tracking-widest mb-4">
-              <span className="text-rose-400">People & Creative</span>
-            </h4>
-            <ul className="space-y-2.5">
-              {creativeCareers.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-gray-500 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Resources */}
-          <div>
-            <h4 className="text-xs font-semibold text-violet-400 uppercase tracking-widest mb-4">
-              Resources
-            </h4>
-            <ul className="space-y-2.5">
-              {resources.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="text-sm text-gray-500 hover:text-white transition-colors"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pt-12">
+          {columns.map((col) => (
+            <div key={col.title}>
+              <h4 className="font-semibold text-paper mb-4">{col.title}</h4>
+              <ul className="space-y-2.5">
+                {col.items.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className="ink-link text-sm text-sage/75 hover:text-paper">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-gray-800/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-xs text-gray-600">
-            &copy; {new Date().getFullYear()} CareerTalks. All rights reserved.
-          </p>
-          <div className="flex items-center gap-1.5 text-xs text-gray-600">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-blue-500" />
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500" />
-            <span className="ml-1">20 career paths to explore</span>
-          </div>
-          <a
-            href="mailto:hello@careertalks.space"
-            className="text-xs text-violet-400 hover:text-violet-300 transition-colors"
-          >
+      <div className="border-t border-white/10">
+        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm text-sage/60">
+          <p>&copy; {new Date().getFullYear()} CareerTalks</p>
+          <a href="mailto:hello@careertalks.space" className="ink-link hover:text-paper">
             hello@careertalks.space
           </a>
         </div>

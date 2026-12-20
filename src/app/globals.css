@@ -20,8 +20,21 @@
   --color-cluster-science: #10B981;
   --color-cluster-creative: #F43F5E;
 
-  --font-heading: "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  /* ===== 2027 REFRESH: quiet, editorial palette ===== */
+  --color-paper: #F6F7F4;
+  --color-ink: #1B2B28;
+  --color-ink-soft: #55655F;
+  --color-forest: #1F4A42;
+  --color-forest-deep: #15352F;
+  --color-sage: #DCE5DF;
+  --color-sage-light: #ECF1ED;
+  --color-marigold: #E3A53B;
+  --color-marigold-soft: #F6E3BE;
+
+  --font-display: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
+  --font-heading: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
+  --font-body: var(--font-hanken), "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 }
 
@@ -29,9 +42,31 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-marigold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Links in the refreshed sections: a marigold underline that grows on hover */
+.ink-link {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 0.2s ease;
+}
+.ink-link:hover,
+.ink-link:focus-visible,
+.group:hover .ink-link,
+.group:focus-visible .ink-link {
+  text-decoration-color: var(--color-marigold);
+}
+
 body {
   font-family: var(--font-body);
-  color: #1E293B;
+  color: var(--color-ink);
   background: #ffffff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
