@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Career Quiz",
   description:
-    "Answer 7 quick questions to find your ideal career cluster. Our free career quiz matches your interests to 20 career paths in tech, business, science, and creative fields.",
+    "Seven questions about what you enjoy. Get one career to start with, the reasons from your own answers, what the work is really like, and something to try this week. Free, no sign-up.",
   keywords: [
     "career quiz",
     "career interest quiz",

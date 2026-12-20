@@ -2,394 +2,307 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { careerConfigs, clusterConfigs } from "@/lib/career-config";
-import type { Cluster, CareerSlug } from "@/lib/career-config";
+import { careerConfigs, getAllCareerSlugs } from "@/lib/career-config";
+import type { CareerSlug } from "@/lib/career-config";
+import { quizQuestions as questions, careerNotes, compareSlug } from "@/lib/quiz-data";
 import ShareButton from "@/components/ShareButton";
 
-interface Question {
-  id: number;
-  question: string;
-  options: {
-    label: string;
-    clusters: Cluster[];
-  }[];
+/** The first career listed on an answer is the closest fit, so it counts a little more. */
+const positionWeight = [1, 0.8, 0.7, 0.6];
+
+/**
+ * How many answers in the whole quiz mention each career. Some careers are offered
+ * more often than others, so scores are evened out by this, or a few broad careers
+ * would win almost every time.
+ */
+const appearances = new Map<CareerSlug, number>();
+questions.forEach((q) =>
+  q.options.forEach((o) => o.careers.forEach((c) => appearances.set(c, (appearances.get(c) ?? 0) + 1)))
+);
+
+interface Ranked {
+  slug: CareerSlug;
+  weight: number;
+  /** Indexes of the questions whose chosen answer points here. */
+  because: number[];
 }
 
-const questions: Question[] = [
-  {
-    id: 1,
-    question: "What kind of problems do you enjoy solving?",
-    options: [
-      { label: "Technical puzzles and building things with code or data", clusters: ["tech"] },
-      { label: "Strategic challenges involving money, markets, or people", clusters: ["business"] },
-      { label: "Scientific mysteries and understanding how things work", clusters: ["science"] },
-      { label: "Creative challenges that involve design, expression, or human connection", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 2,
-    question: "What does your ideal work day look like?",
-    options: [
-      { label: "Coding, analyzing data, or experimenting with new technology", clusters: ["tech"] },
-      { label: "Leading meetings, closing deals, or planning strategy", clusters: ["business"] },
-      { label: "Running experiments, doing research, or working in a lab/field", clusters: ["science"] },
-      { label: "Designing, writing, collaborating with creative teams, or helping people", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 3,
-    question: "Which school subject do you enjoy the most?",
-    options: [
-      { label: "Mathematics, Computer Science, or Statistics", clusters: ["tech"] },
-      { label: "Economics, Business Studies, or Accounting", clusters: ["business"] },
-      { label: "Biology, Chemistry, Physics, or Environmental Science", clusters: ["science"] },
-      { label: "Art, Literature, Psychology, or Social Studies", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 4,
-    question: "What matters most to you in a career?",
-    options: [
-      { label: "High salary and being at the forefront of innovation", clusters: ["tech"] },
-      { label: "Building wealth, independence, and business influence", clusters: ["business"] },
-      { label: "Making a tangible impact on health, environment, or society", clusters: ["science"] },
-      { label: "Creative fulfillment, helping people, or expressing ideas", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 5,
-    question: "How do you prefer to work?",
-    options: [
-      { label: "Independently, deep in focus with minimal interruptions", clusters: ["tech", "science"] },
-      { label: "In a fast-paced team with lots of collaboration and networking", clusters: ["business"] },
-      { label: "A mix of fieldwork, research, and hands-on problem solving", clusters: ["science"] },
-      { label: "In dynamic, people-focused environments with varied tasks", clusters: ["creative", "business"] },
-    ],
-  },
-  {
-    id: 6,
-    question: "What would you do with a free weekend?",
-    options: [
-      { label: "Build a side project, learn a new programming language, or explore AI tools", clusters: ["tech"] },
-      { label: "Read about startups, visit a market, or work on a business idea", clusters: ["business"] },
-      { label: "Go hiking, visit a science museum, or watch a documentary about nature", clusters: ["science"] },
-      { label: "Draw, write, redesign your room, or volunteer at a community event", clusters: ["creative"] },
-    ],
-  },
-  {
-    id: 7,
-    question: "Which headline excites you the most?",
-    options: [
-      { label: "\"New AI Model Breaks Records in Scientific Discovery\"", clusters: ["tech"] },
-      { label: "\"25-Year-Old Founder Raises $10M for Her Startup\"", clusters: ["business"] },
-      { label: "\"Breakthrough Gene Therapy Cures Previously Untreatable Disease\"", clusters: ["science"] },
-      { label: "\"Design Studio Wins International Award for Sustainable Architecture\"", clusters: ["creative"] },
-    ],
-  },
-];
-
-function getTopCareers(scores: Record<Cluster, number>): { cluster: Cluster; score: number; careers: typeof careerConfigs[CareerSlug][] }[] {
-  const sorted = (Object.entries(scores) as [Cluster, number][])
-    .sort((a, b) => b[1] - a[1]);
-
-  const careersIn = (cluster: Cluster, n: number) =>
-    Object.values(careerConfigs).filter((c) => c.cluster === cluster).slice(0, n);
-
-  const results = [{ cluster: sorted[0][0], score: sorted[0][1], careers: careersIn(sorted[0][0], 3) }];
-  // Only suggest a second group if at least one answer pointed to it.
-  if (sorted[1][1] > 0) {
-    results.push({ cluster: sorted[1][0], score: sorted[1][1], careers: careersIn(sorted[1][0], 2) });
-  }
-  return results;
+function rankCareers(answers: number[]): Ranked[] {
+  const map = new Map<CareerSlug, Ranked>();
+  answers.forEach((optionIdx, qIdx) => {
+    questions[qIdx].options[optionIdx].careers.forEach((slug, pos) => {
+      const r = map.get(slug) ?? { slug, weight: 0, because: [] };
+      r.weight += positionWeight[pos] ?? 0.5;
+      r.because.push(qIdx);
+      map.set(slug, r);
+    });
+  });
+  const fit = (r: Ranked) => r.weight / Math.sqrt(appearances.get(r.slug) ?? 1);
+  return [...map.values()].sort((a, b) => fit(b) - fit(a) || b.because.length - a.because.length);
 }
 
-const confettiEmojis = ["🎉", "✨", "🌟", "💫", "🎊"];
+const countWords = ["No", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
+const N = (k: number) => countWords[k] ?? String(k);
+const n = (k: number) => N(k).toLowerCase();
+const joinNums = (xs: number[]) =>
+  xs.length === 1 ? `${xs[0]}` : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 
-function ScoreBreakdownBar({ cluster, score }: { cluster: Cluster; score: number }) {
-  const config = clusterConfigs[cluster];
-  const maxScore = 7;
-  const percentage = (score / maxScore) * 100;
+function AnswerList({ ranked, answers }: { ranked: Ranked; answers: number[] }) {
+  return (
+    <ol className="divide-y divide-sage border-y border-sage">
+      {ranked.because.map((qIdx) => (
+        <li key={qIdx} className="py-4 grid grid-cols-[2.25rem_1fr] gap-x-3">
+          <span className="font-display text-xl text-marigold leading-none pt-1" aria-hidden>
+            {qIdx + 1}
+          </span>
+          <div>
+            <p className="text-sm text-ink-soft mb-1">{questions[qIdx].question}</p>
+            <p className="font-display text-lg text-ink leading-snug">
+              {questions[qIdx].options[answers[qIdx]].label}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function Results({ answers, onRestart }: { answers: number[]; onRestart: () => void }) {
+  const ranked = rankCareers(answers);
+  const top = ranked[0];
+  const runner = ranked[1];
+  const career = careerConfigs[top.slug];
+  const note = careerNotes[top.slug];
+  const other = runner ? careerConfigs[runner.slug] : null;
+  const total = questions.length;
+
+  const spread = top.because.length <= 2;
+
+  const heading = spread
+    ? `Your answers are spread out. ${career.shortTitle} is a fair place to start.`
+    : `Start with ${career.shortTitle}.`;
+
+  const lead = spread
+    ? `No career collected more than ${n(top.because.length)} of your ${n(total)} answers, so treat this as a first look rather than a strong pointer.`
+    : `${N(top.because.length)} of your ${n(total)} answers point to ${career.shortTitle}. Below: why, what the work is really like, and one way to test it this week.`;
+
+  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  const order = getAllCareerSlugs();
 
   return (
-    <div className="mb-6">
-      <div className="flex items-center justify-between mb-2">
-        <span className="text-sm font-semibold text-ink">{config.title}</span>
-        <span className="text-sm text-ink-soft">{score} of {maxScore}</span>
-      </div>
-      <div className="h-2 bg-sage-light rounded-full overflow-hidden">
-        <div
-          className="h-full rounded-full transition-all duration-1000 ease-out"
-          style={{
-            backgroundColor: config.accent,
-            width: `${percentage}%`,
-          }}
-        />
-      </div>
+    <div className="bg-paper">
+      {/* The answer */}
+      <section className="border-b border-sage">
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 pt-14 pb-12 sm:pt-20 sm:pb-16">
+          <p className="text-sm text-ink-soft mb-5">Your quiz result</p>
+          <h1 className="font-display text-forest-deep text-[2.6rem] sm:text-6xl leading-[1.05] max-w-[18ch]">
+            {heading}
+          </h1>
+          <p className="mt-6 text-lg text-ink-soft max-w-[60ch] leading-relaxed">{lead}</p>
+        </div>
+      </section>
+
+      {/* Why, and what it is really like */}
+      <section>
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-3xl text-forest-deep mb-2">Why {career.shortTitle}</h2>
+            <p className="text-ink-soft mb-6">These are the answers you gave that point to it.</p>
+            <AnswerList ranked={top} answers={answers} />
+          </div>
+
+          <aside className="lg:col-span-5">
+            <div className="bg-white border border-sage rounded-lg p-6 sm:p-7">
+              <h2 className="font-display text-2xl text-forest-deep mb-5">What the work is like</h2>
+              <dl className="space-y-5 text-[0.95rem] leading-relaxed">
+                <div>
+                  <dt className="font-semibold text-ink mb-1">A normal day</dt>
+                  <dd className="text-ink-soft">{note.day}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink mb-1">What people find hard</dt>
+                  <dd className="text-ink-soft">{note.hard}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink mb-1">Roles people grow into</dt>
+                  <dd className="text-ink-soft">{career.stats.topRoles.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink mb-1">Typical salary (US figure)</dt>
+                  <dd className="text-ink-soft">{career.stats.avgSalary} a year</dd>
+                </div>
+              </dl>
+              <Link href={`/careers/${top.slug}`} className="group inline-block mt-6 font-semibold text-forest">
+                <span className="ink-link">Read the full {career.shortTitle} guide</span>
+              </Link>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      {/* One thing to do */}
+      <section className="bg-forest-deep text-white">
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-12 sm:py-14 grid lg:grid-cols-12 gap-8 items-start">
+          <h2 className="lg:col-span-4 font-display text-3xl leading-tight">Try it this week</h2>
+          <div className="lg:col-span-8">
+            <p className="font-display text-2xl leading-snug text-marigold-soft">{note.tryThis}</p>
+            <p className="mt-4 text-sage leading-relaxed">
+              If you enjoy doing it, that tells you more than any quiz. If you dread it, that is useful too.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* The runner-up */}
+      {runner && other && (
+        <section className="border-b border-sage">
+          <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-12 sm:py-16 grid lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-4">
+              <h2 className="font-display text-3xl text-forest-deep leading-tight">
+                Also close: {other.shortTitle}
+              </h2>
+              <p className="mt-3 text-ink-soft">
+                {N(runner.because.length)} of your answers point here (question
+                {runner.because.length > 1 ? "s" : ""} {joinNums(runner.because.map((q) => q + 1))}).
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <p className="text-lg text-ink leading-relaxed">{careerNotes[runner.slug].day}</p>
+              <p className="mt-3 text-ink-soft leading-relaxed">
+                <span className="font-semibold text-ink">The hard part: </span>
+                {careerNotes[runner.slug].hard}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-semibold text-forest">
+                <Link href={`/compare/${compareSlug(top.slug, runner.slug, order)}`} className="group">
+                  <span className="ink-link">
+                    Compare {career.shortTitle} and {other.shortTitle}
+                  </span>
+                </Link>
+                <Link href={`/careers/${runner.slug}`} className="group">
+                  <span className="ink-link">Read the {other.shortTitle} guide</span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Honest close */}
+      <section>
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 py-12 grid lg:grid-cols-12 gap-8 items-start">
+          <p className="lg:col-span-7 text-ink-soft leading-relaxed">
+            Seven questions can suggest where to start looking. They can&apos;t decide for you. If this result
+            feels wrong, retake the quiz and answer for what you actually do with your time, not what sounds
+            impressive. For a second opinion based on your skills, try{" "}
+            <Link href="/skill-match" className="text-forest underline decoration-marigold underline-offset-4">
+              Skill Match
+            </Link>
+            .
+          </p>
+          <div className="lg:col-span-5 flex flex-wrap items-center gap-3 lg:justify-end">
+            <button
+              onClick={onRestart}
+              className="px-5 py-3 text-sm font-semibold text-forest border border-forest hover:bg-sage-light rounded-md transition-colors"
+            >
+              Retake the quiz
+            </button>
+            <ShareButton
+              url={shareUrl}
+              title={`The CareerTalks quiz says start with ${career.shortTitle}`}
+              prefilledMessage={`The CareerTalks quiz says I should start with ${career.shortTitle}. It takes 3 minutes:`}
+            />
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
 export default function QuizPage() {
-  const [currentQuestion, setCurrentQuestion] = useState(0);
-  const [scores, setScores] = useState<Record<Cluster, number>>({
-    tech: 0,
-    business: 0,
-    science: 0,
-    creative: 0,
-  });
-  const [showResults, setShowResults] = useState(false);
-  const [selectedOption, setSelectedOption] = useState<number | null>(null);
-  const [fadeOut, setFadeOut] = useState(false);
+  const [answers, setAnswers] = useState<number[]>([]);
+  const [selected, setSelected] = useState<number | null>(null);
 
-  const progress = ((currentQuestion) / questions.length) * 100;
+  const current = answers.length;
+  const done = current >= questions.length;
 
-  const handleAnswer = (clusters: Cluster[]) => {
-    setFadeOut(true);
-    const newScores = { ...scores };
-    clusters.forEach((cluster) => {
-      newScores[cluster] += 1;
-    });
-    setScores(newScores);
+  const toTop = () => {
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  };
 
+  const choose = (idx: number) => {
+    if (selected !== null) return;
+    setSelected(idx);
     setTimeout(() => {
-      if (currentQuestion < questions.length - 1) {
-        setCurrentQuestion(currentQuestion + 1);
-        setSelectedOption(null);
-        setFadeOut(false);
-      } else {
-        setShowResults(true);
-      }
-    }, 300);
+      setAnswers((a) => [...a, idx]);
+      setSelected(null);
+      toTop();
+    }, 250);
   };
 
-  const handleRestart = () => {
-    setCurrentQuestion(0);
-    setScores({ tech: 0, business: 0, science: 0, creative: 0 });
-    setShowResults(false);
-    setSelectedOption(null);
-    setFadeOut(false);
+  const restart = () => {
+    setAnswers([]);
+    setSelected(null);
+    toTop();
   };
 
-  if (showResults) {
-    const results = getTopCareers(scores);
-    const topCluster = results[0].cluster;
-    const topConfig = clusterConfigs[topCluster];
-    const shareMessage = `My CareerTalks quiz result: ${topConfig.title}. Take the 3-minute quiz:`;
-    const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  if (done) return <Results answers={answers} onRestart={restart} />;
 
-    return (
-      <>
-        {/* Results Hero */}
-        <section className="relative overflow-hidden hero-dark noise-overlay">
-          <div className="absolute inset-0 dot-pattern opacity-20" />
-
-          <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20 text-center">
-            <p className="text-sm text-sage mb-4">Your quiz result</p>
-
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-              You&apos;re a{" "}
-              <span
-                className="inline-block relative"
-                style={{ color: "#F6E3BE" }}
-              >
-                {topConfig.title}
-              </span>{" "}
-              Explorer
-            </h1>
-            <p className="text-lg text-sage max-w-2xl mx-auto leading-relaxed animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-              Based on your answers, careers in {topConfig.title.toLowerCase()} align best with your interests and strengths.
-            </p>
-          </div>
-
-          <div className="absolute bottom-0 left-0 right-0">
-            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-              <path d="M0 60L60 55C120 50 240 40 360 35C480 30 600 30 720 35C840 40 960 50 1080 50C1200 50 1320 40 1380 35L1440 30V60H1380C1320 60 1200 60 1080 60C960 60 840 60 720 60C600 60 480 60 360 60C240 60 120 60 60 60H0Z" fill="#F6F7F4"/>
-            </svg>
-          </div>
-        </section>
-
-        {/* Score Breakdown */}
-        <section className="py-12 sm:py-14 bg-paper">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            <h2 className="font-display text-3xl text-forest-deep mb-2">How your answers split</h2>
-            <p className="text-ink-soft mb-8">Each of the {questions.length} answers points to one group of careers.</p>
-            <div className="grid sm:grid-cols-2 gap-8">
-              <ScoreBreakdownBar cluster="tech" score={scores.tech} />
-              <ScoreBreakdownBar cluster="business" score={scores.business} />
-              <ScoreBreakdownBar cluster="science" score={scores.science} />
-              <ScoreBreakdownBar cluster="creative" score={scores.creative} />
-            </div>
-          </div>
-        </section>
-
-        {/* Results Content */}
-        <section className="py-12 sm:py-14 bg-paper">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6">
-            {results.map((result, idx) => (
-              <div key={result.cluster} className="mb-10">
-                <div className="flex items-center gap-3 mb-5">
-                  <span
-                    className="w-2.5 h-2.5 rounded-full"
-                    style={{ background: clusterConfigs[result.cluster].accent }}
-                  />
-                  <h2 className="font-display text-2xl text-forest-deep">
-                    {idx === 0 ? "Your best match" : "Also worth a look"}: {clusterConfigs[result.cluster].title}
-                    <span className="font-sans text-base text-ink-soft"> ({result.score} of {questions.length} answers)</span>
-                  </h2>
-                </div>
-                <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {result.careers.map((career, careerIdx) => {
-                    const cluster = clusterConfigs[career.cluster];
-                    return (
-                      <Link
-                        key={career.slug}
-                        href={`/careers/${career.slug}`}
-                        className="group relative block rounded-lg bg-white border border-sage overflow-hidden transition-colors hover:border-forest"
-                      >
-                        <div
-                          className="absolute left-0 top-0 bottom-0 w-[3px] opacity-60 group-hover:opacity-100 transition-opacity"
-                          style={{ backgroundColor: cluster.accent }}
-                        />
-                        <div className="p-5 pl-6">
-                          <h3 className="font-display text-xl text-forest-deep mb-1">
-                            <span className="ink-link">{career.shortTitle}</span>
-                          </h3>
-                          <p className="text-sm text-ink-soft mb-3">
-                            Typical salary (US figure): {career.stats.avgSalary} a year
-                          </p>
-                          <p className="text-sm text-ink-soft line-clamp-2 leading-relaxed">
-                            {career.description}
-                          </p>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4 mt-10 pt-8 border-t border-sage">
-              <button
-                onClick={handleRestart}
-                className="px-5 py-3 text-sm font-semibold text-forest border border-forest hover:bg-sage-light rounded-md transition-colors"
-              >
-                Retake the quiz
-              </button>
-              <Link
-                href="/#careers"
-                className="px-5 py-3 text-sm font-semibold text-white bg-forest hover:bg-forest-deep rounded-md transition-colors text-center"
-              >
-                Browse all 20 careers
-              </Link>
-              <div className="ml-auto">
-                <ShareButton
-                  url={shareUrl}
-                  title={`I'm a ${topConfig.title} Explorer`}
-                  prefilledMessage={shareMessage}
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      </>
-    );
-  }
-
-  const question = questions[currentQuestion];
-  const optionLetters = ["A", "B", "C", "D"];
+  const question = questions[current];
 
   return (
-    <>
-      {/* Quiz Hero */}
-      <section className="relative overflow-hidden hero-dark noise-overlay">
-        <div className="absolute inset-0 dot-pattern opacity-20" />
-
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 py-12 sm:py-16 text-center">
-          <div className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-2 mb-6">
-            <span className="text-xs font-semibold text-sage">
-              Career quiz
-            </span>
-          </div>
-
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-3 tracking-tight">
-            Which group of careers fits you?
+    <div className="bg-paper min-h-[70vh]">
+      <section className="border-b border-sage">
+        <div className="max-w-[720px] mx-auto px-5 sm:px-8 pt-14 pb-10">
+          <h1 className="font-display text-forest-deep text-4xl sm:text-5xl leading-[1.08]">
+            Which career should you start with?
           </h1>
-          <p className="text-indigo-200 max-w-lg mx-auto text-sm sm:text-base">
-            Answer {questions.length} quick questions and discover career paths that match your interests and strengths.
+          <p className="mt-4 text-ink-soft text-lg leading-relaxed">
+            Seven questions about what you enjoy. You&apos;ll get one career to start with, the reasons taken
+            from your own answers, and something to try this week.
           </p>
         </div>
-
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 40" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-            <path d="M0 40L60 37C120 34 240 28 360 25C480 22 600 22 720 25C840 28 960 34 1080 34C1200 34 1320 28 1380 25L1440 22V40H0Z" fill="#F6F7F4"/>
-          </svg>
-        </div>
       </section>
 
-      {/* Progress Bar */}
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8">
-        <div className="flex items-center justify-between text-xs text-gray-400 mb-2">
-          <span>Question {currentQuestion + 1} of {questions.length}</span>
-          <span>{Math.round(progress)}% complete</span>
-        </div>
-        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-          <div
-            className="h-full bg-forest rounded-full transition-all duration-500"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
+      <section>
+        <div className="max-w-[720px] mx-auto px-5 sm:px-8 py-10 sm:py-12">
+          <div className="flex items-center justify-between text-sm text-ink-soft mb-3">
+            <span>
+              Question {current + 1} of {questions.length}
+            </span>
+            {current > 0 && (
+              <button
+                onClick={() => setAnswers((a) => a.slice(0, -1))}
+                className="text-forest underline decoration-sage underline-offset-4 hover:decoration-marigold"
+              >
+                Back
+              </button>
+            )}
+          </div>
+          <div className="h-1 bg-sage rounded-full overflow-hidden mb-10" aria-hidden>
+            <div
+              className="h-full bg-forest transition-all duration-300"
+              style={{ width: `${(current / questions.length) * 100}%` }}
+            />
+          </div>
 
-      {/* Question */}
-      <section className="py-8 sm:py-12">
-        <div className="max-w-2xl mx-auto px-4 sm:px-6">
-          <div
-            className={`transition-opacity duration-300 ${fadeOut ? "opacity-0" : "opacity-100"}`}
-          >
-            <h2 className="text-xl sm:text-2xl font-extrabold text-gray-900 mb-8 leading-snug">
-              {question.question}
-            </h2>
+          <h2 className="font-display text-3xl text-forest-deep mb-7 leading-snug">{question.question}</h2>
 
-            <div className="space-y-3">
-              {question.options.map((option, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => {
-                    setSelectedOption(idx);
-                    handleAnswer(option.clusters);
-                  }}
-                  className={`w-full text-left p-5 rounded-lg border transition-colors duration-200 ${
-                    selectedOption === idx
-                      ? "border-forest bg-sage-light"
-                      : "border-sage bg-white hover:border-forest"
-                  }`}
-                  style={{
-                    animation: !fadeOut ? `fade-in-up 0.4s ease-out forwards` : undefined,
-                    animationDelay: !fadeOut ? `${idx * 0.05}s` : undefined,
-                    opacity: !fadeOut ? undefined : 0,
-                  }}
-                >
-                  <div className="flex items-start gap-4">
-                    <div
-                      className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm font-bold transition-all ${
-                        selectedOption === idx
-                          ? "bg-indigo-600 text-white scale-110"
-                          : "bg-gray-100 text-gray-500"
-                      }`}
-                    >
-                      {optionLetters[idx]}
-                    </div>
-                    <span className="text-sm sm:text-base text-gray-700 leading-relaxed font-medium pt-1">
-                      {option.label}
-                    </span>
-                  </div>
-                </button>
-              ))}
-            </div>
+          <div className="space-y-3">
+            {question.options.map((option, idx) => (
+              <button
+                key={`${current}-${idx}`}
+                onClick={() => choose(idx)}
+                aria-pressed={selected === idx}
+                className={`w-full text-left px-5 py-4 rounded-lg border transition-colors ${
+                  selected === idx ? "border-forest bg-sage-light" : "border-sage bg-white hover:border-forest"
+                }`}
+              >
+                <span className="text-base text-ink leading-relaxed">{option.label}</span>
+              </button>
+            ))}
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }
