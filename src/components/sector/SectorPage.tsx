@@ -1,7 +1,7 @@
 "use client";
 
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
-import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
+import type { MarkedAnswer, QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
 import Link from "next/link";
 
 /** Counts the few steps that matter in Google Analytics, which the site already uses. */
@@ -133,7 +133,13 @@ export default function SectorPage({
           {sector.product.name}
         </h2>
         <p className="mt-2 text-white/85">{sector.product.summary}</p>
-        <ol className="mt-5 divide-y divide-white/20 border-y border-white/20">
+        {sample && <Marked sample={sample} />}
+        <a href={sector.product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-6 w-full !py-4 text-lg sm:w-auto sm:!px-8">
+          {sector.product.cta}
+        </a>
+        <p className="mt-4 text-sm text-white/85">{sector.product.price} For ages 18 and over.</p>
+        <h3 className="mt-8 text-lg font-bold">What the 28 days cover</h3>
+        <ol className="mt-3 divide-y divide-white/20 border-y border-white/20">
           {weeks.map((w) => (
             <li key={w.week}>
               <details className="group">
@@ -156,28 +162,6 @@ export default function SectorPage({
             </li>
           ))}
         </ol>
-        {sample && (
-          <div className="mt-6">
-            <h3 className="text-lg font-bold">
-              From the Day {sample.day} lesson: {sample.title}
-            </h3>
-            <p className="mt-1 text-white/85">The interviewer says, &ldquo;{sample.prompt}&rdquo;</p>
-            <div className="mt-3 grid gap-3">
-              <p className="rounded-xl bg-violet-100 p-4 text-ink">
-                <span className="block font-bold">Weak answer</span>
-                {sample.weak}
-              </p>
-              <p className="rounded-xl bg-mint p-4 text-ink">
-                <span className="block font-bold">Strong answer</span>
-                {sample.strong}
-              </p>
-            </div>
-          </div>
-        )}
-        <a href={sector.product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-6 w-full !py-4 text-lg sm:w-auto sm:!px-8">
-          {sector.product.cta}
-        </a>
-        <p className="mt-4 text-sm text-white/85">{sector.product.price} For ages 18 and over.</p>
       </section>
 
       {guides.length > 0 && (
@@ -197,6 +181,49 @@ export default function SectorPage({
           </ul>
         </section>
       )}
+    </div>
+  );
+}
+
+function ScoreLine({ label, score }: { label: string; score: number }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4">
+      <h4 className="font-bold">{label}</h4>
+      <p className="font-display flex-none text-3xl font-bold leading-none">
+        {score}
+        <span className="text-base font-semibold"> out of 10</span>
+      </p>
+    </div>
+  );
+}
+
+/** One answer with its score, the words that cost marks, the fix, and a stronger version. */
+function Marked({ sample }: { sample: MarkedAnswer }) {
+  return (
+    <div className="mt-6">
+      <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">See an answer get marked</h3>
+      <p className="mt-2 text-white/85">The interviewer asks: {sample.question}</p>
+      <div className="mt-4 rounded-2xl bg-white p-4 text-ink sm:p-5">
+        <ScoreLine label="First try" score={sample.score} />
+        <p className="mt-3">
+          {sample.answer.before}
+          <mark className="bg-violet-200 box-decoration-clone px-0.5 font-bold text-ink">{sample.answer.weakSpot}</mark>
+          {sample.answer.after}
+        </p>
+        <h4 className="mt-4 border-t-2 border-slate-200 pt-4 font-bold">What went well</h4>
+        <p className="mt-1">{sample.good}</p>
+        <div className="mt-4 rounded-xl bg-violet-100 p-3">
+          <h4 className="font-bold">Fix this first</h4>
+          <p className="mt-1">{sample.fix}</p>
+        </div>
+      </div>
+      <div className="mt-3 rounded-2xl bg-mint p-4 text-ink sm:p-5">
+        <ScoreLine label="Made stronger" score={sample.strongerScore} />
+        <p className="mt-3">{sample.stronger}</p>
+      </div>
+      <p className="mt-3 text-sm text-white/85">
+        We wrote the first answer as a sample. The scores and feedback come from the marking in our daily practice.
+      </p>
     </div>
   );
 }

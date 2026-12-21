@@ -25,6 +25,18 @@ export type Course = {
   url: string;
 };
 
+/** One answer, marked. The scores and feedback must be real output from Prepare Me's scoring, never written by hand. */
+export type MarkedAnswer = {
+  question: string;
+  /** Split around the words that cost the most marks. */
+  answer: { before: string; weakSpot: string; after: string };
+  score: number;
+  good: string;
+  fix: string;
+  stronger: string;
+  strongerScore: number;
+};
+
 export type Sector = {
   slug: string;
   title: string;
@@ -37,7 +49,7 @@ export type Sector = {
   courses: { checked: string; list: Course[] };
   product: { name: string; summary: string; cta: string; href: string; price: string };
   weeks: { week: number; title: string; days: { day: number; title: string }[] }[];
-  sample?: { day: number; title: string; prompt: string; weak: string; strong: string };
+  sample?: MarkedAnswer;
 };
 
 export type SectorNews = { title: string; url: string; source: string; date: string; why: string; ask: string };
