@@ -275,6 +275,7 @@ export const PM_SECTOR: Sector = {
     companies: [
       { from: "Indian", names: ["Swiggy", "Zepto", "Flipkart", "PhonePe", "Zomato", "Myntra", "IRCTC"] },
       { from: "Global", names: ["Spotify", "Airbnb", "Uber", "Amazon", "Starbucks", "Duolingo"] },
+      { from: "Classic", names: ["Kodak", "Nokia", "Tata Nano"] },
     ],
     // The same terms as OFFER, in a student's words. The last figure is the cheapest paid course in the list above.
     cost: [
