@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Newsreader, Hanken_Grotesk, Caveat } from "next/font/google";
+import { Newsreader, Hanken_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,9 +15,11 @@ const newsreader = Newsreader({
   display: "swap",
 });
 
-const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["500", "700"],
+// Caveat (handwriting) is stored in the repo: downloading it from Google during
+// Vercel builds failed twice, which failed the whole deploy. One variable file covers 500 and 700.
+const caveat = localFont({
+  src: "./fonts/caveat-latin.woff2",
+  weight: "500 700",
   variable: "--font-caveat",
   display: "swap",
 });
