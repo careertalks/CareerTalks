@@ -39,14 +39,14 @@ export default function CareerRoulettePage() {
     const randomIndex = Math.floor(Math.random() * careers.length);
     const rotations = Math.floor(Math.random() * 3) + 5; // 5-8 rotations
 
-    // Calculate target degrees: each segment is 18 degrees (360/20)
-    // Add 9 to center the segment, add full rotations
-    const segmentAngle = 18;
-    const centerOffset = 9;
-    const targetDegrees =
-      randomIndex * segmentAngle + centerOffset + rotations * 360;
-
-    setWheelRotation(targetDegrees);
+    // The wheel turns clockwise, so to bring a slice's middle to the pointer at the top
+    // it stops that many degrees short of a full turn. Always spins on from where it is.
+    const segmentAngle = 360 / careers.length;
+    const sliceMiddle = (randomIndex + 0.5) * segmentAngle;
+    setWheelRotation(
+      (current) =>
+        (Math.ceil(current / 360) + rotations) * 360 - sliceMiddle
+    );
 
     // Simulate animation duration
     setTimeout(() => {
@@ -172,29 +172,19 @@ export default function CareerRoulettePage() {
                 : "none",
             }}
           >
-            {/* Career Emojis positioned around the wheel */}
-            {careers.map((career, index) => {
-              const angle = (index / careers.length) * 360;
-              const distance = 110; // Distance from center
-              return (
-                <div
-                  key={index}
-                  className="absolute w-full h-full"
-                  style={{
-                    transform: `rotate(${angle}deg) translateY(-${distance}px)`,
-                  }}
-                >
-                  <div
-                    className="absolute left-1/2 top-0 transform -translate-x-1/2 text-4xl"
-                    style={{
-                      transform: `translateX(-50%) rotate(-${angle}deg)`,
-                    }}
-                  >
-                    {career.icon}
-                  </div>
-                </div>
-              );
-            })}
+            {/* One emoji per slice, near the rim; upright when its slice is at the pointer */}
+            {careers.map((career, index) => (
+              <div
+                key={career.slug}
+                aria-hidden="true"
+                className="absolute inset-0 flex justify-center pt-3 text-2xl leading-none sm:text-3xl sm:leading-none"
+                style={{
+                  transform: `rotate(${((index + 0.5) * 360) / careers.length}deg)`,
+                }}
+              >
+                {career.icon}
+              </div>
+            ))}
           </div>
         </div>
 
