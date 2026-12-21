@@ -20,13 +20,7 @@ const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 
 type News = { state: "loading" } | { state: "ready"; items: SectorNews[] } | { state: "none" };
 
-export default function SectorPage({
-  sector,
-  guides,
-}: {
-  sector: Sector;
-  guides: { title: string; href: string; readTime?: string }[];
-}) {
+export default function SectorPage({ sector }: { sector: Sector }) {
   const { weeks, sample } = sector;
   const dayTitles = Object.fromEntries(weeks.flatMap((w) => w.days).map((d) => [d.day, d.title]));
   const [tab, setTab] = useState<TabId>("news");
@@ -161,23 +155,13 @@ export default function SectorPage({
         </ol>
       </section>
 
-      {guides.length > 0 && (
-        <section className="mt-12" aria-labelledby="guides">
-          <h2 id="guides" className="font-display text-2xl font-bold text-ink">
-            New to product management?
-          </h2>
-          <ul className="mt-3 divide-y-2 divide-slate-200 border-y-2 border-slate-200">
-            {guides.map((g) => (
-              <li key={g.href}>
-                <Link href={g.href} className="flex items-baseline justify-between gap-4 py-3 text-ink">
-                  <span className="font-bold underline underline-offset-4">{g.title}</span>
-                  {g.readTime && <span className="flex-none text-sm text-slate-600">{g.readTime}</span>}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* The only way off the page after the offer, and only for people who aren't ready for it. */}
+      <p className="mt-8 text-ink">
+        {sector.beginner.ask}{" "}
+        <Link href={sector.beginner.href} className="font-bold underline underline-offset-4">
+          {sector.beginner.link}
+        </Link>
+      </p>
     </div>
   );
 }

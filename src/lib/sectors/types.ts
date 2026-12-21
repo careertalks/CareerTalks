@@ -49,6 +49,8 @@ export type Sector = {
   product: { name: string; summary: string; cta: string; href: string; price: string };
   weeks: { week: number; title: string; days: { day: number; title: string }[] }[];
   sample?: MarkedAnswer;
+  /** One line at the foot of the page for complete beginners. */
+  beginner: { ask: string; link: string; href: string };
 };
 
 export type SectorNews = { title: string; url: string; source: string; date: string; why: string; ask: string };

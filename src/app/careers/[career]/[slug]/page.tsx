@@ -12,6 +12,8 @@ import ShareButton from "@/components/ShareButton";
 
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
 import RelatedArticles from "@/components/RelatedArticles";
+import ArticleEnd from "@/components/sector/ArticleEnd";
+import { sectors } from "@/lib/sectors";
 
 export async function generateStaticParams() {
   const params: { career: string; slug: string }[] = [];
@@ -77,6 +79,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const cluster = clusterConfigs[careerConfig.cluster];
+  const sector = sectors[career as CareerSlug];
   const articleUrl = `https://careertalks.space/careers/${career}/${slug}`;
   const art = careerArt[career as CareerSlug];
 
@@ -166,15 +169,21 @@ export default async function ArticlePage({
         </div>
       </article>
 
-      {/* Related Articles */}
-      <RelatedArticles career={career as CareerSlug} currentSlug={slug} />
+      {sector ? (
+        <ArticleEnd sector={sector} />
+      ) : (
+        <>
+          {/* Related Articles */}
+          <RelatedArticles career={career as CareerSlug} currentSlug={slug} />
 
-      {/* Newsletter CTA */}
-      <section className="py-14 bg-paper">
-        <div className="max-w-[720px] mx-auto px-5 sm:px-8">
-          <NewsletterCTA careerSlug={career as CareerSlug} />
-        </div>
-      </section>
+          {/* Newsletter CTA */}
+          <section className="py-14 bg-paper">
+            <div className="max-w-[720px] mx-auto px-5 sm:px-8">
+              <NewsletterCTA careerSlug={career as CareerSlug} />
+            </div>
+          </section>
+        </>
+      )}
     </>
   );
 }

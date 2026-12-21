@@ -8,13 +8,9 @@ import CareerHubPage from "@/components/CareerHubPage";
 import CareerHero from "@/components/CareerHero";
 import SectorPage from "@/components/sector/SectorPage";
 import { sectorFonts } from "@/components/sector/fonts";
-import { PM_SECTOR } from "@/lib/sectors/pm";
-import type { Sector } from "@/lib/sectors/types";
+import { sectors } from "@/lib/sectors";
 import { careerArt } from "@/lib/career-art";
 import { BreadcrumbJsonLd, OccupationJsonLd } from "@/components/JsonLd";
-
-/** Careers that have moved to the four-tab page. The rest still use the older hub page. */
-const sectors: Partial<Record<CareerSlug, Sector>> = { "product-management": PM_SECTOR };
 
 export async function generateStaticParams() {
   return getAllCareerSlugs().map((slug) => ({ career: slug }));
@@ -92,10 +88,7 @@ export default async function CareerPage({
         />
         <CareerHero career={career as CareerSlug} />
         <div className={`sector ${sectorFonts}`}>
-          <SectorPage
-            sector={sector}
-            guides={articles.map((a) => ({ title: a.title, href: `/careers/${career}/${a.slug}`, readTime: a.readTime }))}
-          />
+          <SectorPage sector={sector} />
         </div>
       </>
     );

@@ -275,6 +275,11 @@ export const PM_SECTOR: Sector = {
     href: `${PREPARE_ME}/pm`,
     price: OFFER,
   },
+  beginner: {
+    ask: "Not sure what a product manager does?",
+    link: "Read this first",
+    href: "/careers/product-management/what-does-a-product-manager-do",
+  },
   weeks: [
     { week: 1, title: "Product sense", days: [
       { day: 1, title: "Your first interview" },
