@@ -132,9 +132,9 @@ export default function CareerRoulettePage() {
     .join(", ");
 
   return (
-    <main className="min-h-screen bg-dark text-white">
+    <main className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-hero-dark py-12 md:py-20">
+      <section className="hero-dark text-white py-12 md:py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
           <div className="inline-block px-4 py-2 bg-indigo-500/20 border border-indigo-400 rounded-full text-sm font-medium mb-6">
             🎰 Career Roulette
@@ -218,7 +218,7 @@ export default function CareerRoulettePage() {
         <section className="py-12 md:py-20 animate-fadeIn">
           <div className="max-w-2xl mx-auto px-6">
             {/* Result Card */}
-            <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl border border-slate-700 p-8 mb-8 shadow-2xl">
+            <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl border border-slate-700 p-8 mb-8 shadow-2xl text-white">
               <div className="text-center mb-8">
                 <CareerPicture slug={selectedCareer.slug} describe className="mx-auto mb-6 w-full max-w-md aspect-[4/3]" sizes="(min-width: 640px) 448px, 90vw" />
                 <h2 className="text-3xl md:text-4xl font-bold mb-3">
@@ -229,9 +229,7 @@ export default function CareerRoulettePage() {
                 <div
                   className="inline-block px-4 py-2 rounded-full text-sm font-semibold mb-6"
                   style={{
-                    backgroundColor: `${getClusterColor(selectedCareer.cluster)}20`,
-                    color: getClusterColor(selectedCareer.cluster),
-                    border: `1px solid ${getClusterColor(selectedCareer.cluster)}`,
+                    backgroundColor: getClusterColor(selectedCareer.cluster),
                   }}
                 >
                   {clusterConfigs[selectedCareer.cluster]?.title ||
@@ -250,7 +248,7 @@ export default function CareerRoulettePage() {
                 <div className="bg-slate-700/50 rounded-lg p-4">
                   <p className="text-gray-400 text-sm mb-1">Growth Rate</p>
                   <p className="text-xl font-bold text-blue-400">
-                    {selectedCareer.stats.growthRate}%
+                    {selectedCareer.stats.growthRate}
                   </p>
                 </div>
               </div>
@@ -290,12 +288,13 @@ export default function CareerRoulettePage() {
                 <button
                   onClick={handleSpin}
                   disabled={isSpinning}
-                  className="flex-1 px-6 py-3 border-2 border-indigo-500 hover:bg-indigo-500/10 text-indigo-400 font-semibold rounded-lg transition-colors disabled:opacity-50"
+                  className="flex-1 px-6 py-3 border-2 border-indigo-500 hover:bg-indigo-500/10 text-white font-semibold rounded-lg transition-colors disabled:opacity-50"
                 >
                   Spin Again
                 </button>
                 <div className="flex-1">
                   <ShareButton
+                    onDark
                     url={`${typeof window !== "undefined" ? window.location.origin : ""}/roulette`}
                     title={`Career Roulette: ${selectedCareer.title}`}
                     description={selectedCareer.description}
@@ -311,7 +310,7 @@ export default function CareerRoulettePage() {
       {/* Additional CTA */}
       {!selectedCareer && (
         <section className="py-12 text-center">
-          <p className="text-gray-400 text-lg">
+          <p className="text-ink-soft text-lg px-6">
             Click the button above to spin the wheel and discover your next
             career!
           </p>

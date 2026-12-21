@@ -76,17 +76,10 @@ export default function ZodiacPage() {
                 ✨ Your Cosmic Career Match
               </span>
             </div>
-            <h1
-              className="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight"
-              style={{
-                background: `linear-gradient(135deg, ${accentColor} 0%, ${accentColor}80 100%)`,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
+            <h1 className="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight text-white">
               You're a {zodiac.name}!
             </h1>
-            <p className="text-xl text-gray-600 mb-8">
+            <p className="text-xl text-gray-300 mb-8">
               Discover careers that align with your cosmic destiny
             </p>
 
@@ -95,12 +88,7 @@ export default function ZodiacPage() {
               {zodiac.traits.map((trait) => (
                 <span
                   key={trait}
-                  className="px-3 py-1 rounded-full text-sm font-medium"
-                  style={{
-                    background: `${accentColor}15`,
-                    color: accentColor,
-                    border: `1px solid ${accentColor}40`,
-                  }}
+                  className="px-3 py-1 rounded-full text-sm font-medium text-white bg-white/10 border border-white/30"
                 >
                   {trait}
                 </span>
@@ -249,10 +237,10 @@ export default function ZodiacPage() {
               ✨ Zodiac Career Match
             </span>
           </div>
-          <h1 className="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight text-gray-900">
+          <h1 className="text-5xl sm:text-6xl font-extrabold mb-4 leading-tight text-white">
             What's Your Cosmic Career?
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+          <p className="text-xl text-gray-300 max-w-2xl mx-auto">
             Discover your perfect career path based on your zodiac sign. Let the stars guide your career destiny!
           </p>
         </div>

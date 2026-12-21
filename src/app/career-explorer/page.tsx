@@ -377,7 +377,7 @@ export default function CareerExplorerPage() {
                             Growth Rate
                           </span>
                           <p className="font-bold text-gray-900">
-                            {career.stats.growthRate}%
+                            {career.stats.growthRate}
                           </p>
                         </div>
                         <div
@@ -584,7 +584,7 @@ function ComparisonView({
                     className="px-6 py-4 text-center text-gray-700"
                   >
                     <span className="font-bold text-lg">
-                      {comp.career.stats.growthRate}%
+                      {comp.career.stats.growthRate}
                     </span>
                   </td>
                 ))}
@@ -738,7 +738,7 @@ function ComparisonView({
                         Growth Rate
                       </span>
                       <span className="text-gray-700">
-                        {comp.career.stats.growthRate}%
+                        {comp.career.stats.growthRate}
                       </span>
                     </div>
 

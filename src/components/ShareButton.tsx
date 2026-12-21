@@ -7,9 +7,11 @@ interface ShareButtonProps {
   title: string;
   description?: string;
   prefilledMessage?: string;
+  /** Light text and border, for dark backgrounds */
+  onDark?: boolean;
 }
 
-export default function ShareButton({ url, title, description, prefilledMessage }: ShareButtonProps) {
+export default function ShareButton({ url, title, description, prefilledMessage, onDark = false }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -87,7 +89,7 @@ export default function ShareButton({ url, title, description, prefilledMessage 
     <div className="relative">
       <button
         onClick={handleNativeShare}
-        className="inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold text-forest border border-sage hover:border-forest rounded-md transition-colors"
+        className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-semibold border rounded-md transition-colors ${onDark ? "text-white border-white/40 hover:border-white" : "text-forest border-sage hover:border-forest"}`}
         aria-label="Share this page"
       >
         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
