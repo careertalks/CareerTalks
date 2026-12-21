@@ -125,7 +125,11 @@ function Results({ answers, onRestart }: { answers: number[]; onRestart: () => v
               Your answers are spread out. {career.shortTitle} is a fair place to start.
             </h1>
           ) : (
-            <h1 className="font-display text-forest-deep text-[2.6rem] sm:text-7xl leading-[1.05]">
+            <h1
+              className="font-display text-forest-deep text-(length:--quiz-h1) sm:text-7xl leading-[1.05]"
+              // On phones the circled name can't wrap, so long names shrink the heading to fit the screen.
+              style={{ "--quiz-h1": `min(2.6rem, calc((100vw - 5.5rem) / ${(career.shortTitle.length * 0.5).toFixed(2)}))` } as React.CSSProperties}
+            >
               Start with{" "}
               <span className="relative inline-block whitespace-nowrap ml-2 px-1">
                 {career.shortTitle}
