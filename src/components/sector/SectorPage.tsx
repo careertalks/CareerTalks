@@ -1,8 +1,7 @@
 "use client";
 
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
-import type { MarkedAnswer, QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
-import Link from "next/link";
+import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
 
 /** Counts the few steps that matter in Google Analytics, which the site already uses. */
 function count(event: string) {
@@ -21,7 +20,7 @@ const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 type News = { state: "loading" } | { state: "ready"; items: SectorNews[] } | { state: "none" };
 
 export default function SectorPage({ sector }: { sector: Sector }) {
-  const { weeks, sample } = sector;
+  const { weeks, product } = sector;
   const dayTitles = Object.fromEntries(weeks.flatMap((w) => w.days).map((d) => [d.day, d.title]));
   const [tab, setTab] = useState<TabId>("news");
   const [news, setNews] = useState<News>({ state: "loading" });
@@ -119,94 +118,70 @@ export default function SectorPage({ sector }: { sector: Sector }) {
         </div>
       </div>
 
-      <section className="mt-8 rounded-3xl bg-ink p-6 text-white sm:p-8" aria-labelledby="product">
-        <h2 id="product" className="font-display text-2xl font-bold leading-tight sm:text-3xl">
-          {sector.product.name}
+      <section className="mt-8 rounded-3xl bg-ink p-6 text-white sm:p-10" aria-labelledby="product">
+        <h2 id="product" className="font-display max-w-[22ch] text-3xl font-bold leading-tight sm:text-4xl">
+          {product.name}
         </h2>
-        <p className="mt-2 max-w-[68ch] text-white/85">{sector.product.summary}</p>
-        {sample && <Marked sample={sample} />}
-        <a href={sector.product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-6 w-full !py-4 text-lg sm:w-auto sm:!px-8">
-          {sector.product.cta}
+        <p className="mt-4 max-w-[60ch] text-lg text-white/90">{product.summary}</p>
+
+        <h3 className="mt-8 text-lg font-bold">Companies you&apos;ll practise on</h3>
+        <dl className="mt-2 space-y-1 text-lg">
+          {product.companies.map((c) => (
+            <div key={c.from} className="sm:flex sm:gap-4">
+              <dt className="text-white/75 sm:w-20 sm:flex-none">{c.from}</dt>
+              <dd>{c.names.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h3 className="mt-8 text-lg font-bold">What it costs</h3>
+        <ul className="mt-2 max-w-[60ch] list-disc space-y-1.5 pl-5 text-lg text-white/90">
+          {product.cost.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+        <p className="mt-6 max-w-[60ch] text-lg text-white/90">{product.about}</p>
+
+        <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-7 w-full !py-4 text-lg sm:w-auto sm:!px-10">
+          {product.cta}
         </a>
-        <p className="mt-4 text-sm text-white/85">{sector.product.price} For ages 18 and over.</p>
-        <h3 className="mt-8 text-lg font-bold">What the 28 days cover</h3>
-        <ol className="mt-3 divide-y divide-white/20 border-y border-white/20">
-          {weeks.map((w) => (
-            <li key={w.week}>
-              <details className="group">
-                <summary className="flex cursor-pointer list-none items-center gap-4 py-3 [&::-webkit-details-marker]:hidden">
-                  <span className="w-16 flex-none text-white/75">Week {w.week}</span>
-                  <span className="flex-1 font-bold">{w.title}</span>
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="m6 9 6 6 6-6" />
-                  </svg>
-                </summary>
-                <ul className="space-y-1.5 pb-4">
+        <p className="mt-4 text-sm text-white/85">Free, about 6 minutes. For ages 18 and over.</p>
+
+        <details className="group mt-6 border-t border-white/20 pt-4">
+          <summary className="flex cursor-pointer list-none items-center gap-2 font-bold [&::-webkit-details-marker]:hidden">
+            See all 28 days
+            <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            {weeks.map((w) => (
+              <div key={w.week}>
+                <h4 className="font-bold">
+                  Week {w.week}: {w.title}
+                </h4>
+                <ul className="mt-2 space-y-1 text-white/90">
                   {w.days.map((d) => (
-                    <li key={d.day} className="flex gap-4">
-                      <span className="w-16 flex-none text-white/75">Day {d.day}</span>
+                    <li key={d.day} className="flex gap-3">
+                      <span className="w-14 flex-none text-white/75">Day {d.day}</span>
                       <span>{d.title}</span>
                     </li>
                   ))}
                 </ul>
-              </details>
-            </li>
-          ))}
-        </ol>
+              </div>
+            ))}
+          </div>
+        </details>
       </section>
 
-      {/* The only way off the page after the offer, and only for people who aren't ready for it. */}
-      <p className="mt-8 text-ink">
-        {sector.beginner.ask}{" "}
-        <Link href={sector.beginner.href} className="font-bold underline underline-offset-4">
-          {sector.beginner.link}
-        </Link>
-      </p>
-    </div>
-  );
-}
-
-function ScoreLine({ label, score }: { label: string; score: number }) {
-  return (
-    <div className="flex items-baseline justify-between gap-4">
-      <h4 className="font-bold">{label}</h4>
-      <p className="font-display flex-none text-3xl font-bold leading-none">
-        {score}
-        <span className="text-base font-semibold"> out of 10</span>
-      </p>
-    </div>
-  );
-}
-
-/** One answer with its score, the words that cost marks, the fix, and a stronger version. */
-function Marked({ sample }: { sample: MarkedAnswer }) {
-  return (
-    <div className="mt-6">
-      <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">See an answer get marked</h3>
-      <p className="mt-2 max-w-[68ch] text-white/85">The interviewer asks: {sample.question}</p>
-      <div className="mt-4 grid gap-3 md:grid-cols-2">
-        <div className="rounded-2xl bg-white p-4 text-ink sm:p-5">
-          <ScoreLine label="First try" score={sample.score} />
-          <p className="mt-3">
-            {sample.answer.before}
-            <mark className="bg-violet-200 box-decoration-clone px-0.5 font-bold text-ink">{sample.answer.weakSpot}</mark>
-            {sample.answer.after}
-          </p>
-          <h4 className="mt-4 border-t-2 border-slate-200 pt-4 font-bold">What went well</h4>
-          <p className="mt-1">{sample.good}</p>
-          <div className="mt-4 rounded-xl bg-violet-100 p-3">
-            <h4 className="font-bold">Fix this first</h4>
-            <p className="mt-1">{sample.fix}</p>
-          </div>
-        </div>
-        <div className="self-start rounded-2xl bg-mint p-4 text-ink sm:p-5">
-          <ScoreLine label="Made stronger" score={sample.strongerScore} />
-          <p className="mt-3">{sample.stronger}</p>
-        </div>
-      </div>
-      <p className="mt-3 text-sm text-white/85">
-        We wrote the first answer as a sample. The scores and feedback come from the marking in our daily practice.
-      </p>
+      {sector.quote && (
+        <figure className="mx-auto mt-12 max-w-[42rem] text-center text-ink">
+          <blockquote className="text-balance font-display text-2xl font-bold leading-snug sm:text-3xl">“{sector.quote.words}”</blockquote>
+          <figcaption className="mt-3 text-slate-700">
+            {sector.quote.who}, {sector.quote.where}
+          </figcaption>
+        </figure>
+      )}
     </div>
   );
 }

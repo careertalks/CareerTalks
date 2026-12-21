@@ -269,17 +269,27 @@ export const PM_SECTOR: Sector = {
     ],
   },
   product: {
-    name: "Prepare Me for Product Management",
-    summary: "28 days of lessons and interview practice, one short task a day.",
-    cta: "Try Day 1 free",
+    name: "Get ready for PM interviews, one small task a day",
+    summary:
+      "Prepare Me is 28 days of practice. Each day you do one small task: a short lesson, a case about a company you know, or a mock interview. You answer, and we tell you what to fix.",
+    companies: [
+      { from: "Indian", names: ["Swiggy", "Zepto", "Flipkart", "PhonePe", "Zomato", "Myntra", "IRCTC"] },
+      { from: "Global", names: ["Spotify", "Airbnb", "Uber", "Amazon", "Starbucks", "Duolingo"] },
+    ],
+    // The same terms as OFFER, in a student's words. The last figure is the cheapest paid course in the list above.
+    cost: [
+      "Day 1 is free. Start now.",
+      "All 28 days open on 9 February, free for our founding students.",
+      "After that it will be \u20b92,999, paid once, with a 7-day refund. The paid courses we checked start at \u20b944,990.",
+    ],
+    about: "We're not an institute. We're small, and we do one thing: get you ready to answer.",
+    cta: "Start Day 1",
     href: `${PREPARE_ME}/pm`,
     price: OFFER,
   },
-  beginner: {
-    ask: "Not sure what a product manager does?",
-    link: "Read this first",
-    href: "/careers/product-management/what-does-a-product-manager-do",
-  },
+  // Said on stage in Washington, 9 March 2020. Reported word for word by CNBC:
+  // cnbc.com/2020/03/09/elon-musk-says-college-is-for-fun-not-for-learning-echoing-thiel.html
+  quote: { words: "You don't need college to learn stuff.", who: "Elon Musk", where: "Satellite 2020 conference" },
   weeks: [
     { week: 1, title: "Product sense", days: [
       { day: 1, title: "Your first interview" },
@@ -318,21 +328,4 @@ export const PM_SECTOR: Sector = {
       { day: 28, title: "Your results" },
     ] },
   ],
-  // We wrote this answer. The score, feedback and stronger answer are what Prepare Me's daily practice gave it on
-  // 21 December 2026: 3.5, 4.5, 4.5 and 4.5 in four tries. The stronger answer was then marked three times: 8.5 each time.
-  sample: {
-    question: "Zepto makes delivery free for students and orders go up 30%. What could still make this a bad decision?",
-    answer: {
-      before:
-        "Thirty percent more orders is a good sign, so I think it was the right decision. But delivery is free now, so Zepto could be losing money on it. Some students may also order one packet of chips again and again. I would keep the offer for some more time and ",
-      weakSpot: "track engagement to see if it is working",
-      after: ".",
-    },
-    score: 4.5,
-    good: "You spotted that the 30% order jump isn't automatically good, pointing out that “Zepto could be losing money” on free delivery and that students may order “one packet of chips again and again”.",
-    fix: "You said you would “track engagement”, which is vague. Pick one specific number, such as contribution profit per order (after delivery cost) for student orders, give a target and time frame, and name what would make you stop the offer.",
-    stronger:
-      "Orders up 30% only matters if each order still makes money. I'd track contribution margin per student order, after delivery cost, over four weeks. My target is to stay at or above breakeven. I'd also watch that average basket size doesn't fall below, say, 150 rupees, and that non-student orders don't drop because of delivery slots getting crowded. If margin per order stays negative after four weeks, or basket size keeps shrinking, I'd stop the free delivery or add a minimum order value.",
-    strongerScore: 8.5,
-  },
 };

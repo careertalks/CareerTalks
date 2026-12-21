@@ -45,7 +45,7 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
 
 - The opening (name, salary, roles, drawing) is `CareerHero` on every career page. The owner wants it kept.
 - Below it, `/careers/product-management` uses `src/components/sector/SectorPage.tsx` (News, Quiz me, Interview, Courses, then the
-  Prepare Me box and one beginner line). The other careers still use `CareerHubPage`.
+  Prepare Me box, kept to a few plain sentences, and a checked quote). The other careers still use `CareerHubPage`.
 - To move a career: add `src/lib/sectors/<name>.ts` and list it in `src/lib/sectors/index.ts`. Its articles then end with
   `ArticleEnd` (a question that opens Day 1) instead of related articles and the newsletter: articles bring people in, the page never lists them.
 - These pages have their own look (lilac, thick outlines, Bricolage Grotesque and DM Sans), scoped to `.sector` in `globals.css`.
