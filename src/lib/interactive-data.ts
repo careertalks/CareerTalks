@@ -25,6 +25,7 @@ export interface ZodiacConfig {
   dates: string;
   element: string;
   traits: string[];
+  /** reason links a trait astrology gives the sign to what the job really involves */
   careerMatches: { slug: CareerSlug; reason: string }[];
   shareText: string;
 }
@@ -40,15 +41,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "software-development",
-        reason: "Pioneer builders who love creating from scratch",
+        reason: "Aries is said to like starting things. In software you build something new from a blank screen, then keep improving it.",
       },
       {
         slug: "business-entrepreneurship",
-        reason: "Natural leaders ready to take risks and charge ahead",
+        reason: "Aries is known for courage. Starting a business means acting before you are sure it will work.",
       },
       {
         slug: "automotive",
-        reason: "Driven engineers who push innovation forward",
+        reason: "Aries is seen as determined. Vehicle work means testing, failing and trying again until a part is safe.",
       },
     ],
     shareText: "I'm a ♈ Aries → Software Dev & Entrepreneurship! What's your cosmic career match?",
@@ -63,15 +64,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "real-estate",
-        reason: "Value stability and building tangible, lasting assets",
+        reason: "Taurus is said to be patient and practical. Property deals take months and rest on careful checks.",
       },
       {
         slug: "retail-logistics",
-        reason: "Practical operators who excel at systematic organization",
+        reason: "Taurus is known for being reliable. Shops and warehouses run on people who get the same things right every day.",
       },
       {
         slug: "architecture-planning",
-        reason: "Build lasting structures with attention to detail",
+        reason: "Taurus is seen as steady. A building takes years to plan and finish, and it has to last.",
       },
     ],
     shareText: "I'm a ♉ Taurus → Real Estate & Architecture! What's your cosmic career match?",
@@ -86,15 +87,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "digital-marketing",
-        reason: "Natural communicators who thrive connecting ideas and people",
+        reason: "Gemini is said to be a good communicator. Marketing is mostly explaining one thing well to many people.",
       },
       {
         slug: "telecommunications",
-        reason: "Connectors bridging gaps through technology",
+        reason: "Gemini is known for curiosity. Telecom keeps changing, and the whole job is keeping people connected.",
       },
       {
         slug: "product-management",
-        reason: "Versatile thinkers juggling multiple perspectives",
+        reason: "Gemini is seen as adaptable. Product managers switch between users, designers and engineers all day.",
       },
     ],
     shareText: "I'm a ♊ Gemini → Digital Marketing & Comms! What's your cosmic career match?",
@@ -109,15 +110,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "healthcare-management",
-        reason: "Nurturing instinct makes them natural care leaders",
+        reason: "Cancer is said to be caring and protective. Running a clinic means looking after patients and staff together.",
       },
       {
         slug: "education-social-work",
-        reason: "Community-focused professionals supporting growth",
+        reason: "Cancer is known for empathy. Teaching and social work start with understanding what someone needs.",
       },
       {
         slug: "human-resources",
-        reason: "People-first approach creates supportive cultures",
+        reason: "Cancer is seen as a good listener. HR work often means hearing a problem before trying to solve it.",
       },
     ],
     shareText: "I'm a ♋ Cancer → Healthcare & Social Work! What's your cosmic career match?",
@@ -132,15 +133,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "creative-arts",
-        reason: "Born for the spotlight, expressing their unique vision",
+        reason: "Leo is said to be creative and confident. Creative work means making something and then showing it to people who will judge it.",
       },
       {
         slug: "product-management",
-        reason: "Lead products with charisma and strategic vision",
+        reason: "Leo is known for charisma. Product managers can't give orders, so they have to win people over.",
       },
       {
         slug: "fashion-design",
-        reason: "Style and presence define their creative expression",
+        reason: "Leo is seen as expressive. Fashion turns a personal point of view into something others want to wear.",
       },
     ],
     shareText: "I'm a ♌ Leo → Creative Arts & Design! What's your cosmic career match?",
@@ -155,15 +156,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "ai-data-science",
-        reason: "Detail-oriented minds excelling at precision analysis",
+        reason: "Virgo is said to be analytical. Most data work is careful checking before any clever answer.",
       },
       {
         slug: "biotech-pharma",
-        reason: "Meticulous researchers uncovering scientific truth",
+        reason: "Virgo is known for being meticulous. In a lab, every step is written down and repeated.",
       },
       {
         slug: "fintech",
-        reason: "Analytical thinkers managing complex financial systems",
+        reason: "Virgo is seen as methodical. Payment systems need people who notice when a small number is wrong.",
       },
     ],
     shareText: "I'm a ♍ Virgo → Data Science & Finance! What's your cosmic career match?",
@@ -178,15 +179,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "law-legal",
-        reason: "Justice and balance are their natural calling",
+        reason: "Libra is said to care about fairness. Law means weighing both sides before giving advice.",
       },
       {
         slug: "human-resources",
-        reason: "Harmony-seekers who mediate and balance interests",
+        reason: "Libra is known for diplomacy. HR often sits between an employee and the company and has to be fair to both.",
       },
       {
         slug: "architecture-planning",
-        reason: "Aesthetic balance and proportional thinking",
+        reason: "Libra is seen as valuing balance. Architects balance looks, cost, safety and how people will use a space.",
       },
     ],
     shareText: "I'm a ♎ Libra → Law & Human Resources! What's your cosmic career match?",
@@ -201,15 +202,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "ai-data-science",
-        reason: "Deep investigation reveals hidden patterns in data",
+        reason: "Scorpio is said to be investigative. Data work means digging until you find out what is really going on.",
       },
       {
         slug: "fintech",
-        reason: "Strategic depth in navigating financial systems",
+        reason: "Scorpio is known for being strategic. Spotting fraud means thinking a few steps ahead of someone else.",
       },
       {
         slug: "biotech-pharma",
-        reason: "Uncover secrets of biology and chemistry",
+        reason: "Scorpio is seen as intense and focused. Research can mean years on a single question.",
       },
     ],
     shareText: "I'm a ♏ Scorpio → Data Science & Biotech! What's your cosmic career match?",
@@ -224,15 +225,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "hospitality-management",
-        reason: "Adventure and travel fuel their passion",
+        reason: "Sagittarius is said to love travel and new people. Hotels and events bring both, often on the same day.",
       },
       {
         slug: "clean-tech",
-        reason: "Big-picture impact on the future excites them",
+        reason: "Sagittarius is known for optimism. Clean energy projects are slow, and need people who believe in the long-term goal.",
       },
       {
         slug: "business-entrepreneurship",
-        reason: "Freedom to explore unconventional business paths",
+        reason: "Sagittarius is seen as independent. Running your own business means making your own decisions, and living with them.",
       },
     ],
     shareText: "I'm a ♐ Sagittarius → Hospitality & Clean Tech! What's your cosmic career match?",
@@ -247,15 +248,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "fintech",
-        reason: "Disciplined approach to complex financial goals",
+        reason: "Capricorn is said to be disciplined. Finance has strict rules, and following them well is part of the job.",
       },
       {
         slug: "law-legal",
-        reason: "Structured thinking and long-term responsibility",
+        reason: "Capricorn is known for responsibility. Law takes long preparation, and clients rely on you to get it right.",
       },
       {
         slug: "retail-logistics",
-        reason: "Systematic management of large-scale operations",
+        reason: "Capricorn is seen as a planner. Supply chains work only when someone has planned for what could go wrong.",
       },
     ],
     shareText: "I'm a ♑ Capricorn → Fintech & Law! What's your cosmic career match?",
@@ -270,15 +271,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "clean-tech",
-        reason: "Visionary thinkers building sustainable futures",
+        reason: "Aquarius is said to care about people and the future. Clean energy work is about both.",
       },
       {
         slug: "software-development",
-        reason: "Innovation and cutting-edge technology appeal to them",
+        reason: "Aquarius is known for new ideas. Software lets you turn one into something people can use quickly.",
       },
       {
         slug: "telecommunications",
-        reason: "Future-focused connectivity and communication tech",
+        reason: "Aquarius is seen as forward-looking. Telecom teams build the networks that new technology will run on.",
       },
     ],
     shareText: "I'm an ♒ Aquarius → Clean Tech & Software! What's your cosmic career match?",
@@ -293,15 +294,15 @@ export const zodiacConfigs: ZodiacConfig[] = [
     careerMatches: [
       {
         slug: "creative-arts",
-        reason: "Imagination flows through their creative work",
+        reason: "Pisces is said to be imaginative. Creative jobs ask for new ideas every week, to someone else's brief.",
       },
       {
         slug: "education-social-work",
-        reason: "Empathy drives their dedication to helping others",
+        reason: "Pisces is known for compassion. Teaching and social work need it on the slow days as well as the good ones.",
       },
       {
         slug: "healthcare-management",
-        reason: "Healing and compassion guide their leadership",
+        reason: "Pisces is seen as sensitive to how others feel. In a hospital, that helps you notice what patients and staff need.",
       },
     ],
     shareText: "I'm a ♓ Pisces → Creative Arts & Healthcare! What's your cosmic career match?",

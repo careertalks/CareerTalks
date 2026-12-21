@@ -6,6 +6,7 @@ import CareerPicture from "@/components/CareerPicture";
 import { zodiacConfigs } from "@/lib/interactive-data";
 import type { ZodiacSign } from "@/lib/interactive-data";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
+import { careerNotes } from "@/lib/quiz-data";
 import ShareButton from "@/components/ShareButton";
 
 const elementColors: Record<string, string> = {
@@ -104,9 +105,18 @@ export default function ZodiacPage() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 relative z-10">
           {/* Career Matches */}
           <div className="mb-16">
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-8">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-3">
               Your Career Matches
             </h2>
+            <p className="max-w-2xl text-ink-soft mb-8">
+              We matched traits people link with {zodiac.name} to what each job involves. It&apos;s
+              for fun: a birth date can&apos;t tell you what you&apos;d be good at. For a
+              suggestion based on you,{" "}
+              <Link href="/quiz" className="font-semibold text-forest underline decoration-marigold underline-offset-4">
+                take the 3-minute quiz
+              </Link>
+              .
+            </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {zodiac.careerMatches.map((match) => {
@@ -146,8 +156,11 @@ export default function ZodiacPage() {
                       </div>
 
                       {/* Reason */}
-                      <p className="text-gray-600 text-sm mb-4 leading-relaxed">
-                        {match.reason}
+                      <h4 className="text-sm font-semibold text-ink mb-1">Why this one</h4>
+                      <p className="text-ink-soft text-sm mb-3 leading-relaxed">{match.reason}</p>
+                      <h4 className="text-sm font-semibold text-ink mb-1">Is it really you?</h4>
+                      <p className="text-ink-soft text-sm mb-4 leading-relaxed">
+                        Worth a closer look if {careerNotes[match.slug].suits}.
                       </p>
 
                       {/* Stats */}

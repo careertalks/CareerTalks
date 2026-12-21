@@ -4,6 +4,7 @@ import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
+import { careerNotes } from "@/lib/quiz-data";
 import { rouletteFunFacts } from "@/lib/interactive-data";
 import ShareButton from "@/components/ShareButton";
 
@@ -211,7 +212,7 @@ export default function CareerRoulettePage() {
             <div className="bg-gradient-to-br from-slate-800 to-slate-900 rounded-xl border border-slate-700 p-8 mb-8 shadow-2xl text-white">
               <div className="text-center mb-8">
                 <CareerPicture slug={selectedCareer.slug} describe className="mx-auto mb-6 w-full max-w-md aspect-[4/3]" sizes="(min-width: 640px) 448px, 90vw" />
-                <h2 className="text-3xl md:text-4xl font-bold mb-3">
+                <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
                   {selectedCareer.title}
                 </h2>
 
@@ -225,6 +226,33 @@ export default function CareerRoulettePage() {
                   {clusterConfigs[selectedCareer.cluster]?.title ||
                     selectedCareer.cluster}
                 </div>
+              </div>
+
+              {/* Why look at it: the pick is random, so help them judge the fit */}
+              <div className="mb-8">
+                <h3 className="text-lg font-semibold mb-2">Why look at this one?</h3>
+                <p className="text-gray-200 leading-relaxed mb-5">
+                  The wheel picked it at random, so it isn&apos;t based on you. It&apos;s worth a
+                  closer look if {careerNotes[selectedCareer.slug].suits}.
+                </p>
+                <dl className="space-y-4">
+                  {[
+                    ["A normal day", careerNotes[selectedCareer.slug].day],
+                    ["The hard part", careerNotes[selectedCareer.slug].hard],
+                    ["Try it this week", careerNotes[selectedCareer.slug].tryThis],
+                  ].map(([label, text]) => (
+                    <div key={label}>
+                      <dt className="text-sm font-semibold text-marigold">{label}</dt>
+                      <dd className="text-gray-200 leading-relaxed">{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-5 text-gray-200">
+                  Want a suggestion based on you?{" "}
+                  <Link href="/quiz" className="font-semibold text-white underline decoration-marigold underline-offset-4">
+                    Take the 3-minute quiz
+                  </Link>
+                </p>
               </div>
 
               {/* Career Details */}
