@@ -66,7 +66,7 @@ export default function SectorPage({
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-20 pt-8 sm:px-5 sm:pt-12">
+    <div className="mx-auto max-w-[960px] px-4 pb-20 pt-8 sm:px-8 sm:pt-12">
       <div>
         <div role="tablist" aria-label={sector.title} onKeyDown={onKey} className="grid grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
           {TABS.map((t) => {
@@ -129,7 +129,7 @@ export default function SectorPage({
         <h2 id="product" className="font-display text-2xl font-bold leading-tight sm:text-3xl">
           {sector.product.name}
         </h2>
-        <p className="mt-2 text-white/85">{sector.product.summary}</p>
+        <p className="mt-2 max-w-[68ch] text-white/85">{sector.product.summary}</p>
         {sample && <Marked sample={sample} />}
         <a href={sector.product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-6 w-full !py-4 text-lg sm:w-auto sm:!px-8">
           {sector.product.cta}
@@ -199,24 +199,26 @@ function Marked({ sample }: { sample: MarkedAnswer }) {
   return (
     <div className="mt-6">
       <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">See an answer get marked</h3>
-      <p className="mt-2 text-white/85">The interviewer asks: {sample.question}</p>
-      <div className="mt-4 rounded-2xl bg-white p-4 text-ink sm:p-5">
-        <ScoreLine label="First try" score={sample.score} />
-        <p className="mt-3">
-          {sample.answer.before}
-          <mark className="bg-violet-200 box-decoration-clone px-0.5 font-bold text-ink">{sample.answer.weakSpot}</mark>
-          {sample.answer.after}
-        </p>
-        <h4 className="mt-4 border-t-2 border-slate-200 pt-4 font-bold">What went well</h4>
-        <p className="mt-1">{sample.good}</p>
-        <div className="mt-4 rounded-xl bg-violet-100 p-3">
-          <h4 className="font-bold">Fix this first</h4>
-          <p className="mt-1">{sample.fix}</p>
+      <p className="mt-2 max-w-[68ch] text-white/85">The interviewer asks: {sample.question}</p>
+      <div className="mt-4 grid gap-3 md:grid-cols-2">
+        <div className="rounded-2xl bg-white p-4 text-ink sm:p-5">
+          <ScoreLine label="First try" score={sample.score} />
+          <p className="mt-3">
+            {sample.answer.before}
+            <mark className="bg-violet-200 box-decoration-clone px-0.5 font-bold text-ink">{sample.answer.weakSpot}</mark>
+            {sample.answer.after}
+          </p>
+          <h4 className="mt-4 border-t-2 border-slate-200 pt-4 font-bold">What went well</h4>
+          <p className="mt-1">{sample.good}</p>
+          <div className="mt-4 rounded-xl bg-violet-100 p-3">
+            <h4 className="font-bold">Fix this first</h4>
+            <p className="mt-1">{sample.fix}</p>
+          </div>
         </div>
-      </div>
-      <div className="mt-3 rounded-2xl bg-mint p-4 text-ink sm:p-5">
-        <ScoreLine label="Made stronger" score={sample.strongerScore} />
-        <p className="mt-3">{sample.stronger}</p>
+        <div className="self-start rounded-2xl bg-mint p-4 text-ink sm:p-5">
+          <ScoreLine label="Made stronger" score={sample.strongerScore} />
+          <p className="mt-3">{sample.stronger}</p>
+        </div>
       </div>
       <p className="mt-3 text-sm text-white/85">
         We wrote the first answer as a sample. The scores and feedback come from the marking in our daily practice.
@@ -260,10 +262,12 @@ function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
               <p className="mt-1 text-sm text-slate-600">
                 {n.source}, {shortDate(n.date)}
               </p>
-              <p className="mt-3 text-ink">{n.why}</p>
-              <p className="mt-3 rounded-xl bg-violet-50 p-3 text-ink">
-                <span className="font-bold">Try answering:</span> {n.ask}
-              </p>
+              <div className="mt-3 grid gap-3 md:grid-cols-2 md:gap-6">
+                <p className="text-ink">{n.why}</p>
+                <p className="self-start rounded-xl bg-violet-50 p-3 text-ink">
+                  <span className="font-bold">Try answering:</span> {n.ask}
+                </p>
+              </div>
             </li>
           ))}
         </ul>
@@ -394,7 +398,7 @@ function QuizTab({
       </div>
       <div aria-live="polite">
         {picked !== null && (
-          <p className="mt-4 text-ink">
+          <p className="mt-4 max-w-[68ch] text-ink">
             <span className="font-bold">{picked === q.best ? "Yes." : "Not quite."}</span> {q.why}
           </p>
         )}
@@ -419,7 +423,7 @@ function InterviewTab({ sector }: { sector: Sector }) {
           <li key={c}>{c}</li>
         ))}
       </ul>
-      <p className="mt-5 text-ink">
+      <p className="mt-5 max-w-[68ch] text-ink">
         The practice interview has five questions and takes about 6 minutes. Speak or type, and get a score with the one thing to fix first.
       </p>
       <a href={sector.interview.href} onClick={() => count("pm_day1_tap")} className="btn btn-lilac mt-5">
@@ -453,7 +457,7 @@ function CoursesTab({ sector }: { sector: Sector }) {
         From each provider&apos;s own website, checked on {sector.courses.checked}. Fees change, so check before you pay. Nobody paid to be listed.
       </p>
       <h3 className="mt-6 text-lg font-bold text-ink">Do you need a course?</h3>
-      <p className="mt-1 text-ink">
+      <p className="mt-1 max-w-[68ch] text-ink">
         Choose a course if you want teachers, classmates, a certificate or placement support. Choose practice if you know the basics but struggle to
         explain them in an interview.
       </p>
