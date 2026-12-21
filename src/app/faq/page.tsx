@@ -45,7 +45,7 @@ const faqs = [
   {
     question: "What makes CareerTalks different from other career guidance sites?",
     answer:
-      "Three things set us apart: First, everything is genuinely free with no content gating or email walls. Second, we focus specifically on students and early-career professionals rather than trying to serve everyone. Third, we provide practical, actionable guidance — not just generic career descriptions, but actual skill roadmaps, industry insights, and real stories from people working in these fields.",
+      "Three things set us apart: First, everything is genuinely free with no content gating or email walls. Second, we focus specifically on students and early-career professionals rather than trying to serve everyone. Third, we provide practical, actionable guidance — not just generic career descriptions, but skill roadmaps, salary guides and free tools you can use straight away.",
   },
   {
     question: "Is CareerTalks connected to other educational platforms?",
