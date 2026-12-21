@@ -41,6 +41,14 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
   Article schema image, as small thumbnails in the homepage
   career index (hidden at lg only, where the column is too narrow), on assessment result cards, and in the tools via `src/components/CareerPicture.tsx` (it replaced the old career emoji icons; the roulette wheel keeps emoji). Prompts for new ones: `../illustration-prompts.md`.
 
+## Four-tab career pages (December 2026): replacing the old hub, one career at a time
+
+- `/careers/product-management` uses `src/components/sector/SectorPage.tsx` (News, Quiz me, Interview, Courses, then the
+  Prepare Me box and the career's articles). The other careers still use `CareerHubPage`.
+- To move a career: add `src/lib/sectors/<name>.ts` and list it in `sectors` in `src/app/careers/[career]/page.tsx`.
+- These pages have their own look (lilac, thick outlines, Bricolage Grotesque and DM Sans), scoped to `.sector` in `globals.css`.
+- News comes from the prepare-me project through `/api/sector-news`. The price line must match `src/lib/price.ts` there.
+
 ## Career Hub Revamp (April 2026), superseded visually by the refresh above
 
 ### Design System (old)

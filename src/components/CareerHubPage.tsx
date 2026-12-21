@@ -4,7 +4,7 @@ import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { careerArt } from "@/lib/career-art";
-import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
+import { HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { CareerSlug } from "@/lib/career-config";
 import {
   careerConfigs,
@@ -225,31 +225,6 @@ export default function CareerHubPage({
             </div>
           )}
           </div>
-
-          {careerSlug === "product-management" && (
-            <div className="mt-8 max-w-[720px]">
-            <div className="flex items-end gap-1 text-forest mb-1" aria-hidden>
-              <HandNote>try this before you decide</HandNote>
-              <HandArrow className="h-9 w-9 text-marigold rotate-12" />
-            </div>
-            <a
-              href="https://prepare-me-pink.vercel.app/pm"
-              target="_blank"
-              rel="noopener"
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-lg bg-forest-deep text-paper px-6 py-5 group"
-            >
-              <span>
-                <span className="block font-display text-xl">Could you pass a PM interview today?</span>
-                <span className="block text-sm text-sage mt-1">
-                  A 6-minute practice interview with a score and the one thing to fix first. Day 1 is free. For ages 18 and over.
-                </span>
-              </span>
-              <span className="shrink-0 whitespace-nowrap px-4 py-2.5 rounded-md bg-marigold text-forest-deep font-semibold group-hover:bg-marigold-soft transition-colors">
-                Take the free PM check
-              </span>
-            </a>
-            </div>
-          )}
         </div>
       </section>
 

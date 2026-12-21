@@ -5,8 +5,15 @@ import { careerConfigs, getAllCareerSlugs, clusterConfigs } from "@/lib/career-c
 import type { CareerSlug } from "@/lib/career-config";
 import { getArticlesByCategory } from "@/lib/articles";
 import CareerHubPage from "@/components/CareerHubPage";
+import SectorPage from "@/components/sector/SectorPage";
+import { sectorFonts } from "@/components/sector/fonts";
+import { PM_SECTOR } from "@/lib/sectors/pm";
+import type { Sector } from "@/lib/sectors/types";
 import { careerArt } from "@/lib/career-art";
 import { BreadcrumbJsonLd, OccupationJsonLd } from "@/components/JsonLd";
+
+/** Careers that have moved to the four-tab page. The rest still use the older hub page. */
+const sectors: Partial<Record<CareerSlug, Sector>> = { "product-management": PM_SECTOR };
 
 export async function generateStaticParams() {
   return getAllCareerSlugs().map((slug) => ({ career: slug }));
@@ -22,10 +29,11 @@ export async function generateMetadata({
   if (!config) return {};
 
   const cluster = clusterConfigs[config.cluster];
+  const description = sectors[career as CareerSlug]?.metaDescription ?? config.heroDescription;
 
   return {
     title: `${config.title} Career Path`,
-    description: config.heroDescription,
+    description,
     keywords: [
       config.title,
       `${config.title} careers`,
@@ -70,6 +78,24 @@ export default async function CareerPage({
 
   const config = careerConfigs[career as CareerSlug];
   const articles = getArticlesByCategory(career as CareerSlug);
+
+  const sector = sectors[career as CareerSlug];
+  if (sector) {
+    return (
+      <div className={`sector ${sectorFonts}`}>
+        <BreadcrumbJsonLd
+          items={[
+            { name: "Home", href: "/" },
+            { name: config.title, href: `/careers/${career}` },
+          ]}
+        />
+        <SectorPage
+          sector={sector}
+          guides={articles.map((a) => ({ title: a.title, href: `/careers/${career}/${a.slug}`, readTime: a.readTime }))}
+        />
+      </div>
+    );
+  }
 
   return (
     <>

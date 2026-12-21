@@ -190,6 +190,8 @@
   --color-forest-deep: #15352F;
   --color-sage: #CDD8CF;
   --color-sage-light: #DDE5DC;
+  --color-lilac: #D9CCFF;
+  --color-mint: #BFF0D4;
   --color-marigold: #E3A53B;
   --color-marigold-soft: #F6E3BE;
 
@@ -584,3 +586,83 @@ body {
   }
 }
 
+
+/* ===== SECTOR PAGES (four tabs + Prepare Me box) =====
+   These have their own look: lilac, thick outlines, Bricolage Grotesque and DM Sans. Everything below applies only
+   inside .sector, so the rest of the site keeps its style. Colours are swapped by re-declaring the theme variables. */
+.sector {
+  --color-white: #ffffff;
+  --color-ink: #13221e;
+  --color-marigold: #f2b33d;
+  --color-violet-50: #fdf6e3;
+  --color-violet-100: #fbebc2;
+  --color-violet-200: #f7d88a;
+  --color-violet-300: #f2c25e;
+  --color-violet-400: #f2b33d;
+  --color-violet-500: #dd9a1f;
+  --color-violet-600: #b87a12;
+  --color-violet-700: #8f5d0f;
+  --color-slate-50: #f5f6f1;
+  --color-slate-100: #eceee7;
+  --color-slate-200: #dadfd5;
+  --color-slate-300: #c2cabd;
+  --color-slate-400: #97a39a;
+  --color-slate-500: #6d7b73;
+  --color-slate-600: #4f5d56;
+  --color-slate-700: #394640;
+  --color-slate-800: #24302b;
+  --color-slate-900: #13221e;
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  color: #13221e;
+  background-color: #f6f3ff;
+  background-image: radial-gradient(rgba(19, 34, 30, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.sector .font-display {
+  letter-spacing: -0.015em;
+}
+.sector :focus-visible {
+  outline: 3px solid #f2b33d;
+  outline-offset: 2px;
+}
+@layer components {
+.sector .pop {
+  background: #fff;
+  border: 2px solid #13221e;
+  border-radius: 1.5rem;
+  box-shadow: 5px 5px 0 #13221e;
+}
+.sector .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  color: #13221e;
+  background: #fff;
+  border: 2px solid #13221e;
+  border-radius: 9999px;
+  padding: 0.65rem 1.25rem;
+  box-shadow: 3px 3px 0 #13221e;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.sector .btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #13221e;
+}
+.sector .btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 #13221e;
+}
+.sector .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+.sector .btn-primary { background: #f2b33d; }
+.sector .btn-lilac { background: #d9ccff; }
+}
