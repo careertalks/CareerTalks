@@ -95,7 +95,7 @@ export default function CareerPathCard({ career, cluster }: CareerPathCardProps)
             Explore path →
           </span>
           <span className="text-xs text-gray-400 group-hover:text-gray-500 transition-colors">
-            6 articles
+            Articles and guides
           </span>
         </div>
       </div>

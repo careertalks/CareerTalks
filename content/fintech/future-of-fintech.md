@@ -341,8 +341,4 @@ The fintech industry is at an inflection point. Traditional banking is 200 years
 
 **You get to build this future.**
 
----
-
-**Next Step**: Read "Breaking into FinTech: Real Stories" to see how five professionals positioned themselves for opportunities in these emerging trends.
-
 Remember: The best way to predict the future is to build it. Start today.
