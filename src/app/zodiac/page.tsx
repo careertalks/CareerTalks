@@ -22,6 +22,20 @@ const elementAccents: Record<string, string> = {
   Water: "#2D5B78",
 };
 
+// Background stars come from a fixed pseudo-random sequence, not Math.random(), so the
+// server and the browser place them in the same spots (otherwise React warns of a mismatch).
+// Whole-number hash: identical in every JavaScript engine.
+const sparkleSeed = (n: number) => {
+  let x = Math.imul(n ^ 0x9e3779b9, 0x85ebca6b);
+  x = Math.imul(x ^ (x >>> 13), 0xc2b2ae35);
+  return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
+};
+const sparkles = Array.from({ length: 30 }, (_, i) => ({
+  left: `${(sparkleSeed(i * 3 + 1) * 100).toFixed(2)}%`,
+  top: `${(sparkleSeed(i * 3 + 2) * 100).toFixed(2)}%`,
+  animationDelay: `${(sparkleSeed(i * 3 + 3) * 3).toFixed(2)}s`,
+}));
+
 export default function ZodiacPage() {
   const [selectedSign, setSelectedSign] = useState<ZodiacSign | null>(null);
 
@@ -246,15 +260,11 @@ export default function ZodiacPage() {
 
       {/* Sparkle Background */}
       <div className="fixed inset-0 pointer-events-none opacity-20 z-0">
-        {Array.from({ length: 30 }).map((_, i) => (
+        {sparkles.map((style, i) => (
           <div
             key={i}
             className="absolute w-1 h-1 bg-indigo-400 rounded-full animate-pulse"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 3}s`,
-            }}
+            style={style}
           />
         ))}
       </div>
