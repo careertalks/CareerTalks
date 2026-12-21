@@ -43,7 +43,8 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
 
 ## Four-tab career pages (December 2026): replacing the old hub, one career at a time
 
-- `/careers/product-management` uses `src/components/sector/SectorPage.tsx` (News, Quiz me, Interview, Courses, then the
+- The opening (name, salary, roles, drawing) is `CareerHero` on every career page. The owner wants it kept.
+- Below it, `/careers/product-management` uses `src/components/sector/SectorPage.tsx` (News, Quiz me, Interview, Courses, then the
   Prepare Me box and the career's articles). The other careers still use `CareerHubPage`.
 - To move a career: add `src/lib/sectors/<name>.ts` and list it in `sectors` in `src/app/careers/[career]/page.tsx`.
 - These pages have their own look (lilac, thick outlines, Bricolage Grotesque and DM Sans), scoped to `.sector` in `globals.css`.

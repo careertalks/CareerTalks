@@ -67,10 +67,7 @@ export default function SectorPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 pb-20 pt-8 sm:px-5 sm:pt-12">
-      <h1 className="font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">{sector.title}</h1>
-      <p className="mt-3 max-w-prose text-lg text-slate-700">{sector.intro}</p>
-
-      <div className="mt-7">
+      <div>
         <div role="tablist" aria-label={sector.title} onKeyDown={onKey} className="grid grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
           {TABS.map((t) => {
             const on = t.id === tab;

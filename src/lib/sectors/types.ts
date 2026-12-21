@@ -40,7 +40,6 @@ export type MarkedAnswer = {
 export type Sector = {
   slug: string;
   title: string;
-  intro: string;
   /** For search engines and link previews. */
   metaDescription: string;
   /** Rounds of questions. Taking the quiz again moves to the next round. */

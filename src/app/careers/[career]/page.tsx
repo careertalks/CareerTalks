@@ -5,6 +5,7 @@ import { careerConfigs, getAllCareerSlugs, clusterConfigs } from "@/lib/career-c
 import type { CareerSlug } from "@/lib/career-config";
 import { getArticlesByCategory } from "@/lib/articles";
 import CareerHubPage from "@/components/CareerHubPage";
+import CareerHero from "@/components/CareerHero";
 import SectorPage from "@/components/sector/SectorPage";
 import { sectorFonts } from "@/components/sector/fonts";
 import { PM_SECTOR } from "@/lib/sectors/pm";
@@ -82,18 +83,21 @@ export default async function CareerPage({
   const sector = sectors[career as CareerSlug];
   if (sector) {
     return (
-      <div className={`sector ${sectorFonts}`}>
+      <>
         <BreadcrumbJsonLd
           items={[
             { name: "Home", href: "/" },
             { name: config.title, href: `/careers/${career}` },
           ]}
         />
-        <SectorPage
-          sector={sector}
-          guides={articles.map((a) => ({ title: a.title, href: `/careers/${career}/${a.slug}`, readTime: a.readTime }))}
-        />
-      </div>
+        <CareerHero career={career as CareerSlug} />
+        <div className={`sector ${sectorFonts}`}>
+          <SectorPage
+            sector={sector}
+            guides={articles.map((a) => ({ title: a.title, href: `/careers/${career}/${a.slug}`, readTime: a.readTime }))}
+          />
+        </div>
+      </>
     );
   }
 

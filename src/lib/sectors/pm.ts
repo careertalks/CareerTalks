@@ -12,7 +12,6 @@ export const PM_SECTOR: Sector = {
   title: "Product management",
   metaDescription:
     "See product news worth discussing, check your gaps with a quick quiz, try a practice interview, and compare what PM courses in India charge.",
-  intro: "See what's happening, find your gaps, and try an interview before you pay anyone.",
   quiz: [
     [
       {
