@@ -231,6 +231,15 @@ function Marked({ sample }: { sample: MarkedAnswer }) {
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
 
 function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
+  // One story at first, so the Prepare Me box below isn't pushed out of reach on a phone.
+  const [all, setAll] = useState(false);
+  const list = useRef<HTMLUListElement>(null);
+  const more = news.state === "ready" ? news.items.length - 1 : 0;
+  function showAll() {
+    setAll(true);
+    // The button goes away, so move keyboard and screen-reader users on to the first new story.
+    requestAnimationFrame(() => list.current?.querySelectorAll("a")[1]?.focus({ preventScroll: true }));
+  }
   return (
     <>
       <h2 className="font-display text-2xl font-bold text-ink">Product news worth talking about</h2>
@@ -243,8 +252,8 @@ function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
         <p className="mt-4 text-slate-700">The stories didn&apos;t load. Try again in a few minutes, or start with the quiz.</p>
       )}
       {news.state === "ready" && (
-        <ul className="mt-2 divide-y-2 divide-slate-200">
-          {news.items.map((n) => (
+        <ul ref={list} className="mt-2 divide-y-2 divide-slate-200">
+          {(all ? news.items : news.items.slice(0, 1)).map((n) => (
             <li key={n.url} className="py-5">
               <h3 className="text-lg font-bold leading-snug text-ink">
                 <a href={n.url} target="_blank" rel="noopener noreferrer" className="underline decoration-2 underline-offset-4">
@@ -263,9 +272,16 @@ function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
         </ul>
       )}
       {news.state !== "loading" && (
-        <button type="button" onClick={onQuiz} className="btn btn-lilac mt-3">
-          Quiz me
-        </button>
+        <div className="mt-3 flex flex-wrap gap-3">
+          <button type="button" onClick={onQuiz} className="btn btn-lilac">
+            Quiz me
+          </button>
+          {!all && more > 0 && (
+            <button type="button" onClick={showAll} className="btn">
+              {more === 1 ? "1 more story" : `${more} more stories`}
+            </button>
+          )}
+        </div>
       )}
     </>
   );

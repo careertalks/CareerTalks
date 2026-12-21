@@ -1,9 +1,14 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { getPromoTargets, buildUtmUrl } from "@/lib/ecosystem-config";
 
+// Pages with their own Prepare Me button: a second yellow button would compete with it.
+const HIDDEN_ON = new Set(["/careers/product-management"]);
+
 export default function FloatingPromoBar() {
+  const pathname = usePathname();
   const [dismissed, setDismissed] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const targets = getPromoTargets();
@@ -31,7 +36,7 @@ export default function FloatingPromoBar() {
     return () => clearInterval(interval);
   }, [targets.length]);
 
-  if (dismissed || targets.length === 0) return null;
+  if (dismissed || targets.length === 0 || HIDDEN_ON.has(pathname)) return null;
 
   const project = targets[currentIndex];
 
