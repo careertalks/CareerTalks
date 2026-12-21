@@ -19,7 +19,8 @@ Quiet and editorial, meant to read as trustworthy rather than templated.
 - **Colours** (tokens in `src/app/globals.css`): paper #F6F7F4, ink #1B2B28, ink-soft #55655F,
   forest #1F4A42, forest-deep #15352F, sage #DCE5DF, marigold #E3A53B (accents only).
 - **Type:** Newsreader (serif, `font-display`) for headings; Hanken Grotesk for everything else.
-  Both load via `next/font` in `layout.tsx`.
+  Both are stored in `src/app/fonts/` and load via `next/font/local` in `layout.tsx` (no Google Fonts
+  download at build time; it failed Vercel deploys twice).
 - **Old Tailwind colours are retuned in `@theme`:** indigo/violet/purple map to forest, blue/cyan to
   a muted harbour blue, emerald/teal to green, amber/orange to marigold, rose/pink to clay, slate to
   green-grey. Old classes therefore render in the new palette; prefer the named tokens in new code.

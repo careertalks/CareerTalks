@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
@@ -8,15 +7,19 @@ import Footer from "@/components/Footer";
 import FloatingPromoBar from "@/components/FloatingPromoBar";
 import { WebsiteJsonLd, EducationalOrganizationJsonLd } from "@/components/JsonLd";
 
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  style: ["normal", "italic"],
+// All three fonts are stored in src/app/fonts (Latin, variable weight) instead of being
+// downloaded from Google Fonts at build time: that download failed twice on Vercel in
+// December 2026 and failed the whole deploy each time.
+const newsreader = localFont({
+  src: [
+    { path: "./fonts/newsreader-latin.woff2", weight: "200 800", style: "normal" },
+    { path: "./fonts/newsreader-italic-latin.woff2", weight: "200 800", style: "italic" },
+  ],
   variable: "--font-newsreader",
   display: "swap",
 });
 
-// Caveat (handwriting) is stored in the repo: downloading it from Google during
-// Vercel builds failed twice, which failed the whole deploy. One variable file covers 500 and 700.
+// Weights 500 and 700 only, as before (a 400 request still draws at 500).
 const caveat = localFont({
   src: "./fonts/caveat-latin.woff2",
   weight: "500 700",
@@ -24,8 +27,9 @@ const caveat = localFont({
   display: "swap",
 });
 
-const hanken = Hanken_Grotesk({
-  subsets: ["latin"],
+const hanken = localFont({
+  src: "./fonts/hanken-grotesk-latin.woff2",
+  weight: "100 900",
   variable: "--font-hanken",
   display: "swap",
 });
