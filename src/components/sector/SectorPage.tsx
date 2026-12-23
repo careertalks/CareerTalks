@@ -149,7 +149,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
 
         <details className="group mt-6 border-t border-white/20 pt-4">
           <summary className="flex cursor-pointer list-none items-center gap-2 font-bold [&::-webkit-details-marker]:hidden">
-            See all 28 days
+            See Month 1, day by day
             <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d="m6 9 6 6 6-6" />
             </svg>

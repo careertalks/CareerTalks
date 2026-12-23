@@ -5,7 +5,7 @@ const PREPARE_ME = "https://prepare-me-pink.vercel.app";
 
 // Keep this in step with OFFER in the prepare-me project (src/lib/price.ts).
 const OFFER =
-  "Day 1 is free. Founding students get all 28 days free from 9 February. After that, the plan will be ₹2,999, paid once, with a 7-day refund.";
+  "Day 1 is free. Month 1 opens on 9 February, free for founding students. After that, Prepare Me is ₹299 a month, and you can stop any time.";
 
 export const PM_SECTOR: Sector = {
   slug: "product-management",
@@ -271,7 +271,7 @@ export const PM_SECTOR: Sector = {
   product: {
     name: "Get ready for PM interviews, one small task a day",
     summary:
-      "Prepare Me is 28 days of practice. Each day you do one small task: a short lesson, a case about a company you know, or a mock interview. You answer, and we tell you what to fix.",
+      "Prepare Me is 3 months of practice, one small task a day: a short lesson, a case about a company you know, or a mock interview. Month 1 covers the basics, Month 2 puts them to work on real companies, and Month 3 gets you ready for the companies you're applying to. You answer, and we tell you what to fix.",
     companies: [
       { from: "Indian", names: ["Swiggy", "Zepto", "Flipkart", "PhonePe", "Zomato", "Myntra", "IRCTC"] },
       { from: "Global", names: ["Spotify", "Airbnb", "Uber", "Amazon", "Starbucks", "Duolingo"] },
@@ -280,8 +280,8 @@ export const PM_SECTOR: Sector = {
     // The same terms as OFFER, in a student's words. The last figure is the cheapest paid course in the list above.
     cost: [
       "Day 1 is free. Start now.",
-      "All 28 days open on 9 February, free for our founding students.",
-      "After that it will be \u20b92,999, paid once, with a 7-day refund. The paid courses we checked start at \u20b944,990.",
+      "Month 1 opens on 9 February, free for our founding students. Months 2 and 3 follow in March and April.",
+      "After that it's \u20b9299 a month, and you can stop any time. The paid courses we checked start at \u20b944,990.",
     ],
     about: "We're not an institute. We're small, and we do one thing: get you ready to answer.",
     cta: "Start Day 1",

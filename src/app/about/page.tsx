@@ -64,7 +64,7 @@ export default function AboutPage() {
           </p>
           <p>
             Prepare mE, our interview practice app, is a separate product. Day 1 is free,
-            and the full 28-day plan is paid. We always say which part is paid before you
+            and after that it costs ₹299 a month. We always say which part is paid before you
             start.
           </p>
 
