@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 
 const techCareers = [
@@ -46,39 +45,6 @@ const resources = [
 ];
 
 export default function Footer() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
-  const [errorMsg, setErrorMsg] = useState("");
-
-  const handleSubscribe = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-
-    setStatus("loading");
-    setErrorMsg("");
-
-    try {
-      const res = await fetch("/api/subscribe", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
-
-      const data = await res.json();
-
-      if (res.ok || res.status === 409) {
-        setStatus("success");
-        setEmail("");
-      } else {
-        setStatus("error");
-        setErrorMsg(data.error || "Something went wrong.");
-      }
-    } catch {
-      setStatus("error");
-      setErrorMsg("Network error. Please try again.");
-    }
-  };
-
   const columns = [
     { title: "Tech & Data", items: techCareers },
     { title: "Business", items: businessCareers },
@@ -101,38 +67,6 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="w-full lg:w-auto lg:min-w-[360px]">
-            <p className="font-semibold text-paper mb-3">Career notes, by email</p>
-            {status === "success" ? (
-              <p className="text-marigold">You\u2019re subscribed. Check your inbox to confirm.</p>
-            ) : (
-              <>
-                <form onSubmit={handleSubscribe} className="flex gap-2">
-                  <label htmlFor="footer-email" className="sr-only">Email address</label>
-                  <input
-                    id="footer-email"
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Your email address"
-                    required
-                    disabled={status === "loading"}
-                    className="flex-1 min-w-0 px-3.5 py-2.5 bg-white/5 border border-white/15 rounded-md text-paper placeholder:text-sage/50 focus:outline-none focus:border-marigold disabled:opacity-60"
-                  />
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="px-4 py-2.5 font-semibold text-forest-deep bg-marigold hover:bg-marigold-soft rounded-md transition-colors whitespace-nowrap disabled:opacity-60"
-                  >
-                    {status === "loading" ? "Subscribing" : "Subscribe"}
-                  </button>
-                </form>
-                {status === "error" && errorMsg && (
-                  <p className="text-sm text-red-300 mt-2">{errorMsg}</p>
-                )}
-              </>
-            )}
-          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8 pt-12">

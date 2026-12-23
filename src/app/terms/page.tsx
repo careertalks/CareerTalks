@@ -14,7 +14,7 @@ export default function TermsPage() {
         Terms of Use
       </h1>
       <p className="text-sm text-ink-soft mb-8">
-        Last updated: March 2026
+        Last updated: December 2026
       </p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-ink-soft leading-relaxed">
@@ -121,7 +121,7 @@ export default function TermsPage() {
           </h2>
           <p>
             If you have questions about these terms, please reach out through
-            our social media channels or newsletter reply.
+            our social media channels.
           </p>
         </section>
       </div>

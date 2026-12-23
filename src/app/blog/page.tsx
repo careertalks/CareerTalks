@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getArticlesByCategory } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
-import NewsletterCTA from "@/components/NewsletterCTA";
 import { HandUnderline } from "@/components/HandDrawn";
 
 
@@ -59,7 +58,7 @@ export default function BlogPage() {
                 Articles coming soon!
               </h2>
               <p className="text-gray-500 max-w-md mx-auto mb-6">
-                We&apos;re working on insightful career articles. Subscribe below to be the first to read them.
+                We&apos;re working on insightful career articles. Check back soon.
               </p>
               <Link
                 href="/"
@@ -72,12 +71,6 @@ export default function BlogPage() {
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="py-14 bg-paper border-t border-sage">
-        <div className="max-w-2xl mx-auto px-5 sm:px-8">
-          <NewsletterCTA />
-        </div>
-      </section>
     </>
   );
 }

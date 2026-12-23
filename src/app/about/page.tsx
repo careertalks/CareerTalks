@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import NewsletterCTA from "@/components/NewsletterCTA";
 
 import { ecosystem, buildUtmUrl } from "@/lib/ecosystem-config";
 import { HandUnderline } from "@/components/HandDrawn";
@@ -95,12 +94,6 @@ export default function AboutPage() {
         </div>
       </article>
 
-      {/* Newsletter */}
-      <section className="py-14 bg-paper border-t border-sage">
-        <div className="max-w-[720px] mx-auto px-5 sm:px-8">
-          <NewsletterCTA />
-        </div>
-      </section>
     </>
   );
 }

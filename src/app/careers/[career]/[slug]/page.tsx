@@ -7,7 +7,6 @@ import type { Metadata } from "next";
 import { getArticleBySlug, getArticlesByCategory } from "@/lib/articles";
 import { careerConfigs, clusterConfigs } from "@/lib/career-config";
 import type { CareerSlug } from "@/lib/career-config";
-import NewsletterCTA from "@/components/NewsletterCTA";
 import ShareButton from "@/components/ShareButton";
 
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -176,12 +175,6 @@ export default async function ArticlePage({
           {/* Related Articles */}
           <RelatedArticles career={career as CareerSlug} currentSlug={slug} />
 
-          {/* Newsletter CTA */}
-          <section className="py-14 bg-paper">
-            <div className="max-w-[720px] mx-auto px-5 sm:px-8">
-              <NewsletterCTA careerSlug={career as CareerSlug} />
-            </div>
-          </section>
         </>
       )}
     </>

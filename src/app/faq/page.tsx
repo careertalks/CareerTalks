@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import NewsletterCTA from "@/components/NewsletterCTA";
 
 import { FAQPageJsonLd } from "@/components/JsonLd";
 import { HandUnderline } from "@/components/HandDrawn";
@@ -30,7 +29,7 @@ const faqs = [
   {
     question: "How often is new content published?",
     answer:
-      "We publish new articles and guides regularly across all 20 career paths. Subscribe to our newsletter to get the latest content delivered to your inbox. We also update existing articles when industry trends, salary data, or job market conditions change significantly.",
+      "We publish new articles and guides regularly across all 20 career paths. We also update existing articles when industry trends, salary data, or job market conditions change significantly.",
   },
   {
     question: "Can I save or bookmark articles to read later?",
@@ -55,7 +54,7 @@ const faqs = [
   {
     question: "How can I suggest a career path or topic to cover?",
     answer:
-      "We'd love to hear from you! You can reach out to us through our newsletter or social media channels. We're always looking to expand our coverage and improve our content based on what readers actually want to learn about.",
+      "We'd love to hear from you! You can reach out to us through our social media channels. We're always looking to expand our coverage and improve our content based on what readers actually want to learn about.",
   },
 ];
 
@@ -119,12 +118,6 @@ export default function FAQPage() {
         </section>
       </div>
 
-      {/* Newsletter */}
-      <section className="py-14 bg-paper border-t border-sage">
-        <div className="max-w-[760px] mx-auto px-5 sm:px-8">
-          <NewsletterCTA />
-        </div>
-      </section>
     </>
   );
 }

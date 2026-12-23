@@ -5,7 +5,6 @@ import { careerArt } from "@/lib/career-art";
 import { HandArrow, HandNote, HandUnderline } from "@/components/HandDrawn";
 import type { Metadata } from "next";
 import { getArticleBySlug, getArticlesByCategory } from "@/lib/articles";
-import NewsletterCTA from "@/components/NewsletterCTA";
 import ShareButton from "@/components/ShareButton";
 
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/JsonLd";
@@ -131,12 +130,6 @@ export default async function BlogArticlePage({
         </div>
       </article>
 
-      {/* Newsletter CTA */}
-      <section className="py-14 bg-paper border-t border-sage">
-        <div className="max-w-[720px] mx-auto px-5 sm:px-8">
-          <NewsletterCTA />
-        </div>
-      </section>
     </>
   );
 }

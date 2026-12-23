@@ -14,7 +14,7 @@ export default function PrivacyPage() {
         Privacy Policy
       </h1>
       <p className="text-sm text-ink-soft mb-8">
-        Last updated: March 2026
+        Last updated: December 2026
       </p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-ink-soft leading-relaxed">
@@ -41,9 +41,10 @@ export default function PrivacyPage() {
             collected through analytics.
           </p>
           <p>
-            <strong>Email addresses:</strong> If you voluntarily subscribe to
-            our newsletter, we collect your email address solely to send you
-            career insights and updates. You can unsubscribe at any time.
+            <strong>Email addresses:</strong> This site doesn&apos;t ask for your
+            email address. If you joined our old email list before, you can
+            unsubscribe through the link in any of those emails, or ask us to
+            delete your address.
           </p>
           <p>
             <strong>Local storage:</strong> Some interactive tools (quizzes,
@@ -70,9 +71,6 @@ export default function PrivacyPage() {
           <ul className="list-disc pl-5 space-y-2">
             <li>To improve site content and user experience</li>
             <li>To understand which career paths and tools are most popular</li>
-            <li>
-              To send newsletter updates (only if you opted in)
-            </li>
           </ul>
         </section>
 
@@ -106,8 +104,7 @@ export default function PrivacyPage() {
           <p>
             You have the right to request access to, correction of, or deletion
             of any personal data we hold about you. Since we collect minimal
-            data, this primarily applies to newsletter subscriptions, which you
-            can manage via the unsubscribe link in any email.
+            data, this mostly applies to anyone who joined our old email list.
           </p>
         </section>
 
@@ -117,7 +114,7 @@ export default function PrivacyPage() {
           </h2>
           <p>
             If you have questions about this privacy policy, please reach out
-            through our social media channels or newsletter reply.
+            through our social media channels.
           </p>
         </section>
       </div>
