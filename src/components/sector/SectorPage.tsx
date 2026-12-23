@@ -378,7 +378,7 @@ const BOX_TABS: { id: BoxTab; label: string; short: string; icon: ReactNode }[] 
   { id: "start", label: "Get started", short: "Start", icon: <path d="M8 5v14l11-7L8 5Z" /> },
 ];
 
-/** The Prepare Me box: what it is, in four short tabs, with the way in under every one. */
+/** The Prepare Me box: what it is, in four short tabs. The way in sits under the last tab, Get started. */
 function ProductBox({ sector }: { sector: Sector }) {
   const { product, weeks } = sector;
   const [tab, setTab] = useState<BoxTab>("how");
@@ -538,12 +538,14 @@ function ProductBox({ sector }: { sector: Sector }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
-          <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full !py-4 text-lg sm:w-auto sm:!px-10">
-            {product.cta}
-          </a>
-          <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
-        </div>
+        {tab === "start" && (
+          <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
+            <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full !py-4 text-lg sm:w-auto sm:!px-10">
+              {product.cta}
+            </a>
+            <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
+          </div>
+        )}
       </div>
     </section>
   );
