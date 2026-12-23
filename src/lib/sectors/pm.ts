@@ -269,9 +269,32 @@ export const PM_SECTOR: Sector = {
     ],
   },
   product: {
-    name: "Get ready for PM interviews, one small task a day",
+    name: "Get started in PM",
     summary:
-      "Prepare Me is 3 months of practice, one small task a day: a short lesson, a case about a company you know, or a mock interview. Month 1 covers the basics, Month 2 puts them to work on real companies, and Month 3 gets you ready for the companies you're applying to. You answer, and we tell you what to fix.",
+      "Prepare Me gets you ready for product manager interviews in 3 months, with one small task a day. You answer, and we tell you what to fix.",
+    how: [
+      { title: "Learn one thing", text: "A 2-minute lesson with a weak and a strong answer side by side, then a quick quiz." },
+      { title: "Answer it", text: "One interview question. Say your answer out loud, or type it, as you would in the room." },
+      { title: "See what to fix", text: "Honest feedback: what worked, what was missing, and a score out of 10 you can watch go up." },
+      { title: "Test yourself each week", text: "Each week ends with a mock interview, so you can see the difference from Day 1." },
+    ],
+    learn: [
+      { skill: "Product sense", covers: "Understand users, pick the right problem, and give ideas you can defend." },
+      { skill: "Numbers", covers: "Choose what to measure, find why a number dropped, and work out guesstimates step by step." },
+      { skill: "Judgement", covers: "Weigh trade-offs, cut scope, handle pushback and say no kindly." },
+      { skill: "Working with a team", covers: "Talk with engineers in plain words and agree a plan everyone can build." },
+      { skill: "Your story", covers: "Answer \u201cwhy PM?\u201d, tell stories from your own life, and ask good questions back." },
+    ],
+    months: [
+      { month: 1, title: "The basics", when: "Opens 9 February", weeks: ["Product sense", "Metrics and root cause", "Judgement under pressure", "Your stories and the final mock"] },
+      { month: 2, title: "Real companies", when: "Opens in March", weeks: ["Users you don't know", "Numbers, deeper", "Working with engineers", "Company week"] },
+      { month: 3, title: "Interview-ready", when: "Opens in April", weeks: ["Planning ahead", "Products that use AI", "Your applications", "The final interviews"] },
+    ],
+    start: [
+      "Prepare Me opens in your phone's browser. There's nothing to download, and you can add it to your home screen like an app.",
+      "Day 1 is one interview about an app you know: five questions, about 6 minutes, no sign-up.",
+      "You'll get your score and the one thing to fix first. Then you decide if you want the rest.",
+    ],
     companies: [
       { from: "Indian", names: ["Swiggy", "Zepto", "Flipkart", "PhonePe", "Zomato", "Myntra", "IRCTC"] },
       { from: "Global", names: ["Spotify", "Airbnb", "Uber", "Amazon", "Starbucks", "Duolingo"] },

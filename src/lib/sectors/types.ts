@@ -40,6 +40,14 @@ export type Sector = {
     /** Only companies that Prepare Me really has questions on. */
     companies: { from: string; names: string[] }[];
     cost: string[];
+    /** Tab 1: what a day looks like, as steps. */
+    how: { title: string; text: string }[];
+    /** Tab 2: the skills, each with what it covers. */
+    learn: { skill: string; covers: string }[];
+    /** Tab 3: the months. Month 1 also shows its days, from weeks. */
+    months: { month: number; title: string; when: string; weeks: string[] }[];
+    /** Tab 4: how the app works, before they tap. */
+    start: string[];
     about: string;
     cta: string;
     href: string;

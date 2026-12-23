@@ -20,7 +20,7 @@ const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 type News = { state: "loading" } | { state: "ready"; items: SectorNews[] } | { state: "none" };
 
 export default function SectorPage({ sector }: { sector: Sector }) {
-  const { weeks, product } = sector;
+  const { weeks } = sector;
   const dayTitles = Object.fromEntries(weeks.flatMap((w) => w.days).map((d) => [d.day, d.title]));
   const [tab, setTab] = useState<TabId>("news");
   const [news, setNews] = useState<News>({ state: "loading" });
@@ -118,61 +118,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
         </div>
       </div>
 
-      <section className="mt-8 rounded-3xl bg-ink p-6 text-white sm:p-10" aria-labelledby="product">
-        <h2 id="product" className="font-display max-w-[22ch] text-3xl font-bold leading-tight sm:text-4xl">
-          {product.name}
-        </h2>
-        <p className="mt-4 max-w-[60ch] text-lg text-white/90">{product.summary}</p>
-
-        <h3 className="mt-8 text-lg font-bold">Companies you&apos;ll practise on</h3>
-        <dl className="mt-2 space-y-1 text-lg">
-          {product.companies.map((c) => (
-            <div key={c.from} className="sm:flex sm:gap-4">
-              <dt className="text-white/75 sm:w-20 sm:flex-none">{c.from}</dt>
-              <dd>{c.names.join(", ")}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <h3 className="mt-8 text-lg font-bold">What it costs</h3>
-        <ul className="mt-2 max-w-[60ch] list-disc space-y-1.5 pl-5 text-lg text-white/90">
-          {product.cost.map((c) => (
-            <li key={c}>{c}</li>
-          ))}
-        </ul>
-        <p className="mt-6 max-w-[60ch] text-lg text-white/90">{product.about}</p>
-
-        <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary mt-7 w-full !py-4 text-lg sm:w-auto sm:!px-10">
-          {product.cta}
-        </a>
-        <p className="mt-4 text-sm text-white/85">Free, about 6 minutes. For ages 18 and over.</p>
-
-        <details className="group mt-6 border-t border-white/20 pt-4">
-          <summary className="flex cursor-pointer list-none items-center gap-2 font-bold [&::-webkit-details-marker]:hidden">
-            See Month 1, day by day
-            <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m6 9 6 6 6-6" />
-            </svg>
-          </summary>
-          <div className="mt-4 grid gap-6 sm:grid-cols-2">
-            {weeks.map((w) => (
-              <div key={w.week}>
-                <h4 className="font-bold">
-                  Week {w.week}: {w.title}
-                </h4>
-                <ul className="mt-2 space-y-1 text-white/90">
-                  {w.days.map((d) => (
-                    <li key={d.day} className="flex gap-3">
-                      <span className="w-14 flex-none text-white/75">Day {d.day}</span>
-                      <span>{d.title}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </details>
-      </section>
+      <ProductBox sector={sector} />
 
       {sector.quote && (
         <figure className="mx-auto mt-12 max-w-[42rem] text-center text-ink">
@@ -421,5 +367,184 @@ function CoursesTab({ sector }: { sector: Sector }) {
         explain them in an interview.
       </p>
     </>
+  );
+}
+
+type BoxTab = "how" | "learn" | "months" | "start";
+const BOX_TABS: { id: BoxTab; label: string; short: string; icon: ReactNode }[] = [
+  { id: "how", label: "How it works", short: "How", icon: <path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3" /> },
+  { id: "learn", label: "What you'll learn", short: "Learn", icon: <path d="M3 8l9-4 9 4-9 4-9-4Zm4 2v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5" /> },
+  { id: "months", label: "Month by month", short: "Months", icon: <path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" /> },
+  { id: "start", label: "Get started", short: "Start", icon: <path d="M8 5v14l11-7L8 5Z" /> },
+];
+
+/** The Prepare Me box: what it is, in four short tabs, with the way in under every one. */
+function ProductBox({ sector }: { sector: Sector }) {
+  const { product, weeks } = sector;
+  const [tab, setTab] = useState<BoxTab>("how");
+  const refs = useRef<Partial<Record<BoxTab, HTMLButtonElement | null>>>({});
+  function onKey(e: KeyboardEvent) {
+    const i = BOX_TABS.findIndex((t) => t.id === tab);
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + BOX_TABS.length, Home: 0, End: BOX_TABS.length - 1 }[e.key];
+    if (to === undefined) return;
+    e.preventDefault();
+    const id = BOX_TABS[to % BOX_TABS.length].id;
+    setTab(id);
+    refs.current[id]?.focus();
+  }
+
+  return (
+    <section className="mt-14" aria-labelledby="product">
+      <h2 id="product" className="font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+        {product.name}
+      </h2>
+      <p className="mt-3 max-w-[56ch] text-lg text-slate-700">{product.summary}</p>
+
+      <div role="tablist" aria-label="About Prepare Me" onKeyDown={onKey} className="mt-6 grid grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
+        {BOX_TABS.map((t) => {
+          const on = t.id === tab;
+          return (
+            <button
+              key={t.id}
+              ref={(el) => {
+                refs.current[t.id] = el;
+              }}
+              type="button"
+              role="tab"
+              id={`box-${t.id}`}
+              aria-selected={on}
+              aria-controls="box-panel"
+              aria-label={t.label}
+              tabIndex={on ? 0 : -1}
+              onClick={() => setTab(t.id)}
+              className={`relative flex cursor-pointer flex-col items-center gap-1 rounded-t-2xl border-2 border-b-0 border-ink px-1 pb-2.5 pt-2 text-center text-[0.8125rem] font-bold leading-tight sm:text-base ${
+                on ? "z-10 -mb-0.5 bg-ink pb-3 text-white" : "bg-lilac text-ink"
+              }`}
+            >
+              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                {t.icon}
+              </svg>
+              <span className="sm:hidden">{t.short}</span>
+              <span className="hidden sm:inline">{t.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="rounded-xl border-2 border-ink bg-ink text-white shadow-[5px_5px_0_#13221e]">
+        <div role="tabpanel" id="box-panel" aria-labelledby={`box-${tab}`} className="min-h-[19rem] p-5 sm:p-8">
+          {tab === "how" && (
+            <>
+              <h3 className="text-xl font-bold">One small task a day, about 8 minutes</h3>
+              <ol className="mt-5 grid gap-5 sm:grid-cols-2">
+                {product.how.map((h, i) => (
+                  <li key={h.title} className="flex gap-4">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-marigold font-bold text-ink" aria-hidden>
+                      {i + 1}
+                    </span>
+                    <div>
+                      <p className="font-bold">{h.title}</p>
+                      <p className="mt-1 text-white/85">{h.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+
+          {tab === "learn" && (
+            <>
+              <h3 className="text-xl font-bold">The skills PM interviews test</h3>
+              <dl className="mt-4 divide-y divide-white/15">
+                {product.learn.map((l) => (
+                  <div key={l.skill} className="py-3 sm:flex sm:gap-6">
+                    <dt className="font-bold text-marigold sm:w-48 sm:flex-none">{l.skill}</dt>
+                    <dd className="mt-1 text-white/85 sm:mt-0">{l.covers}</dd>
+                  </div>
+                ))}
+              </dl>
+              <h3 className="mt-6 font-bold">Companies you&apos;ll practise on</h3>
+              <dl className="mt-2 space-y-1">
+                {product.companies.map((c) => (
+                  <div key={c.from} className="sm:flex sm:gap-4">
+                    <dt className="text-white/70 sm:w-20 sm:flex-none">{c.from}</dt>
+                    <dd className="text-white/90">{c.names.join(", ")}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+
+          {tab === "months" && (
+            <ol className="space-y-4">
+              {product.months.map((m) => (
+                <li key={m.month} className="rounded-lg border border-white/20 p-4">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 className="text-lg font-bold">
+                      Month {m.month}: {m.title}
+                    </h3>
+                    <span className="text-sm text-marigold">{m.when}</span>
+                  </div>
+                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-white/85 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-2">
+                    {m.weeks.map((w, i) => (
+                      <li key={w}>
+                        <span className="text-white/60">Week {(m.month - 1) * 4 + i + 1}:</span> {w}
+                      </li>
+                    ))}
+                  </ul>
+                  {m.month === 1 && (
+                    <details className="group mt-3">
+                      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold [&::-webkit-details-marker]:hidden">
+                        See every day of Month 1
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none group-open:rotate-180" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="m6 9 6 6 6-6" />
+                        </svg>
+                      </summary>
+                      <div className="mt-3 grid gap-5 sm:grid-cols-2">
+                        {weeks.map((w) => (
+                          <ul key={w.week} className="space-y-1 text-sm text-white/85">
+                            {w.days.map((d) => (
+                              <li key={d.day} className="flex gap-3">
+                                <span className="w-12 flex-none text-white/60">Day {d.day}</span>
+                                <span>{d.title}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ol>
+          )}
+
+          {tab === "start" && (
+            <>
+              <h3 className="text-xl font-bold">How it works on your phone</h3>
+              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-white/90">
+                {product.start.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+              <h3 className="mt-6 text-xl font-bold">What it costs</h3>
+              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-white/90">
+                {product.cost.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+              <p className="mt-5 max-w-[60ch] text-white/80">{product.about}</p>
+            </>
+          )}
+        </div>
+
+        <div className="flex flex-col gap-3 border-t border-white/20 p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
+          <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full !py-4 text-lg sm:w-auto sm:!px-10">
+            {product.cta}
+          </a>
+          <p className="text-sm text-white/85">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
+        </div>
+      </div>
+    </section>
   );
 }
