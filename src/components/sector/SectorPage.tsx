@@ -418,7 +418,7 @@ function ProductBox({ sector }: { sector: Sector }) {
               tabIndex={on ? 0 : -1}
               onClick={() => setTab(t.id)}
               className={`relative flex cursor-pointer flex-col items-center gap-1 rounded-t-2xl border-2 border-b-0 border-ink px-1 pb-2.5 pt-2 text-center text-[0.8125rem] font-bold leading-tight sm:text-base ${
-                on ? "z-10 -mb-0.5 bg-ink pb-3 text-white" : "bg-lilac text-ink"
+                on ? "z-10 -mb-0.5 bg-white pb-3 text-ink" : "bg-lilac text-ink"
               }`}
             >
               <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -431,7 +431,7 @@ function ProductBox({ sector }: { sector: Sector }) {
         })}
       </div>
 
-      <div className="rounded-xl border-2 border-ink bg-ink text-white shadow-[5px_5px_0_#13221e]">
+      <div className="pop overflow-hidden !rounded-xl text-ink">
         <div role="tabpanel" id="box-panel" aria-labelledby={`box-${tab}`} className="min-h-[19rem] p-5 sm:p-8">
           {tab === "how" && (
             <>
@@ -439,12 +439,12 @@ function ProductBox({ sector }: { sector: Sector }) {
               <ol className="mt-5 grid gap-5 sm:grid-cols-2">
                 {product.how.map((h, i) => (
                   <li key={h.title} className="flex gap-4">
-                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-marigold font-bold text-ink" aria-hidden>
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-ink bg-marigold font-bold text-ink" aria-hidden>
                       {i + 1}
                     </span>
                     <div>
                       <p className="font-bold">{h.title}</p>
-                      <p className="mt-1 text-white/85">{h.text}</p>
+                      <p className="mt-1 text-slate-700">{h.text}</p>
                     </div>
                   </li>
                 ))}
@@ -455,11 +455,11 @@ function ProductBox({ sector }: { sector: Sector }) {
           {tab === "learn" && (
             <>
               <h3 className="text-xl font-bold">The skills PM interviews test</h3>
-              <dl className="mt-4 divide-y divide-white/15">
+              <dl className="mt-4 divide-y divide-slate-200">
                 {product.learn.map((l) => (
                   <div key={l.skill} className="py-3 sm:flex sm:gap-6">
-                    <dt className="font-bold text-marigold sm:w-48 sm:flex-none">{l.skill}</dt>
-                    <dd className="mt-1 text-white/85 sm:mt-0">{l.covers}</dd>
+                    <dt className="font-bold text-ink sm:w-48 sm:flex-none">{l.skill}</dt>
+                    <dd className="mt-1 text-slate-700 sm:mt-0">{l.covers}</dd>
                   </div>
                 ))}
               </dl>
@@ -467,8 +467,8 @@ function ProductBox({ sector }: { sector: Sector }) {
               <dl className="mt-2 space-y-1">
                 {product.companies.map((c) => (
                   <div key={c.from} className="sm:flex sm:gap-4">
-                    <dt className="text-white/70 sm:w-20 sm:flex-none">{c.from}</dt>
-                    <dd className="text-white/90">{c.names.join(", ")}</dd>
+                    <dt className="text-slate-500 sm:w-20 sm:flex-none">{c.from}</dt>
+                    <dd className="text-slate-700">{c.names.join(", ")}</dd>
                   </div>
                 ))}
               </dl>
@@ -478,17 +478,17 @@ function ProductBox({ sector }: { sector: Sector }) {
           {tab === "months" && (
             <ol className="space-y-4">
               {product.months.map((m) => (
-                <li key={m.month} className="rounded-lg border border-white/20 p-4">
+                <li key={m.month} className="rounded-lg border-2 border-ink p-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="text-lg font-bold">
                       Month {m.month}: {m.title}
                     </h3>
-                    <span className="text-sm text-marigold">{m.when}</span>
+                    <span className="rounded-full bg-lilac px-3 py-0.5 text-sm font-bold text-ink">{m.when}</span>
                   </div>
-                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-white/85 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-2">
+                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-slate-700 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-2">
                     {m.weeks.map((w, i) => (
                       <li key={w}>
-                        <span className="text-white/60">Week {(m.month - 1) * 4 + i + 1}:</span> {w}
+                        <span className="text-slate-500">Week {(m.month - 1) * 4 + i + 1}:</span> {w}
                       </li>
                     ))}
                   </ul>
@@ -502,10 +502,10 @@ function ProductBox({ sector }: { sector: Sector }) {
                       </summary>
                       <div className="mt-3 grid gap-5 sm:grid-cols-2">
                         {weeks.map((w) => (
-                          <ul key={w.week} className="space-y-1 text-sm text-white/85">
+                          <ul key={w.week} className="space-y-1 text-sm text-slate-700">
                             {w.days.map((d) => (
                               <li key={d.day} className="flex gap-3">
-                                <span className="w-12 flex-none text-white/60">Day {d.day}</span>
+                                <span className="w-12 flex-none text-slate-500">Day {d.day}</span>
                                 <span>{d.title}</span>
                               </li>
                             ))}
@@ -522,27 +522,27 @@ function ProductBox({ sector }: { sector: Sector }) {
           {tab === "start" && (
             <>
               <h3 className="text-xl font-bold">How it works on your phone</h3>
-              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-white/90">
+              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-slate-700">
                 {product.start.map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ul>
               <h3 className="mt-6 text-xl font-bold">What it costs</h3>
-              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-white/90">
+              <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-slate-700">
                 {product.cost.map((c) => (
                   <li key={c}>{c}</li>
                 ))}
               </ul>
-              <p className="mt-5 max-w-[60ch] text-white/80">{product.about}</p>
+              <p className="mt-5 max-w-[60ch] text-slate-700">{product.about}</p>
             </>
           )}
         </div>
 
-        <div className="flex flex-col gap-3 border-t border-white/20 p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
+        <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
           <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full !py-4 text-lg sm:w-auto sm:!px-10">
             {product.cta}
           </a>
-          <p className="text-sm text-white/85">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
+          <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
         </div>
       </div>
     </section>
