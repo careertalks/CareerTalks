@@ -291,7 +291,7 @@ export const PM_SECTOR: Sector = {
       { month: 3, title: "Interview-ready", when: "Opens in April", weeks: ["Planning ahead", "Products that use AI", "Your applications", "The final interviews"] },
     ],
     start: [
-      "Prepare Me opens in your phone's browser. There's nothing to download, and you can add it to your home screen like an app.",
+      "Prepare Me is an app you open from your phone's browser. No app store needed: add it to your home screen and it works like any other app.",
       "Day 1 is one interview about an app you know: five questions, about 6 minutes, no sign-up.",
       "You'll get your score and the one thing to fix first. Then you decide if you want the rest.",
     ],
@@ -300,11 +300,11 @@ export const PM_SECTOR: Sector = {
       { from: "Global", names: ["Spotify", "Airbnb", "Uber", "Amazon", "Starbucks", "Duolingo"] },
       { from: "Classic", names: ["Myntra closing its website", "How Instagram began", "Snapchat's redesign"] },
     ],
-    // The same terms as OFFER, in a student's words. The last figure is the cheapest paid course in the list above.
+    // The same terms as OFFER, in a student's words.
     cost: [
       "Day 1 is free. Start now.",
       "Month 1 opens on 9 February, free for our founding students. Months 2 and 3 follow in March and April.",
-      "After that it's \u20b9299 a month, and you can stop any time. The paid courses we checked start at \u20b944,990.",
+      "After that it's \u20b9299 a month, and you can stop any time.",
     ],
     about: "We're not an institute. We're small, and we do one thing: get you ready to answer.",
     cta: "Start Day 1",
