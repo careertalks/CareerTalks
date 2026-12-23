@@ -62,7 +62,7 @@ export default function AboutPage() {
             sign-up. That will not change.
           </p>
           <p>
-            Prepare mE, our interview practice app, is a separate product. Day 1 is free,
+            Prepare mE, our interview practice app, is a separate product. Week 1 is free,
             and after that it costs ₹299 a month. We always say which part is paid before you
             start.
           </p>

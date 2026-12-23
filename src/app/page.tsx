@@ -179,7 +179,7 @@ export default function Home() {
                 Take the free PM check
               </a>
               <span className="text-sm text-sage/80">
-                Day 1 is free. After that, ₹299 a month. For ages 18 and over.
+                Week 1 is free. After that, ₹299 a month. For ages 18 and over.
               </span>
             </div>
           </div>

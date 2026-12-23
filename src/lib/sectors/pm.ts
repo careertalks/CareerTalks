@@ -5,7 +5,7 @@ const PREPARE_ME = "https://prepare-me-pink.vercel.app";
 
 // Keep this in step with OFFER in the prepare-me project (src/lib/price.ts).
 const OFFER =
-  "Day 1 is free. Month 1 opens on 9 February, free for founding students. After that, Prepare Me is ₹299 a month, and you can stop any time.";
+  "Week 1 is free. Founding students get the rest of Month 1 free from 9 February. After that, Prepare Me is ₹299 a month, and you can stop any time.";
 
 export const PM_SECTOR: Sector = {
   slug: "product-management",
@@ -293,7 +293,7 @@ export const PM_SECTOR: Sector = {
     start: [
       "Prepare Me is an app you open from your phone's browser. No app store needed: add it to your home screen and it works like any other app.",
       "Day 1 is one interview about an app you know: five questions, about 6 minutes, no sign-up.",
-      "You'll get your score and the one thing to fix first. Then you decide if you want the rest.",
+      "You'll get your score and the one thing to fix first. The rest of Week 1 is free too, then you decide if you want more.",
     ],
     companies: [
       { from: "Indian", names: ["Swiggy", "Zepto", "Flipkart", "PhonePe", "Zomato", "Myntra", "IRCTC"] },
@@ -302,8 +302,8 @@ export const PM_SECTOR: Sector = {
     ],
     // The same terms as OFFER, in a student's words.
     cost: [
-      "Day 1 is free. Start now.",
-      "Month 1 opens on 9 February, free for our founding students. Months 2 and 3 follow in March and April.",
+      "Week 1 is free: Day 1 and the six days after it. Start now.",
+      "Founding students get the rest of Month 1 free from 9 February.",
       "After that it's \u20b9299 a month, and you can stop any time.",
     ],
     about: "We're not an institute. We're small, and we do one thing: get you ready to answer.",
