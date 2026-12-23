@@ -383,6 +383,15 @@ function ProductBox({ sector }: { sector: Sector }) {
   const { product, weeks } = sector;
   const [tab, setTab] = useState<BoxTab>("how");
   const refs = useRef<Partial<Record<BoxTab, HTMLButtonElement | null>>>({});
+  const tabRow = useRef<HTMLDivElement>(null);
+  const next = BOX_TABS[BOX_TABS.findIndex((t) => t.id === tab) + 1];
+  /** From the Next button: open the next tab, and bring the tabs back into view if the reader has scrolled past them. */
+  function go(id: BoxTab) {
+    setTab(id);
+    refs.current[id]?.focus({ preventScroll: true });
+    const top = tabRow.current?.getBoundingClientRect().top ?? 0;
+    if (top < 80) tabRow.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
   function onKey(e: KeyboardEvent) {
     const i = BOX_TABS.findIndex((t) => t.id === tab);
     const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + BOX_TABS.length, Home: 0, End: BOX_TABS.length - 1 }[e.key];
@@ -400,7 +409,7 @@ function ProductBox({ sector }: { sector: Sector }) {
       </h2>
       <p className="mt-3 max-w-[56ch] text-lg text-slate-700">{product.summary}</p>
 
-      <div role="tablist" aria-label="About Prepare Me" onKeyDown={onKey} className="mt-6 grid grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
+      <div ref={tabRow} role="tablist" aria-label="About Prepare Me" onKeyDown={onKey} className="mt-6 grid scroll-mt-24 grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
         {BOX_TABS.map((t) => {
           const on = t.id === tab;
           return (
@@ -538,12 +547,21 @@ function ProductBox({ sector }: { sector: Sector }) {
           )}
         </div>
 
-        {tab === "start" && (
-          <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-8">
-            <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full !py-4 text-lg sm:w-auto sm:!px-10">
+        {next ? (
+          <div className="flex justify-end border-t-2 border-ink bg-slate-50 p-4 sm:px-8">
+            <button type="button" onClick={() => go(next.id)} className="btn btn-primary w-full !py-3 sm:w-auto sm:!px-7">
+              Next: {next.label}
+              <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="m9 6 6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8">
+            <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
+            <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full flex-none !py-4 text-lg sm:w-auto sm:!px-10">
               {product.cta}
             </a>
-            <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
           </div>
         )}
       </div>
