@@ -3,7 +3,8 @@
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
 import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
 
-/** Counts the few steps that matter in Google Analytics, which the site already uses. */
+/** Counts the few steps that matter in Google Analytics, which the site already uses.
+ *  pm_day1_tap is every Day 1 tap. _taster is the Interview tab (a feel of it), _course is "Start Day 1" (joining the course). */
 function count(event: string) {
   (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", event);
 }
@@ -331,7 +332,7 @@ function InterviewTab({ sector }: { sector: Sector }) {
       <p className="mt-5 max-w-[68ch] text-ink">
         The practice interview has five questions and takes about 6 minutes. Speak or type, and get a score with the one thing to fix first.
       </p>
-      <a href={sector.interview.href} onClick={() => count("pm_day1_tap")} className="btn btn-lilac mt-5">
+      <a href={sector.interview.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_taster"); }} className="btn btn-lilac mt-5">
         Start the interview
       </a>
       <p className="mt-3 text-sm text-slate-700">Free, for ages 18 and over.</p>
@@ -559,7 +560,7 @@ function ProductBox({ sector }: { sector: Sector }) {
         ) : (
           <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8">
             <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
-            <a href={product.href} onClick={() => count("pm_day1_tap")} className="btn btn-primary w-full flex-none !py-4 text-lg sm:w-auto sm:!px-10">
+            <a href={product.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_course"); }} className="btn btn-primary w-full flex-none !py-4 text-lg sm:w-auto sm:!px-10">
               {product.cta}
             </a>
           </div>
