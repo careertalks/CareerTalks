@@ -222,16 +222,10 @@ export const PM_SECTOR: Sector = {
   },
   courses: {
     // Fees as each provider's own page showed them on the date below. Recheck every month: NextLeap and Airtribe were offer prices.
-    // NPTEL's Product and Brand Management was dropped 24 Dec 2026: weeks 6-12 are brand management, and no next run was announced.
+    // No "free" courses (owner's rule, 24 Dec 2026): free ones sell a paid certificate or upgrade, so they aren't really free.
+    // Only courses about this career itself, with the price from the provider's own page.
     checked: "21 December 2026",
     list: [
-      {
-        provider: "Great Learning Academy",
-        programme: "Product Management",
-        fee: "Free",
-        detail: "About 3 hours, recorded. Free to watch after you sign up; the certificate comes with a paid subscription.",
-        url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/product-management",
-      },
       {
         provider: "NextLeap",
         programme: "Product Manager Fellowship",
