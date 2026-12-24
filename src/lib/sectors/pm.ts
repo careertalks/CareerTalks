@@ -222,21 +222,15 @@ export const PM_SECTOR: Sector = {
   },
   courses: {
     // Fees as each provider's own page showed them on the date below. Recheck every month: NextLeap and Airtribe were offer prices.
+    // NPTEL's Product and Brand Management was dropped 24 Dec 2026: weeks 6-12 are brand management, and no next run was announced.
     checked: "21 December 2026",
     list: [
       {
         provider: "Great Learning Academy",
         programme: "Product Management",
         fee: "Free",
-        detail: "About 4 hours, recorded. The certificate costs extra.",
+        detail: "About 3 hours, recorded. Free to watch after you sign up; the certificate comes with a paid subscription.",
         url: "https://www.mygreatlearning.com/academy/learn-for-free/courses/product-management",
-      },
-      {
-        provider: "NPTEL, IIT Roorkee",
-        programme: "Product and Brand Management",
-        fee: "Free",
-        detail: "60 recorded lessons. Leans towards marketing.",
-        url: "https://nptel.ac.in/courses/110107161",
       },
       {
         provider: "NextLeap",
