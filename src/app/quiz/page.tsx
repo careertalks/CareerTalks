@@ -9,6 +9,7 @@ import type { CareerSlug } from "@/lib/career-config";
 import { quizQuestions as questions, careerNotes, compareSlug } from "@/lib/quiz-data";
 import ShareButton from "@/components/ShareButton";
 import { HandArrow, HandCheck, HandCircle, HandNote, HandSquiggle, HandUnderline } from "@/components/HandDrawn";
+import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
 
 /** The first career listed on an answer is the closest fit, so it counts a little more. */
 const positionWeight = [1, 0.8, 0.7, 0.6];
@@ -95,9 +96,9 @@ function Results({ answers, onRestart }: { answers: number[]; onRestart: () => v
     top.slug === "product-management"
       ? {
           when: "Before day 7",
-          text: "Answer one real product manager interview question out loud and get a score with the one thing to fix. Free, for ages 18 and over.",
+          text: `Answer one real product manager interview question out loud and get a score with the one thing to fix. ${PM_OPEN ? "Free" : `Opens ${PM_OPENS}, free to start`}, for ages 18 and over.`,
           href: PM_CHECK_URL,
-          linkText: "Take the free PM check",
+          linkText: PM_OPEN ? "Take the free PM check" : PM_SAVE,
           external: true,
         }
       : other && runner

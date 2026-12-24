@@ -2,6 +2,7 @@
 
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
 import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
+import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
 
 /** Counts the few steps that matter in Google Analytics, which the site already uses.
  *  pm_day1_tap is every Day 1 tap. _taster is the Interview tab (a feel of it), _course is "Start Day 1" (joining the course). */
@@ -333,9 +334,9 @@ function InterviewTab({ sector }: { sector: Sector }) {
         The practice interview has five questions and takes about 6 minutes. Speak or type, and get a score with the one thing to fix first.
       </p>
       <a href={sector.interview.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_taster"); }} className="btn btn-lilac mt-5">
-        Start the interview
+        {PM_OPEN ? "Start the interview" : PM_SAVE}
       </a>
-      <p className="mt-3 text-sm text-slate-700">Free, for ages 18 and over.</p>
+      <p className="mt-3 text-sm text-slate-700">{PM_OPEN ? "Free" : `Opens ${PM_OPENS}, free to start`}, for ages 18 and over.</p>
     </>
   );
 }
@@ -539,7 +540,7 @@ function ProductBox({ sector }: { sector: Sector }) {
               </ul>
               <h3 className="mt-6 text-xl font-bold">What it costs</h3>
               <ul className="mt-3 max-w-[60ch] list-disc space-y-2 pl-5 text-slate-700">
-                {product.cost.map((c) => (
+                {product.cost.map((c) => (PM_OPEN ? c : c.replace(" Start now.", ""))).map((c) => (
                   <li key={c}>{c}</li>
                 ))}
               </ul>
@@ -559,9 +560,9 @@ function ProductBox({ sector }: { sector: Sector }) {
           </div>
         ) : (
           <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8">
-            <p className="text-sm text-ink">Free, about 6 minutes. Then ₹299 a month. For ages 18 and over.</p>
+            <p className="text-sm text-ink">{PM_OPEN ? "Free, about 6 minutes. Then ₹299 a month." : `Opens ${PM_OPENS}. Week 1 is free, then ₹299 a month.`} For ages 18 and over.</p>
             <a href={product.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_course"); }} className="btn btn-primary w-full flex-none !py-4 text-lg sm:w-auto sm:!px-10">
-              {product.cta}
+              {PM_OPEN ? product.cta : PM_SAVE}
             </a>
           </div>
         )}

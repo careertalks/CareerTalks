@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { PM_OPEN, PM_OPENS } from "@/lib/prepare-me";
 
 const navLinks = [
   { label: "Careers", href: "/#careers" },
@@ -43,7 +44,7 @@ export default function Navbar() {
               rel="noopener"
               className="ml-2 px-4 py-2 text-[0.9rem] font-semibold text-paper bg-forest hover:bg-forest-deep rounded-md transition-colors"
             >
-              Practise a PM interview
+              {PM_OPEN ? "Practise a PM interview" : `PM practice opens ${PM_OPENS}`}
             </a>
           </div>
 
@@ -83,7 +84,7 @@ export default function Navbar() {
               rel="noopener"
               className="block mt-3 px-4 py-3 text-base font-semibold text-paper bg-forest rounded-md text-center"
             >
-              Practise a PM interview
+              {PM_OPEN ? "Practise a PM interview" : `PM practice opens ${PM_OPENS}`}
             </a>
           </div>
         )}

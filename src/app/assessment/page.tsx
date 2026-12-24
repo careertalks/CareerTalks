@@ -24,6 +24,7 @@ import SevenDayPlan, { PM_CHECK_URL, type Step } from "@/components/SevenDayPlan
 import ShareButton from "@/components/ShareButton";
 import { HandArrow, HandCircle, HandNote, HandSquiggle, HandUnderline } from "@/components/HandDrawn";
 import { unlockBadge } from "@/lib/badges";
+import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
 
 const TOTAL = assessmentQuestions.length;
 const SAVE_KEY = "ct-assessment-answers";
@@ -191,9 +192,9 @@ function Results({ answers, onRestart }: { answers: number[]; onRestart: () => v
     first.slug === "product-management"
       ? {
           when: "Before day 7",
-          text: "Answer one real product manager interview question out loud and get a score with the one thing to fix. Free, for ages 18 and over.",
+          text: `Answer one real product manager interview question out loud and get a score with the one thing to fix. ${PM_OPEN ? "Free" : `Opens ${PM_OPENS}, free to start`}, for ages 18 and over.`,
           href: PM_CHECK_URL,
-          linkText: "Take the free PM check",
+          linkText: PM_OPEN ? "Take the free PM check" : PM_SAVE,
           external: true,
         }
       : {

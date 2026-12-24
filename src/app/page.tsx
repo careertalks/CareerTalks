@@ -10,6 +10,7 @@ import {
   type CareerSlug,
 } from "@/lib/career-config";
 import { getLatestArticles, type ArticleMeta } from "@/lib/articles";
+import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
 
 const clusterOrder: Cluster[] = ["tech", "business", "science", "creative"];
 
@@ -176,10 +177,10 @@ export default function Home() {
                 rel="noopener"
                 className="inline-flex justify-center whitespace-nowrap px-6 py-3.5 rounded-md bg-marigold text-forest-deep font-semibold hover:bg-marigold-soft transition-colors"
               >
-                Take the free PM check
+                {PM_OPEN ? "Take the free PM check" : PM_SAVE}
               </a>
               <span className="text-sm text-sage/80">
-                Week 1 is free. After that, ₹299 a month. For ages 18 and over.
+                {PM_OPEN ? "" : `Opens ${PM_OPENS}. `}Week 1 is free. After that, ₹299 a month. For ages 18 and over.
               </span>
             </div>
           </div>
