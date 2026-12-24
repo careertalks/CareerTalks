@@ -47,10 +47,21 @@ export default function SectorPage({ sector }: { sector: Sector }) {
     return () => window.removeEventListener("hashchange", fromLink);
   }, [sector.slug]);
 
+  const tabRow = useRef<HTMLDivElement>(null);
+  const smooth = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
   function open(id: TabId, focus = false) {
     setTab(id);
     window.history.replaceState(null, "", `#${id}`);
-    if (focus) tabRefs.current[id]?.focus();
+    if (focus) tabRefs.current[id]?.focus({ preventScroll: true });
+    const top = tabRow.current?.getBoundingClientRect().top ?? 0;
+    if (focus && top < 80) tabRow.current?.scrollIntoView({ block: "start", behavior: smooth() });
+  }
+  const nextTab = TABS[TABS.findIndex((t) => t.id === tab) + 1];
+  /** From the last tab, the Next button leads down to the Prepare Me box. */
+  function toProduct() {
+    const el = document.getElementById("product");
+    el?.scrollIntoView({ block: "start", behavior: smooth() });
+    el?.focus({ preventScroll: true });
   }
   function onKey(e: KeyboardEvent) {
     const i = TABS.findIndex((t) => t.id === tab);
@@ -62,7 +73,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
 
   return (
     <div className="mx-auto max-w-[960px] px-4 pb-20 pt-8 sm:px-8 sm:pt-12">
-      <div>
+      <div ref={tabRow} className="scroll-mt-20">
         <div role="tablist" aria-label={sector.title} onKeyDown={onKey} className="grid grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
           {TABS.map((t) => {
             const on = t.id === tab;
@@ -91,8 +102,9 @@ export default function SectorPage({ sector }: { sector: Sector }) {
             );
           })}
         </div>
-        <div role="tabpanel" id="sector-panel" aria-labelledby={`tab-${tab}`} className="pop min-h-[21rem] !rounded-xl p-5 sm:p-7">
-          {tab === "news" && <NewsTab news={news} onQuiz={() => open("quiz", true)} />}
+        <div role="tabpanel" id="sector-panel" aria-labelledby={`tab-${tab}`} className="pop overflow-hidden !rounded-xl">
+          <div className="min-h-[21rem] p-5 sm:p-7">
+          {tab === "news" && <NewsTab news={news} />}
           {tab === "quiz" && (
             <QuizTab
               quiz={quiz}
@@ -112,11 +124,23 @@ export default function SectorPage({ sector }: { sector: Sector }) {
                 setAnswers([]);
                 setPicked(null);
               }}
-              onInterview={() => open("interview", true)}
             />
           )}
           {tab === "interview" && <InterviewTab sector={sector} />}
           {tab === "courses" && <CoursesTab sector={sector} />}
+          </div>
+          <div className="flex justify-end border-t-2 border-ink bg-slate-50 p-4 sm:px-7">
+            <button
+              type="button"
+              onClick={() => (nextTab ? open(nextTab.id, true) : toProduct())}
+              className="btn btn-primary w-full !py-3 sm:w-auto sm:!px-7"
+            >
+              Next: {nextTab ? nextTab.label : sector.product.name}
+              <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d={nextTab ? "m9 6 6 6-6 6" : "m6 9 6 6 6-6"} />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -136,7 +160,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
 
-function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
+function NewsTab({ news }: { news: News }) {
   // One story at first, so the Prepare Me box below isn't pushed out of reach on a phone.
   const [all, setAll] = useState(false);
   const list = useRef<HTMLUListElement>(null);
@@ -181,9 +205,6 @@ function NewsTab({ news, onQuiz }: { news: News; onQuiz: () => void }) {
       )}
       {news.state !== "loading" && (
         <div className="mt-3 flex flex-wrap gap-3">
-          <button type="button" onClick={onQuiz} className="btn btn-lilac">
-            Quiz me
-          </button>
           {!all && more > 0 && (
             <button type="button" onClick={showAll} className="btn">
               {more === 1 ? "1 more story" : `${more} more stories`}
@@ -203,7 +224,6 @@ function QuizTab({
   onPick,
   onNext,
   onRestart,
-  onInterview,
 }: {
   quiz: QuizQuestion[];
   dayTitles: Record<number, string>;
@@ -212,7 +232,6 @@ function QuizTab({
   onPick: (i: number) => void;
   onNext: () => void;
   onRestart: () => void;
-  onInterview: () => void;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const count = answers.length;
@@ -261,9 +280,6 @@ function QuizTab({
         </ul>
         <p className="mt-3 text-sm text-slate-700">Five questions only give a hint. An interview shows much more.</p>
         <div className="mt-5 flex flex-wrap gap-3">
-          <button type="button" onClick={onInterview} className="btn btn-lilac">
-            Try the interview
-          </button>
           <button type="button" onClick={onRestart} className="btn">
             Try five more
           </button>
@@ -406,7 +422,7 @@ function ProductBox({ sector }: { sector: Sector }) {
 
   return (
     <section className="mt-14" aria-labelledby="product">
-      <h2 id="product" className="font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+      <h2 id="product" tabIndex={-1} className="scroll-mt-20 outline-none font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
         {product.name}
       </h2>
       <p className="mt-3 max-w-[56ch] text-lg text-slate-700">{product.summary}</p>
