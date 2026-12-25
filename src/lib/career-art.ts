@@ -97,4 +97,8 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
     src: "/images/careers/finance-accounting.webp",
     alt: "An audit associate ticks through a folder of invoices while an older colleague leans in and points at a page.",
   },
+  consulting: {
+    src: "/images/careers/consulting.webp",
+    alt: "A consultant sketches a tree of boxes on a whiteboard while two colleagues think it through over laptops and sticky notes.",
+  },
 };
