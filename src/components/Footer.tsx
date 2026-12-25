@@ -16,6 +16,9 @@ const businessCareers = [
   { label: "Retail & Logistics", href: "/careers/retail-logistics" },
   { label: "Real Estate", href: "/careers/real-estate" },
   { label: "Hospitality", href: "/careers/hospitality-management" },
+  { label: "Finance & Accounting", href: "/careers/finance-accounting" },
+  { label: "Sales", href: "/careers/sales-business-development" },
+  { label: "Consulting", href: "/careers/consulting" },
 ];
 
 const scienceCareers = [
@@ -23,6 +26,7 @@ const scienceCareers = [
   { label: "Clean Tech & Green Energy", href: "/careers/clean-tech" },
   { label: "Healthcare Management", href: "/careers/healthcare-management" },
   { label: "Automotive", href: "/careers/automotive" },
+  { label: "Core Engineering", href: "/careers/core-engineering" },
 ];
 
 const creativeCareers = [
@@ -32,6 +36,7 @@ const creativeCareers = [
   { label: "Architecture & Planning", href: "/careers/architecture-planning" },
   { label: "Education & Social Work", href: "/careers/education-social-work" },
   { label: "Creative Arts & Design", href: "/careers/creative-arts" },
+  { label: "UX Design", href: "/careers/ux-design" },
 ];
 
 const resources = [
