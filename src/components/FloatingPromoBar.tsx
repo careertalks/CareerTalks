@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { getPromoTargets, buildUtmUrl } from "@/lib/ecosystem-config";
 
 // Pages with their own Prepare Me button: a second yellow button would compete with it.
-const HIDDEN_ON = ["/careers/product-management", "/careers/fintech"]; // four-tab career pages and their articles
+const HIDDEN_ON = ["/careers/product-management", "/careers/fintech", "/careers/software-development", "/careers/ai-data-science"]; // four-tab career pages and their articles
 const isHidden = (path: string) => HIDDEN_ON.some((p) => path === p || path.startsWith(`${p}/`));
 
 export default function FloatingPromoBar() {
