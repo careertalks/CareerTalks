@@ -7,13 +7,16 @@ import ShareButton from "@/components/ShareButton";
 import { InteractiveHero } from "@/components/interactive";
 import { unlockBadge } from "@/lib/badges";
 
-// Salary data structure for all 20 careers
+// Salary data per career. The five careers added in December 2026 have US figures only (no reliable
+// India figures by stage were found), plus a named source.
 type SalaryData = {
   slug: CareerSlug;
-  india: { entry: number; mid: number; senior: number; lead: number; executive: number };
+  india?: { entry: number; mid: number; senior: number; lead: number; executive: number };
   global: { entry: number; mid: number; senior: number; lead: number; executive: number };
   levels: string[];
   milestones: { year: number; label: string }[];
+  /** Where the figures come from, shown under the results. */
+  source?: string;
 };
 
 const SALARY_DATA: SalaryData[] = [
@@ -277,6 +280,71 @@ const SALARY_DATA: SalaryData[] = [
       { year: 8, label: "Senior leadership" },
     ],
   },
+  {
+    slug: "finance-accounting",
+    global: { entry: 56, mid: 67, senior: 84, lead: 110, executive: 144 },
+    levels: ["Audit Associate", "Accountant", "Senior Accountant", "Finance Manager", "Finance Director"],
+    milestones: [
+      { year: 0, label: "Start your career" },
+      { year: 2, label: "First major project" },
+      { year: 4, label: "Promotion to mid-level" },
+      { year: 6, label: "Team lead responsibility" },
+      { year: 8, label: "Senior leadership" },
+    ],
+    source: "US Bureau of Labor Statistics, May 2025. The five stages are the lowest-paid 10%, 25%, middle, 75% and top 10% of accountants and auditors in the US, used here as a rough guide to pay from first job to senior.",
+  },
+  {
+    slug: "sales-business-development",
+    global: { entry: 73, mid: 100, senior: 148, lead: 207, executive: 291 },
+    levels: ["Sales Executive", "Account Manager", "Sales Manager", "Regional Sales Manager", "Head of Sales"],
+    milestones: [
+      { year: 0, label: "Start your career" },
+      { year: 2, label: "First major project" },
+      { year: 4, label: "Promotion to mid-level" },
+      { year: 6, label: "Team lead responsibility" },
+      { year: 8, label: "Senior leadership" },
+    ],
+    source: "US Bureau of Labor Statistics, May 2025. The five stages are the lowest-paid 10%, 25%, middle, 75% and top 10% of sales managers in the US, used here as a rough guide to pay from first job to senior.",
+  },
+  {
+    slug: "consulting",
+    global: { entry: 61, mid: 78, senior: 102, lead: 133, executive: 172 },
+    levels: ["Business Analyst", "Consultant", "Senior Consultant", "Manager", "Partner"],
+    milestones: [
+      { year: 0, label: "Start your career" },
+      { year: 2, label: "First major project" },
+      { year: 4, label: "Promotion to mid-level" },
+      { year: 6, label: "Team lead responsibility" },
+      { year: 8, label: "Senior leadership" },
+    ],
+    source: "US Bureau of Labor Statistics, May 2025. The five stages are the lowest-paid 10%, 25%, middle, 75% and top 10% of management analysts in the US, used here as a rough guide to pay from first job to senior.",
+  },
+  {
+    slug: "core-engineering",
+    global: { entry: 74, mid: 84, senior: 104, lead: 133, executive: 164 },
+    levels: ["Graduate Engineer", "Engineer", "Senior Engineer", "Lead Engineer", "Engineering Manager"],
+    milestones: [
+      { year: 0, label: "Start your career" },
+      { year: 2, label: "First major project" },
+      { year: 4, label: "Promotion to mid-level" },
+      { year: 6, label: "Team lead responsibility" },
+      { year: 8, label: "Senior leadership" },
+    ],
+    source: "US Bureau of Labor Statistics, May 2025. The five stages are the lowest-paid 10%, 25%, middle, 75% and top 10% of mechanical engineers in the US, used here as a rough guide to pay from first job to senior.",
+  },
+  {
+    slug: "ux-design",
+    global: { entry: 54, mid: 73, senior: 104, lead: 159, executive: 202 },
+    levels: ["Junior UX Designer", "UX Designer", "Senior UX Designer", "Lead Designer", "Head of Design"],
+    milestones: [
+      { year: 0, label: "Start your career" },
+      { year: 2, label: "First major project" },
+      { year: 4, label: "Promotion to mid-level" },
+      { year: 6, label: "Team lead responsibility" },
+      { year: 8, label: "Senior leadership" },
+    ],
+    source: "US Bureau of Labor Statistics, May 2025. The five stages are the lowest-paid 10%, 25%, middle, 75% and top 10% of web and digital interface designers in the US, used here as a rough guide to pay from first job to senior.",
+  },
 ];
 
 // Smooth interpolation function
@@ -311,7 +379,7 @@ function formatSalary(value: number, isIndia: boolean): string {
 
 // Get salary at a specific year
 function getSalaryAtYear(data: SalaryData, year: number, isIndia: boolean): number {
-  const salaryData = isIndia ? data.india : data.global;
+  const salaryData = (isIndia && data.india) || data.global;
   const points: [number, number][] = [
     [0, salaryData.entry],
     [2, salaryData.mid],
@@ -334,7 +402,7 @@ function getCurrentLevel(year: number): number {
 
 export default function SalaryCalculator() {
   const [selectedCareer, setSelectedCareer] = useState<CareerSlug>("software-development");
-  const [isIndia, setIsIndia] = useState(true);
+  const [indiaChosen, setIsIndia] = useState(true);
   const [years, setYears] = useState(0);
   const [showCompare, setShowCompare] = useState(false);
   const [compareCareer, setCompareCareer] = useState<CareerSlug>("ai-data-science");
@@ -346,6 +414,9 @@ export default function SalaryCalculator() {
 
   const salaryData = SALARY_DATA.find((d) => d.slug === selectedCareer)!;
   const compareSalaryData = SALARY_DATA.find((d) => d.slug === compareCareer)!;
+  // India figures show only when every career on screen has them; otherwise US figures, with a note.
+  const isIndia = indiaChosen && !!salaryData.india && (!showCompare || !!compareSalaryData.india);
+  const noIndiaFigures = indiaChosen && !isIndia;
   const currentSalary = getSalaryAtYear(salaryData, years, isIndia);
   const startingSalary = getSalaryAtYear(salaryData, 0, isIndia);
   const finalSalary = getSalaryAtYear(salaryData, 10, isIndia);
@@ -440,7 +511,7 @@ export default function SalaryCalculator() {
                 <button
                   onClick={() => setIsIndia(true)}
                   className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all ${
-                    isIndia
+                    indiaChosen
                       ? "bg-blue-500 text-white shadow-md"
                       : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                   }`}
@@ -450,7 +521,7 @@ export default function SalaryCalculator() {
                 <button
                   onClick={() => setIsIndia(false)}
                   className={`flex-1 py-2 px-4 rounded-lg font-medium transition-all ${
-                    !isIndia
+                    !indiaChosen
                       ? "bg-blue-500 text-white shadow-md"
                       : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                   }`}
@@ -458,6 +529,11 @@ export default function SalaryCalculator() {
                   Global 🌍
                 </button>
               </div>
+              {noIndiaFigures && (
+                <p className="mt-3 text-sm text-ink-soft leading-relaxed">
+                  We don&apos;t have reliable India figures for {showCompare && salaryData.india ? careerConfigs[compareCareer].title : careerConfig.title} yet, so these are US figures in dollars.
+                </p>
+              )}
             </div>
 
             {/* Experience Slider */}
@@ -769,6 +845,9 @@ export default function SalaryCalculator() {
               />
               <p className="text-sm text-gray-600">Share your growth potential</p>
             </div>
+            {salaryData.source && (
+              <p className="text-xs text-ink-soft leading-relaxed">Source: {salaryData.source}</p>
+            )}
           </div>
         </div>
       </div>
