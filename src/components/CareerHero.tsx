@@ -49,7 +49,14 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
         </dl>
         </div>
         {art && (
-          <div className="hero-art aspect-[4/3]">
+          <div className="relative">
+          {/* A soft wash of the career group's colour, like watercolour bleeding past the drawing. */}
+          <div
+            aria-hidden
+            className="hero-wash"
+            style={{ "--wash": cluster.accentLight } as React.CSSProperties}
+          />
+          <div className="hero-art relative aspect-[4/3]">
             <Image
               src={art.src}
               alt={art.alt}
@@ -59,6 +66,7 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
               sizes="(min-width: 768px) 400px, 100vw"
               className="h-full w-full object-cover"
             />
+          </div>
           </div>
         )}
         </div>
