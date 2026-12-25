@@ -296,6 +296,231 @@ const careerScenarios: CareerScenarios = {
       },
     ],
   },
+  "finance-accounting": {
+    startTime: "9:00 AM",
+    moments: [
+      {
+        time: "9:00 AM",
+        scenario: "The monthly accounts don't balance: there's a difference of a few hundred in the bank reconciliation. Where do you start?",
+        options: [
+          { text: "Go line by line through the bank statement", trait: "Systematic" },
+          { text: "Ask the team if anyone posted something late", trait: "Teamwork" },
+        ],
+      },
+      {
+        time: "11:00 AM",
+        scenario: "A manager wants an expense booked this month that really belongs to next month. What do you say?",
+        options: [
+          { text: "Explain the rule and book it in the right month", trait: "Honesty" },
+          { text: "Find a fair way to show it in a note", trait: "Diplomacy" },
+        ],
+      },
+      {
+        time: "1:00 PM",
+        scenario: "You're asked why costs rose 12% this quarter. How do you answer?",
+        options: [
+          { text: "Break the rise down by cost type", trait: "Analytical" },
+          { text: "Talk to the teams who spent the money", trait: "Communication" },
+        ],
+      },
+      {
+        time: "3:00 PM",
+        scenario: "The auditors ask for proof of twenty payments by tomorrow. Your move?",
+        options: [
+          { text: "Pull the documents tonight, in order", trait: "Efficiency" },
+          { text: "Agree a timetable with them first", trait: "Pragmatism" },
+        ],
+      },
+      {
+        time: "5:00 PM",
+        scenario: "You have a free hour. How do you use it?",
+        options: [
+          { text: "Build a spreadsheet that does a slow task for you", trait: "Innovation" },
+          { text: "Study for your next qualification exam", trait: "Driven" },
+        ],
+      },
+    ],
+  },
+  "sales-business-development": {
+    startTime: "9:00 AM",
+    moments: [
+      {
+        time: "9:00 AM",
+        scenario: "A big customer hasn't replied in two weeks. What do you do?",
+        options: [
+          { text: "Call them and ask straight out where things stand", trait: "Confidence" },
+          { text: "Send something useful, with no pressure", trait: "Empathy" },
+        ],
+      },
+      {
+        time: "11:00 AM",
+        scenario: "A prospect says your product costs too much. How do you respond?",
+        options: [
+          { text: "Ask what they compare it with", trait: "Curiosity" },
+          { text: "Show what it saves them over a year", trait: "Business Acumen" },
+        ],
+      },
+      {
+        time: "1:00 PM",
+        scenario: "You're short of this month's target with a week left. Your plan?",
+        options: [
+          { text: "Call every warm lead on the list", trait: "Driven" },
+          { text: "Focus on the two deals most likely to close", trait: "Strategic" },
+        ],
+      },
+      {
+        time: "3:00 PM",
+        scenario: "A customer asks for a feature you don't have. What do you say?",
+        options: [
+          { text: "Tell them honestly it isn't there yet", trait: "Honesty" },
+          { text: "Pass it to the product team and follow up", trait: "Collaborative" },
+        ],
+      },
+      {
+        time: "5:00 PM",
+        scenario: "You lost a deal today. How do you end the day?",
+        options: [
+          { text: "Ask the buyer what made them choose someone else", trait: "Adaptive" },
+          { text: "Write down what you'd do differently", trait: "Systematic" },
+        ],
+      },
+    ],
+  },
+  "consulting": {
+    startTime: "9:00 AM",
+    moments: [
+      {
+        time: "9:00 AM",
+        scenario: "A client asks why their sales fell. Where do you begin?",
+        options: [
+          { text: "Split the problem into price, volume and mix", trait: "Systematic" },
+          { text: "Interview the people closest to customers", trait: "Research" },
+        ],
+      },
+      {
+        time: "11:00 AM",
+        scenario: "Your data says the client's favourite idea won't work. What do you do?",
+        options: [
+          { text: "Show them the numbers, plainly", trait: "Honesty" },
+          { text: "Find the part of the idea that can work", trait: "Diplomacy" },
+        ],
+      },
+      {
+        time: "1:00 PM",
+        scenario: "Your manager wants the slides for tomorrow, but the analysis isn't finished. Your move?",
+        options: [
+          { text: "Share what you have and flag what's missing", trait: "Pragmatism" },
+          { text: "Work late to finish it properly", trait: "Craftsmanship" },
+        ],
+      },
+      {
+        time: "3:00 PM",
+        scenario: "Two client teams disagree on what the project is for. How do you handle it?",
+        options: [
+          { text: "Get them in one room to agree the question", trait: "Communication" },
+          { text: "Write up both views and let the sponsor choose", trait: "Strategic" },
+        ],
+      },
+      {
+        time: "5:00 PM",
+        scenario: "You have an hour before the train. How do you spend it?",
+        options: [
+          { text: "Read up on the client's industry", trait: "Curiosity" },
+          { text: "Tidy your model so a teammate can use it", trait: "Teamwork" },
+        ],
+      },
+    ],
+  },
+  "core-engineering": {
+    startTime: "9:00 AM",
+    moments: [
+      {
+        time: "9:00 AM",
+        scenario: "A machine on the production line keeps stopping. What's your first step?",
+        options: [
+          { text: "Check the error logs and recent changes", trait: "Analytical" },
+          { text: "Go to the line and watch it run", trait: "Technical" },
+        ],
+      },
+      {
+        time: "11:00 AM",
+        scenario: "A supplier's part is slightly outside the drawing's tolerance. Do you accept it?",
+        options: [
+          { text: "Reject it: the spec is the spec", trait: "Quality" },
+          { text: "Test whether it still works safely, then decide", trait: "Pragmatism" },
+        ],
+      },
+      {
+        time: "1:00 PM",
+        scenario: "Your design is 10% over its cost target. What do you change?",
+        options: [
+          { text: "Simplify the part and use fewer pieces", trait: "Innovation" },
+          { text: "Look for a cheaper material that's still safe", trait: "Resourceful" },
+        ],
+      },
+      {
+        time: "3:00 PM",
+        scenario: "A technician says your new procedure is hard to follow on the floor. Your response?",
+        options: [
+          { text: "Walk through it with them and rewrite it", trait: "Collaborative" },
+          { text: "Explain why each step matters", trait: "Communication" },
+        ],
+      },
+      {
+        time: "5:00 PM",
+        scenario: "There's a near-miss safety report from today. What do you do?",
+        options: [
+          { text: "Stop and find the cause before the next shift", trait: "Cautious" },
+          { text: "Write it up and fix it in the weekly review", trait: "Systematic" },
+        ],
+      },
+    ],
+  },
+  "ux-design": {
+    startTime: "9:00 AM",
+    moments: [
+      {
+        time: "9:00 AM",
+        scenario: "Users keep giving up halfway through sign-up. Where do you start?",
+        options: [
+          { text: "Watch recordings of people trying it", trait: "User Empathy" },
+          { text: "Check the numbers for the step where they leave", trait: "Analytical" },
+        ],
+      },
+      {
+        time: "11:00 AM",
+        scenario: "An engineer says your design will take three weeks to build. What do you do?",
+        options: [
+          { text: "Find a simpler version that ships sooner", trait: "Pragmatism" },
+          { text: "Explain why the details matter to users", trait: "Communication" },
+        ],
+      },
+      {
+        time: "1:00 PM",
+        scenario: "You test your new screen with five people. Two get stuck. Your move?",
+        options: [
+          { text: "Change the design and test again", trait: "Adaptive" },
+          { text: "Ask them what they expected to happen", trait: "Curiosity" },
+        ],
+      },
+      {
+        time: "3:00 PM",
+        scenario: "A manager wants the button bigger and brighter. You disagree. What now?",
+        options: [
+          { text: "Show what users did in testing", trait: "Research" },
+          { text: "Try their version and compare", trait: "Collaborative" },
+        ],
+      },
+      {
+        time: "5:00 PM",
+        scenario: "You have a free hour. How do you use it?",
+        options: [
+          { text: "Sketch ideas for a problem you noticed", trait: "Creative" },
+          { text: "Tidy the design files so others can find things", trait: "Craftsmanship" },
+        ],
+      },
+    ],
+  },
 };
 
 interface TraitScore {
@@ -325,6 +550,11 @@ export default function DayInLifePage() {
     "digital-marketing",
     "architecture-planning",
     "business-entrepreneurship",
+    "finance-accounting",
+    "sales-business-development",
+    "consulting",
+    "core-engineering",
+    "ux-design",
   ];
 
   const handleCareerSelect = (careerSlug: CareerSlug) => {
@@ -657,7 +887,7 @@ export default function DayInLifePage() {
     };
 
     const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-    const shareMessage = `I spent a day as a ${career.shortTitle}! My work style: ${topTrait?.trait || "curious"}. Try it:`;
+    const shareMessage = `I spent a day in ${career.shortTitle}! My work style: ${topTrait?.trait || "curious"}. Try it:`;
 
     return (
       <>
@@ -676,7 +906,7 @@ export default function DayInLifePage() {
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-              You Spent a Day as a{" "}
+              You spent a day in{" "}
               <span style={{ color: cluster.accentLight }}>
                 {career.shortTitle}
               </span>
@@ -812,7 +1042,7 @@ export default function DayInLifePage() {
 
               <ShareButton
                 url={shareUrl}
-                title={`I spent a day as a ${career.shortTitle}`}
+                title={`I spent a day in ${career.shortTitle}`}
                 prefilledMessage={shareMessage}
               />
             </div>

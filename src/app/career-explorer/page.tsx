@@ -32,7 +32,7 @@ export default function CareerExplorerPage() {
         if (!extended) return false;
         if (!clusters.has(career.cluster)) return false;
         if (extended.salaryRange.min < minSalary * 1000) return false;
-        if (parseFloat(career.stats.growthRate) < minGrowth) return false;
+        if (minGrowth > 0 && parseFloat(career.stats.growthRate) < minGrowth) return false;
         if (demandLevels.size > 0 && !demandLevels.has(extended.demandLevel))
           return false;
         if (searchQuery) {
@@ -128,7 +128,7 @@ export default function CareerExplorerPage() {
             Explore & Compare Careers
           </h1>
           <p className="text-lg text-blue-100 max-w-2xl">
-            Filter through 20 careers by salary, growth, demand, and skills. Find your perfect career fit or compare multiple paths.
+            Filter through 25 careers by salary, growth, demand, and skills. Find your perfect career fit or compare multiple paths.
           </p>
         </div>
       </section>
@@ -280,7 +280,7 @@ export default function CareerExplorerPage() {
             <div className="mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <p className="text-sm font-medium text-gray-600">
                 Showing <span className="font-semibold text-gray-900">{filteredCareers.length}</span> of{" "}
-                <span className="font-semibold text-gray-900">20</span> careers
+                <span className="font-semibold text-gray-900">{extendedCareerData.length}</span> careers
               </p>
               {compareList.length > 0 && (
                 <div className="flex items-center gap-3 bg-blue-50 px-4 py-2 rounded-lg border border-blue-200">
