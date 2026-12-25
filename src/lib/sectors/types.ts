@@ -11,8 +11,10 @@ export type QuizQuestion = {
   why: string;
   /** The skill it touches, in plain words, for the result. */
   skill: string;
-  /** The day of the plan that works on this skill. */
-  day: number;
+  /** The day of the plan that works on this skill (careers with a Prepare Me). */
+  day?: number;
+  /** What to work on, in one line (careers still on the waitlist, which have no plan yet). */
+  tip?: string;
 };
 
 export type Course = {
@@ -30,11 +32,22 @@ export type Sector = {
   title: string;
   /** For search engines and link previews. */
   metaDescription: string;
+  /** The News tab's heading, e.g. "Product news worth talking about". */
+  newsTitle: string;
   /** Rounds of questions. Taking the quiz again moves to the next round. */
   quiz: QuizQuestion[][];
-  interview: { question: string; checks: string[]; href: string };
+  interview: {
+    question: string;
+    checks: string[];
+    /** Where the practice interview opens (careers with a Prepare Me). */
+    href?: string;
+    /** Careers on the waitlist show a weak and a strong answer instead. */
+    weak?: string;
+    strong?: string;
+  };
   courses: { checked: string; list: Course[] };
-  product: {
+  /** Careers whose Prepare Me is open. The rest have a waitlist instead. */
+  product?: {
     name: string;
     summary: string;
     /** Only companies that Prepare Me really has questions on. */
@@ -54,7 +67,17 @@ export type Sector = {
     /** The one-line version, for the end of articles. */
     price: string;
   };
-  weeks: { week: number; title: string; days: { day: number; title: string }[] }[];
+  /** Careers whose Prepare Me isn't built yet: a box to save a place, tagged with the career. */
+  waitlist?: {
+    /** e.g. "Prepare Me for Fintech" */
+    name: string;
+    summary: string;
+    /** The entry jobs it will cover first. */
+    jobs: string[];
+    /** Optional pointer to PM practice, for careers with product jobs (fintech, software, AI). Keep it modest. */
+    pm?: string;
+  };
+  weeks?: { week: number; title: string; days: { day: number; title: string }[] }[];
   /** Must be the person's exact words, checked against a news report or recording. */
   quote?: { words: string; who: string; where: string };
 };

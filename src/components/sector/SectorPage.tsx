@@ -2,13 +2,9 @@
 
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
 import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
+import WaitlistBox from "./WaitlistBox";
+import { count } from "./count";
 import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
-
-/** Counts the few steps that matter in Google Analytics, which the site already uses.
- *  pm_day1_tap is every Day 1 tap. _taster is the Interview tab (a feel of it), _course is "Start Day 1" (joining the course). */
-function count(event: string) {
-  (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag?.("event", event);
-}
 
 type TabId = "news" | "quiz" | "interview" | "courses";
 const TABS: { id: TabId; label: string; icon: ReactNode }[] = [
@@ -22,7 +18,9 @@ const isTab = (v: string): v is TabId => TABS.some((t) => t.id === v);
 type News = { state: "loading" } | { state: "ready"; items: SectorNews[] } | { state: "none" };
 
 export default function SectorPage({ sector }: { sector: Sector }) {
-  const { weeks } = sector;
+  const { weeks = [] } = sector;
+  const ga = sector.slug === "product-management" ? "pm" : sector.slug.replace(/-/g, "_");
+  const boxName = sector.product?.name ?? sector.waitlist?.name ?? "";
   const dayTitles = Object.fromEntries(weeks.flatMap((w) => w.days).map((d) => [d.day, d.title]));
   const [tab, setTab] = useState<TabId>("news");
   const [news, setNews] = useState<News>({ state: "loading" });
@@ -104,7 +102,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
         </div>
         <div role="tabpanel" id="sector-panel" aria-labelledby={`tab-${tab}`} className="pop overflow-hidden !rounded-xl">
           <div className="min-h-[21rem] p-5 sm:p-7">
-          {tab === "news" && <NewsTab news={news} />}
+          {tab === "news" && <NewsTab news={news} title={sector.newsTitle} />}
           {tab === "quiz" && (
             <QuizTab
               quiz={quiz}
@@ -117,7 +115,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
                 const next = [...answers, picked];
                 setAnswers(next);
                 setPicked(null);
-                if (next.length === quiz.length) count("pm_quiz_done");
+                if (next.length === quiz.length) count(`${ga}_quiz_done`);
               }}
               onRestart={() => {
                 setRound((round + 1) % sector.quiz.length);
@@ -126,7 +124,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
               }}
             />
           )}
-          {tab === "interview" && <InterviewTab sector={sector} />}
+          {tab === "interview" && <InterviewTab sector={sector} onSave={toProduct} />}
           {tab === "courses" && <CoursesTab sector={sector} />}
           </div>
           <div className="flex justify-end border-t-2 border-ink bg-slate-50 p-4 sm:px-7">
@@ -135,7 +133,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
               onClick={() => (nextTab ? open(nextTab.id, true) : toProduct())}
               className="btn btn-primary w-full !py-3 sm:w-auto sm:!px-7"
             >
-              Next: {nextTab ? nextTab.label : sector.product.name}
+              Next: {nextTab ? nextTab.label : boxName}
               <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                 <path d={nextTab ? "m9 6 6 6-6 6" : "m6 9 6 6 6-6"} />
               </svg>
@@ -144,7 +142,8 @@ export default function SectorPage({ sector }: { sector: Sector }) {
         </div>
       </div>
 
-      <ProductBox sector={sector} />
+      {sector.product && <ProductBox product={sector.product} weeks={weeks} />}
+      {sector.waitlist && <WaitlistBox sector={sector.slug} waitlist={sector.waitlist} />}
 
       {sector.quote && (
         <figure className="mx-auto mt-12 max-w-[42rem] text-center text-ink">
@@ -160,7 +159,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
 
 const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "long", timeZone: "Asia/Kolkata" });
 
-function NewsTab({ news }: { news: News }) {
+function NewsTab({ news, title }: { news: News; title: string }) {
   // One story at first, so the Prepare Me box below isn't pushed out of reach on a phone.
   const [all, setAll] = useState(false);
   const list = useRef<HTMLUListElement>(null);
@@ -172,7 +171,7 @@ function NewsTab({ news }: { news: News }) {
   }
   return (
     <>
-      <h2 className="font-display text-2xl font-bold text-ink">Product news worth talking about</h2>
+      <h2 className="font-display text-2xl font-bold text-ink">{title}</h2>
       {news.state === "loading" && (
         <p className="mt-4 text-slate-700" role="status">
           Finding this week&apos;s stories…
@@ -265,10 +264,8 @@ function QuizTab({
               <li key={q.id} className="flex items-start justify-between gap-4 py-3">
                 <span className="text-ink">
                   <span className="font-bold">{q.skill}</span>
-                  {!ok && (
-                    <span className="block text-sm text-slate-700">
-                      Day {q.day}: {dayTitles[q.day]}
-                    </span>
+                  {!ok && (q.day ? dayTitles[q.day] : q.tip) && (
+                    <span className="block text-sm text-slate-700">{q.day ? `Day ${q.day}: ${dayTitles[q.day]}` : q.tip}</span>
                   )}
                 </span>
                 <span className={`flex-none rounded-full border-2 border-ink px-3 py-0.5 text-sm font-bold text-ink ${ok ? "bg-mint" : "bg-violet-100"}`}>
@@ -335,24 +332,72 @@ function QuizTab({
   );
 }
 
-function InterviewTab({ sector }: { sector: Sector }) {
+function InterviewTab({ sector, onSave }: { sector: Sector; onSave: () => void }) {
+  const { interview } = sector;
+  const [shown, setShown] = useState(false);
+  const answers = useRef<HTMLDivElement>(null);
   return (
     <>
       <h2 className="font-display text-2xl font-bold text-ink">Could you answer this out loud?</h2>
-      <p className="font-display mt-4 rounded-2xl bg-lilac p-5 text-xl font-semibold leading-snug text-ink">{sector.interview.question}</p>
+      <p className="font-display mt-4 rounded-2xl bg-lilac p-5 text-xl font-semibold leading-snug text-ink">{interview.question}</p>
       <p className="mt-5 font-bold text-ink">What a good answer covers</p>
       <ul className="mt-2 list-disc space-y-1 pl-5 text-ink">
-        {sector.interview.checks.map((c) => (
+        {interview.checks.map((c) => (
           <li key={c}>{c}</li>
         ))}
       </ul>
-      <p className="mt-5 max-w-[68ch] text-ink">
-        The practice interview has five questions and takes about 6 minutes. Speak or type, and get a score with the one thing to fix first.
-      </p>
-      <a href={sector.interview.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_taster"); }} className="btn btn-lilac mt-5">
-        {PM_OPEN ? "Start the interview" : PM_SAVE}
-      </a>
-      <p className="mt-3 text-sm text-slate-700">{PM_OPEN ? "Free" : `Opens ${PM_OPENS}, free to start`}, for ages 18 and over.</p>
+      {interview.href ? (
+        <>
+          <p className="mt-5 max-w-[68ch] text-ink">
+            The practice interview has five questions and takes about 6 minutes. Speak or type, and get a score with the one thing to fix first.
+          </p>
+          <a href={interview.href} onClick={() => { count("pm_day1_tap"); count("pm_day1_tap_taster"); }} className="btn btn-lilac mt-5">
+            {PM_OPEN ? "Start the interview" : PM_SAVE}
+          </a>
+          <p className="mt-3 text-sm text-slate-700">{PM_OPEN ? "Free" : `Opens ${PM_OPENS}, free to start`}, for ages 18 and over.</p>
+        </>
+      ) : (
+        interview.weak &&
+        interview.strong && (
+          <>
+            {!shown ? (
+              <>
+                <p className="mt-5 max-w-[68ch] text-ink">Say your answer out loud first, then compare it with two others.</p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShown(true);
+                    count(`${sector.slug.replace(/-/g, "_")}_answers_shown`);
+                    requestAnimationFrame(() => answers.current?.focus());
+                  }}
+                  className="btn btn-lilac mt-4"
+                >
+                  Show a weak and a strong answer
+                </button>
+              </>
+            ) : (
+              <div ref={answers} tabIndex={-1} className="mt-6 outline-none">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <div className="rounded-xl border-2 border-ink bg-violet-50 p-4">
+                    <p className="font-bold text-ink">A weak answer</p>
+                    <p className="mt-2 text-ink">{interview.weak}</p>
+                  </div>
+                  <div className="rounded-xl border-2 border-ink bg-mint p-4">
+                    <p className="font-bold text-ink">A strong answer</p>
+                    <p className="mt-2 text-ink">{interview.strong}</p>
+                  </div>
+                </div>
+                <p className="mt-5 max-w-[68ch] text-ink">
+                  {sector.waitlist?.name} will let you practise answers like this out loud and tell you what to fix. It isn&apos;t open yet.
+                </p>
+                <button type="button" onClick={onSave} className="btn btn-lilac mt-4">
+                  {PM_SAVE}
+                </button>
+              </div>
+            )}
+          </>
+        )
+      )}
     </>
   );
 }
@@ -397,8 +442,7 @@ const BOX_TABS: { id: BoxTab; label: string; short: string; icon: ReactNode }[] 
 ];
 
 /** The Prepare Me box: what it is, in four short tabs. The way in sits under the last tab, Get started. */
-function ProductBox({ sector }: { sector: Sector }) {
-  const { product, weeks } = sector;
+function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]>; weeks: NonNullable<Sector["weeks"]> }) {
   const [tab, setTab] = useState<BoxTab>("how");
   const refs = useRef<Partial<Record<BoxTab, HTMLButtonElement | null>>>({});
   const tabRow = useRef<HTMLDivElement>(null);
