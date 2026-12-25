@@ -331,8 +331,9 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     icon: "\u{1F91D}",
     description: "Explore careers in sales and business development, where you find customers, understand what they need and win their trust.",
     heroDescription: "Most companies grow only as fast as they can sell. See what sales and business development teams really do, from the first call with a customer to closing the deal.",
-    // US median pay and 2025-35 growth for wholesale and manufacturing sales representatives, BLS OOH (read 25 Dec 2026).
-    stats: { avgSalary: "$76,460", growthRate: "0%", topRoles: ["Business Development Executive", "Inside Sales Representative", "Field Sales Executive"] },
+    // US median pay and 2025-35 growth for sales managers, BLS OOH (read 25 Dec 2026). Owner chose this over the sales reps
+    // figure ($76,460, 0% growth): https://www.bls.gov/ooh/management/sales-managers.htm
+    stats: { avgSalary: "$148,270", growthRate: "4%", topRoles: ["Business Development Executive", "Inside Sales Representative", "Field Sales Executive"] },
   },
   consulting: {
     slug: "consulting",
