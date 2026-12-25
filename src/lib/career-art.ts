@@ -101,4 +101,8 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
     src: "/images/careers/consulting.webp",
     alt: "A consultant sketches a tree of boxes on a whiteboard while two colleagues think it through over laptops and sticky notes.",
   },
+  "core-engineering": {
+    src: "/images/careers/core-engineering.webp",
+    alt: "On a factory floor, a young engineer measures a machine part while an older technician points at the drawing he holds.",
+  },
 };
