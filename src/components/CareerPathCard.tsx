@@ -50,7 +50,7 @@ export default function CareerPathCard({ career, cluster }: CareerPathCardProps)
         {/* Growth rate badge */}
         <div className="absolute top-3 right-3 z-10">
           <span className="text-xs font-bold px-2 py-1 rounded-full bg-white/90 text-emerald-700">
-            ↑ {career.stats.growthRate}
+            {career.stats.growthRate.startsWith("-") ? "↓" : "↑"} {career.stats.growthRate}
           </span>
         </div>
 

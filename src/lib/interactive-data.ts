@@ -1641,6 +1641,7 @@ export const extendedCareerData: ExtendedCareerData[] = [
 // 5. ROULETTE FUN FACTS
 // ============================================================================
 
+// Facts for clean tech to creative arts are from the US Bureau of Labor Statistics Occupational Outlook Handbook (read 25 Dec 2026).
 export const rouletteFunFacts: Record<CareerSlug, string[]> = {
   // The five below are from the US Bureau of Labor Statistics Occupational Outlook Handbook (read 25 Dec 2026).
   "finance-accounting": [
@@ -1684,24 +1685,20 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
     "Serial entrepreneurs have a 20% success rate vs 10% for first-timers.",
   ],
   "clean-tech": [
-    "Solar panel costs have dropped 90% in the last 10 years—making clean energy competitive.",
-    "A wind turbine produces about 5,000 tonnes of CO2 equivalent offset in its lifetime.",
-    "Electric vehicles now cost less to operate than gas cars when you include maintenance.",
+    "The US government projects solar panel installer jobs to grow 37% from 2025 to 2035, far faster than most jobs.",
+    "In the US, about 42% of wind turbine technicians work directly for wind power companies.",
   ],
   telecommunications: [
-    "5G networks are 100x faster than 4G and pave the way for autonomous vehicles.",
-    "The first mobile phone call was made in 1973—only 50 years ago!",
-    "Submarine cables carry 99% of intercontinental data traffic, buried under oceans.",
+    "In the US, about 61% of telecommunications technicians work for telecom companies.",
+    "Telecom companies employ about 9% of US computer network architects.",
   ],
   "biotech-pharma": [
-    "It takes 10-15 years and $2.6 billion to bring a single drug to market.",
-    "CRISPR gene editing technology has won Nobel Prizes and revolutionized medicine.",
-    "mRNA vaccine technology (COVID) was developed decades before being needed.",
+    "In the US, about 61% of biochemists and biophysicists work at research and development companies.",
+    "Hospitals employ about 22% of US medical scientists.",
   ],
   automotive: [
-    "Electric vehicles have fewer moving parts (20 vs 2,000), so less can break.",
-    "Tesla produced the first mass-market EV with 300+ mile range in 2012.",
-    "Self-driving cars must process 1 terabyte of sensor data per 8 hours of driving.",
+    "The US has about 825,800 automotive service technician and mechanic jobs.",
+    "Car dealers are the largest single employer of US auto technicians, with about 32% of the jobs.",
   ],
   "retail-logistics": [
     "Amazon's supply chain processes 1.7 million parcels per day globally.",
@@ -1719,9 +1716,8 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
     "The average PM juggles 15+ projects and stakeholder groups simultaneously.",
   ],
   "real-estate": [
-    "Real estate accounts for 29% of the world's total asset value.",
-    "The median home price increased 100% over the past 10 years in many markets.",
-    "Real estate agents with social media presence earn 40% more than those without.",
+    "More than half of US real estate agents and brokers are self-employed.",
+    "In the US, local governments employ about 41% of real estate appraisers and assessors.",
   ],
   "law-legal": [
     "The first lawyer in America graduated in 1688—nearly 100 years after colonization.",
@@ -1729,9 +1725,8 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
     "Entertainment lawyers negotiate deals for celebrities worth hundreds of millions.",
   ],
   "fashion-design": [
-    "Fashion design school graduates have a 70% employment rate within 6 months.",
-    "A single fashion show can cost $500K-$5M to produce for established brands.",
-    "Sustainable fashion is growing 3x faster than the traditional fashion industry.",
+    "The US government's job handbook says most US fashion designers work in New York and California.",
+    "About 36% of US fashion designers are self-employed.",
   ],
   "human-resources": [
     "HR professionals reduce employee turnover by 25% on average.",
@@ -1739,9 +1734,8 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
     "Companies with strong HR cultures have 22% lower turnover.",
   ],
   "architecture-planning": [
-    "The tallest building in the world (Burj Khalifa) took 6 years and 22,000 workers.",
-    "BIM (Building Information Modeling) can save construction projects 20% on costs.",
-    "Architects must consider climate, culture, and sustainability in every design.",
+    "Every US state requires architects to be licensed, which usually means passing a registration exam.",
+    "In the US, about 74% of urban and regional planners work for local governments.",
   ],
   "healthcare-management": [
     "Healthcare administrators manage budgets that can exceed $1 billion annually.",
@@ -1749,18 +1743,15 @@ export const rouletteFunFacts: Record<CareerSlug, string[]> = {
     "The healthcare industry is the #2 employer in the US with 20M+ jobs.",
   ],
   "hospitality-management": [
-    "Hotel managers work all shifts, including nights, weekends, and holidays.",
-    "A 5-star hotel can charge $500+ per night and still have high demand.",
-    "Hospitality now embraces AI chatbots for 24/7 customer service.",
+    "Hotels never close, so some hotel managers are on call 24 hours a day.",
+    "The US has about 172,100 meeting, convention and event planner jobs.",
   ],
   "education-social-work": [
-    "Teachers earn 20% less than college graduates in other fields, yet report high satisfaction.",
-    "Social workers help over 20 million people annually in the US.",
-    "EdTech startups are disrupting education faster than traditional institutions adapt.",
+    "Many US teachers work a 10-month school year with a 2-month summer break.",
+    "Every US state requires clinical social workers to be licensed, usually after a master's in social work.",
   ],
   "creative-arts": [
-    "Artists who build personal brands online can reach millions of fans globally.",
-    "NFTs have created a new revenue stream for digital artists ($25B market in 2021).",
-    "Creative industries generate $2.25 trillion in global economic value annually.",
+    "About 63% of US special effects artists and animators are self-employed.",
+    "US employers rely on portfolios when they hire graphic designers.",
   ],
 };

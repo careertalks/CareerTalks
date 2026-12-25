@@ -1,4 +1,14 @@
 import type { CareerSlug } from "@/lib/career-config";
+import { CLEANTECH_SECTOR } from "./cleantech";
+import { TELECOM_SECTOR } from "./telecom";
+import { BIOTECH_SECTOR } from "./biotech";
+import { AUTOMOTIVE_SECTOR } from "./automotive";
+import { REALESTATE_SECTOR } from "./realestate";
+import { FASHION_SECTOR } from "./fashion";
+import { ARCHITECTURE_SECTOR } from "./architecture";
+import { HOSPITALITY_SECTOR } from "./hospitality";
+import { EDUCATION_SECTOR } from "./education";
+import { CREATIVE_SECTOR } from "./creative";
 import { AI_DATA_SECTOR } from "./ai-data";
 import { BUSINESS_SECTOR } from "./business";
 import { CONSULTING_SECTOR } from "./consulting";
@@ -33,4 +43,14 @@ export const sectors: Partial<Record<CareerSlug, Sector>> = {
   consulting: CONSULTING_SECTOR,
   "core-engineering": ENGINEERING_SECTOR,
   "ux-design": UX_SECTOR,
+  "clean-tech": CLEANTECH_SECTOR,
+  "telecommunications": TELECOM_SECTOR,
+  "biotech-pharma": BIOTECH_SECTOR,
+  "automotive": AUTOMOTIVE_SECTOR,
+  "real-estate": REALESTATE_SECTOR,
+  "fashion-design": FASHION_SECTOR,
+  "architecture-planning": ARCHITECTURE_SECTOR,
+  "hospitality-management": HOSPITALITY_SECTOR,
+  "education-social-work": EDUCATION_SECTOR,
+  "creative-arts": CREATIVE_SECTOR,
 };

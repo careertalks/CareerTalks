@@ -158,9 +158,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Clean Tech",
     cluster: "science",
     icon: "\u{1F33F}",
-    description: "Drive impact with careers in green energy and sustainability \u2014 discover growing roles in solar tech, environmental engineering.",
-    heroDescription: "Build a career that saves the planet. From renewable energy engineering to sustainability consulting, discover how to make a real impact while building a recession-proof career.",
-    stats: { avgSalary: "$92,000", growthRate: "28%", topRoles: ["Renewable Energy Engineer", "Sustainability Consultant", "Environmental Scientist"] },
+    description: "Explore careers in solar, wind and sustainability, building the clean energy India is adding every year.",
+    heroDescription: "India is adding solar and wind power fast, and every project needs engineers, analysts and people who can measure a company's emissions honestly. See what project trainees, energy analysts and sustainability analysts really do.",
+    // US median pay and 2025-35 growth for environmental engineers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/architecture-and-engineering/environmental-engineers.htm
+    stats: { avgSalary: "$107,110", growthRate: "6%", topRoles: ["Solar or Wind Project Trainee", "Energy Analyst", "Sustainability Analyst"] },
   },
   "telecommunications": {
     slug: "telecommunications",
@@ -168,9 +169,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Telecom",
     cluster: "tech",
     icon: "\u{1F4E1}",
-    description: "Explore behind-the-scenes careers powering our global networks \u2014 from network support to 5G engineering and beyond.",
-    heroDescription: "The invisible infrastructure that connects the world. Explore careers in 5G networks, satellite communications, IoT, and the technologies keeping billions connected.",
-    stats: { avgSalary: "$98,000", growthRate: "12%", topRoles: ["Network Engineer", "5G Specialist", "RF Engineer"] },
+    description: "Explore careers in mobile and internet networks, from the operations centre to the tower.",
+    heroDescription: "Every call, video and payment on your phone travels through a telecom network. See what network engineers, RF and site engineers and field engineers really do to keep it running.",
+    // US median pay and 2025-35 growth for computer network architects, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/computer-and-information-technology/computer-network-architects.htm
+    stats: { avgSalary: "$134,050", growthRate: "8%", topRoles: ["Network or NOC Engineer", "RF or Site Engineer", "Telecom Field Engineer"] },
   },
   "biotech-pharma": {
     slug: "biotech-pharma",
@@ -178,9 +180,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "BioTech",
     cluster: "science",
     icon: "\u{1F9EC}",
-    description: "Join the health revolution \u2014 see how biotech roles drive breakthroughs in medicine, research, and next-gen therapies.",
-    heroDescription: "At the intersection of biology and technology. Discover careers in gene therapy, pharmaceutical research, clinical trials, and the innovations that are extending and improving human life.",
-    stats: { avgSalary: "$105,000", growthRate: "18%", topRoles: ["Biotech Researcher", "Clinical Data Manager", "Regulatory Affairs Specialist"] },
+    description: "Explore careers in labs, clinical trials and medicine quality, where new treatments are tested and made safely.",
+    heroDescription: "Every medicine is researched, tested in trials and made under strict checks before it reaches a patient. See what research associates, clinical research coordinators and quality and regulatory teams really do.",
+    // US median pay and 2025-35 growth for biological technicians, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/life-physical-and-social-science/biological-technicians.htm
+    stats: { avgSalary: "$57,510", growthRate: "7%", topRoles: ["Research Associate", "Clinical Research Coordinator", "Quality or Regulatory Executive"] },
   },
   "automotive": {
     slug: "automotive",
@@ -188,9 +191,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Automotive",
     cluster: "science",
     icon: "\u{1F697}",
-    description: "Get under the hood of tomorrow\u2019s autos \u2014 uncover career tracks from technicians to engineers in innovative industries.",
-    heroDescription: "The automotive industry is being revolutionized by electric vehicles, autonomous driving, and connected car technology. Explore careers at the cutting edge of transportation.",
-    stats: { avgSalary: "$88,000", growthRate: "16%", topRoles: ["EV Engineer", "Autonomous Systems Developer", "Automotive Designer"] },
+    description: "Explore careers in building cars, two-wheelers and electric vehicles, from the production line to the service centre.",
+    heroDescription: "India makes millions of vehicles a year, and more of them are electric. See what graduate engineer trainees, EV engineers and quality and service engineers really do.",
+    // US median pay and 2025-35 growth for industrial engineers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm
+    stats: { avgSalary: "$102,440", growthRate: "12%", topRoles: ["Graduate Engineer Trainee", "EV or Powertrain Engineer Trainee", "Quality or Service Engineer"] },
   },
   "retail-logistics": {
     slug: "retail-logistics",
@@ -228,9 +232,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Real Estate",
     cluster: "business",
     icon: "\u{1F3E0}",
-    description: "Emerging and rewarding areas are popping up in real estate. Explore top companies, projects, and career options.",
-    heroDescription: "Beyond buying and selling houses. Discover careers in commercial real estate, property technology (PropTech), real estate investment, urban development, and sustainable building.",
-    stats: { avgSalary: "$78,000", growthRate: "10%", topRoles: ["Real Estate Analyst", "Property Manager", "PropTech Developer"] },
+    description: "Explore careers in selling, leasing, managing and valuing homes, offices and shops.",
+    heroDescription: "Buying a home is the biggest purchase most families make, and companies need offices and shops that work. See what sales and leasing executives, property managers and research analysts really do.",
+    // US median pay and 2025-35 growth for property, real estate and community association managers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/management/property-real-estate-and-community-association-managers.htm
+    stats: { avgSalary: "$69,990", growthRate: "4%", topRoles: ["Sales or Leasing Executive", "Property or Facility Executive", "Research or Valuation Analyst"] },
   },
   "law-legal": {
     slug: "law-legal",
@@ -248,9 +253,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Fashion & Tech",
     cluster: "creative",
     icon: "\u{1F457}",
-    description: "Design tomorrow\u2019s trends. See fashion careers from assistant to designer, and the new tech shaping style.",
-    heroDescription: "Where creativity meets commerce and technology. From sustainable fashion and digital design to fashion tech startups and luxury brand management.",
-    stats: { avgSalary: "$65,000", growthRate: "11%", topRoles: ["Fashion Designer", "Textile Technologist", "Fashion Buyer"] },
+    description: "Explore careers in designing, buying and making clothes, from the first sketch to the store shelf.",
+    heroDescription: "Behind every shirt in a store are people who designed it, costed it, ordered it and checked it fits. See what assistant designers, merchandisers and quality teams really do.",
+    // US median pay and 2025-35 growth for fashion designers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/arts-and-design/fashion-designers.htm
+    stats: { avgSalary: "$80,960", growthRate: "0%", topRoles: ["Assistant Fashion Designer", "Merchandiser or Buying Assistant", "Apparel Quality Executive"] },
   },
   "human-resources": {
     slug: "human-resources",
@@ -268,9 +274,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Architecture",
     cluster: "creative",
     icon: "\u{1F3D7}\uFE0F",
-    description: "Imagine and build \u2014 explore careers in architecture and urban planning shaping the cities and homes of tomorrow.",
-    heroDescription: "Design the spaces where people live, work, and dream. From sustainable architecture and smart cities to interior design and landscape planning.",
-    stats: { avgSalary: "$82,000", growthRate: "9%", topRoles: ["Architect", "Urban Planner", "Sustainable Design Consultant"] },
+    description: "Explore careers in designing buildings and planning cities, for the people who will live and work in them.",
+    heroDescription: "Good buildings and cities start with understanding the people, the climate and the rules. See what junior architects, BIM designers and planning assistants really do.",
+    // US median pay and 2025-35 growth for architects, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/architecture-and-engineering/architects.htm
+    stats: { avgSalary: "$99,280", growthRate: "4%", topRoles: ["Junior Architect", "Architectural or BIM Designer", "Planning Assistant"] },
   },
   "healthcare-management": {
     slug: "healthcare-management",
@@ -288,9 +295,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Hospitality",
     cluster: "business",
     icon: "\u{1F3E8}",
-    description: "Create memorable experiences: lead in hospitality from the front desk to hotel management and event planning.",
-    heroDescription: "From luxury hotels to event management, food service to tourism. Build a career creating unforgettable experiences in one of the world\u2019s most dynamic industries.",
-    stats: { avgSalary: "$62,000", growthRate: "12%", topRoles: ["Hotel Manager", "Event Director", "Tourism Consultant"] },
+    description: "Explore careers in hotels, restaurants and events, looking after guests from check-in to the last dance.",
+    heroDescription: "Hotels and events run around the clock, and every guest remembers how they were treated. See what management trainees, front office teams and event coordinators really do.",
+    // US median pay and 2025-35 growth for lodging managers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/management/lodging-managers.htm
+    stats: { avgSalary: "$69,250", growthRate: "4%", topRoles: ["Hotel Management Trainee", "Front Office or Guest Relations Executive", "Event Coordinator"] },
   },
   "education-social-work": {
     slug: "education-social-work",
@@ -298,9 +306,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Education",
     cluster: "creative",
     icon: "\u{1F393}",
-    description: "Make real impact \u2014 grow your career in teaching or social work to educate, inspire, and build better communities.",
-    heroDescription: "Shape the next generation and strengthen communities. Explore careers in teaching, educational technology, school counseling, social work, and nonprofit leadership.",
-    stats: { avgSalary: "$58,000", growthRate: "10%", topRoles: ["Teacher", "EdTech Specialist", "School Counselor"] },
+    description: "Explore careers in teaching and the social sector, helping children and communities learn and do better.",
+    heroDescription: "Teachers and social sector workers change lives one class or family at a time. See what school teachers, NGO programme teams and edtech academic teams really do.",
+    // US median pay and 2025-35 growth for social workers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/community-and-social-service/social-workers.htm
+    stats: { avgSalary: "$61,780", growthRate: "6%", topRoles: ["School Teacher", "NGO Programme Associate", "Edtech Academic Associate"] },
   },
   "creative-arts": {
     slug: "creative-arts",
@@ -308,9 +317,10 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "Creative Arts",
     cluster: "creative",
     icon: "\u{1F3A8}",
-    description: "Bring ideas to life \u2014 discover careers in the creative arts, from design to leadership in culture-shaping campaigns.",
-    heroDescription: "Turn creativity into a career. From UX/UI design and motion graphics to art direction, game design, and creative entrepreneurship.",
-    stats: { avgSalary: "$70,000", growthRate: "14%", topRoles: ["UX/UI Designer", "Art Director", "Motion Designer"] },
+    description: "Explore careers in graphic design, illustration and motion, making ideas people notice and remember.",
+    heroDescription: "Every poster, ad, packet and post was designed by someone who turned a brief into something people notice. See what graphic designers, illustrators and content designers really do.",
+    // US median pay and 2025-35 growth for graphic designers, BLS OOH (read 25 Dec 2026): https://www.bls.gov/ooh/arts-and-design/graphic-designers.htm
+    stats: { avgSalary: "$62,960", growthRate: "-2%", topRoles: ["Graphic Designer", "Illustrator or Motion Designer", "Content Designer"] },
   },
   "finance-accounting": {
     slug: "finance-accounting",
