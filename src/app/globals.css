@@ -619,8 +619,17 @@ body {
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   color: #13221e;
   background-color: #f6f3ff;
-  background-image: radial-gradient(rgba(19, 34, 30, 0.13) 1px, transparent 1px);
-  background-size: 20px 20px;
+  /* The top 160px fades from the opening's paper colour into the lilac and dots,
+     so the two parts of the page meet softly instead of at a hard line. */
+  background-image:
+    linear-gradient(to bottom, #E8ECE4 0, rgba(232, 236, 228, 0) 160px),
+    radial-gradient(rgba(19, 34, 30, 0.13) 1px, transparent 1px);
+  background-size: 100% 160px, 20px 20px;
+  background-repeat: no-repeat, repeat;
+}
+/* No rule under the career opening when the lilac section follows it. */
+section:has(+ .sector) {
+  border-bottom-color: transparent;
 }
 .sector .font-display {
   letter-spacing: -0.015em;

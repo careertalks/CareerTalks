@@ -440,7 +440,7 @@ function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]
 
   return (
     <section className="mt-14" aria-labelledby="product">
-      <h2 id="product" tabIndex={-1} className="scroll-mt-20 outline-none font-display text-4xl font-bold leading-tight text-ink sm:text-5xl">
+      <h2 id="product" tabIndex={-1} className="scroll-mt-20 outline-none font-display text-3xl font-bold leading-tight text-ink sm:text-4xl">
         {product.name}
       </h2>
       <p className="mt-3 max-w-[56ch] text-lg text-slate-700">{product.summary}</p>
