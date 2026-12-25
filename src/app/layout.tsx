@@ -37,7 +37,7 @@ const hanken = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL("https://careertalks.space"),
   title: {
-    default: "CareerTalks | Shape Your Tomorrow, Today",
+    default: "CareerTalks | Find the work that fits you",
     template: "%s | CareerTalks",
   },
   description:
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://careertalks.space",
     siteName: "CareerTalks",
-    title: "CareerTalks | Shape Your Tomorrow, Today",
+    title: "CareerTalks | Find the work that fits you",
     description:
       "Free career guidance for students and young professionals. Explore 25 career paths with real industry insights.",
     images: [
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
         url: "https://careertalks.space/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "CareerTalks — Shape Your Tomorrow, Today",
+        alt: "CareerTalks: find the work that fits you, then get ready for it",
       },
     ],
   },

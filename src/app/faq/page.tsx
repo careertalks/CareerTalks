@@ -9,7 +9,7 @@ const faqs = [
   {
     question: "What if I'm completely confused about my future career?",
     answer:
-      "That's completely normal and honestly the best place to start! Most people don't have their career figured out in school or even in their first job. CareerTalks helps you explore 20 different career paths across tech, business, science, and creative industries. Start by browsing the career clusters, read a few articles that interest you, and you'll naturally start narrowing down your options. There's no pressure to decide everything today.",
+      "That's completely normal and honestly the best place to start! Most people don't have their career figured out in school or even in their first job. CareerTalks helps you explore 25 different career paths across tech, business, science, and creative industries. Start by browsing the career clusters, read a few articles that interest you, and you'll naturally start narrowing down your options. There's no pressure to decide everything today.",
   },
   {
     question: "Is everything really free? What's the catch?",
@@ -17,7 +17,7 @@ const faqs = [
       "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. You can read every article, take the career quiz, and explore all 25 career paths without signing up for anything. Prepare mE, our interview practice app, is a separate product: Week 1 is free, and the full plan is paid. We always say which part is paid before you start.",
   },
   {
-    question: "How do I choose between 20 different career paths?",
+    question: "How do I choose between so many career paths?",
     answer:
       "You don't have to choose just one! Start by looking at our four career clusters (Tech & Data, Business & Commerce, Science & Health, People & Creative) and see which cluster resonates with you. Within each cluster, read the overview pages to understand what each career path involves. You can also take our Career Quiz for personalized suggestions. Remember, many skills transfer between careers, so exploring broadly is actually a good strategy.",
   },

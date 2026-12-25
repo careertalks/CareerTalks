@@ -21,7 +21,7 @@ const tools: Tool[] = [
   },
   {
     name: "Career Quiz",
-    text: "Seven quick questions to narrow 20 careers down to one group.",
+    text: "Seven quick questions that point you to one career to start with.",
     minutes: 3,
     href: "/quiz",
     category: "assessment",
@@ -35,7 +35,7 @@ const tools: Tool[] = [
   },
   {
     name: "Career Explorer",
-    text: "Filter and compare all 20 careers side by side.",
+    text: "Filter careers by pay, growth and skills, and compare them side by side.",
     minutes: 5,
     href: "/career-explorer",
     category: "explorer",

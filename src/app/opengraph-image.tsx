@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
-export const alt = "CareerTalks — Shape Your Tomorrow, Today";
+export const alt = "CareerTalks: find the work that fits you, then get ready for it";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -91,8 +91,8 @@ export default async function Image() {
             alignItems: "center",
           }}
         >
-          <span>Shape Your Tomorrow,</span>
-          <span style={{ color: "#a78bfa" }}>Today</span>
+          <span>Find the work that fits you,</span>
+          <span style={{ color: "#a78bfa" }}>then get ready for it.</span>
         </div>
 
         {/* Subtitle */}

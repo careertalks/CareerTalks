@@ -39,7 +39,7 @@ const tools = [
     name: "Career Explorer",
     href: "/career-explorer",
     time: "5 minutes",
-    text: "Filter and compare all 20 careers side by side.",
+    text: "Filter careers by pay, growth and skills, and compare them side by side.",
   },
   {
     name: "Salary Calculator",
@@ -51,14 +51,14 @@ const tools = [
     name: "Career Quiz",
     href: "/quiz",
     time: "3 minutes",
-    text: "Seven quick questions to narrow 20 careers down to one group.",
+    text: "Seven quick questions that point you to one career to start with.",
   },
 ];
 
 const faqs = [
   "What if I’m completely confused about my future career?",
   "Is everything really free? What’s the catch?",
-  "How do I choose between 20 different career paths?",
+  "How do I choose between so many career paths?",
 ];
 
 function articleHref(a: ArticleMeta) {
