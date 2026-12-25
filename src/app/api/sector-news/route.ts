@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 // Prepare Me picks the stories twice a day and writes the practice question for each. This passes them on, so the
 // browser only talks to our own site. Failed answers aren't kept, so the next visit tries again.
 const SOURCE = `${process.env.PREPARE_ME_URL ?? "https://prepare-me-pink.vercel.app"}/api/sector-news?sector=`;
-const SECTORS = new Set(["product-management", "fintech", "software-development", "ai-data-science", "digital-marketing", "human-resources", "business-entrepreneurship"]);
+const SECTORS = new Set(["product-management", "fintech", "software-development", "ai-data-science", "digital-marketing", "human-resources", "business-entrepreneurship", "healthcare-management", "law-legal", "retail-logistics"]);
 
 export async function GET(req: Request) {
   const sector = new URL(req.url).searchParams.get("sector") ?? "";
