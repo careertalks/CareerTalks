@@ -22,7 +22,7 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
           <span className="text-ink">{career.shortTitle}</span>
         </nav>
 
-        <div className={art ? "grid gap-8 md:grid-cols-[1fr_minmax(0,360px)] md:items-center" : ""}>
+        <div className={art ? "grid gap-8 md:grid-cols-[1fr_minmax(0,400px)] md:items-center" : ""}>
         <div>
         <p className="text-sm font-semibold flex items-center gap-2" style={{ color: cluster.accent }}>
           <span className="w-2 h-2 rounded-full" style={{ background: cluster.accent }} aria-hidden />
@@ -42,22 +42,21 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
             <dd className="mt-0.5 font-semibold text-ink">{career.stats.avgSalary} a year</dd>
           </div>
           <div>
-            <dt className="text-sm text-ink-soft">
-              Common starting roles <HandNote className="text-forest text-[1.2rem] ml-1">where most people begin</HandNote>
-            </dt>
+            <dt className="text-sm text-ink-soft">Common starting roles</dt>
             <dd className="mt-0.5 font-semibold text-ink">{career.stats.topRoles.join(", ")}</dd>
+            <dd><HandNote className="text-forest text-[1.2rem]">where most people begin</HandNote></dd>
           </div>
         </dl>
         </div>
         {art && (
-          <div className="overflow-hidden rounded-lg border border-sage bg-sage-light aspect-[4/3]">
+          <div className="hero-art aspect-[4/3]">
             <Image
               src={art.src}
               alt={art.alt}
               width={1200}
               height={900}
               priority
-              sizes="(min-width: 768px) 360px, 100vw"
+              sizes="(min-width: 768px) 400px, 100vw"
               className="h-full w-full object-cover"
             />
           </div>

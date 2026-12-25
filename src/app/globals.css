@@ -669,3 +669,10 @@ body {
 .sector .btn-primary { background: #f2b33d; }
 .sector .btn-lilac { background: #d9ccff; }
 }
+
+/* Career page picture: no frame. The watercolour's grey edges fade into the page paper,
+   so the drawing sits on the page like a painting on the same sheet. */
+.hero-art {
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 70%, transparent 100%);
+}
