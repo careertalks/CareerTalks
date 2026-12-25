@@ -3,6 +3,7 @@
 import { KeyboardEvent, ReactNode, useEffect, useRef, useState } from "react";
 import type { QuizQuestion, Sector, SectorNews } from "@/lib/sectors/types";
 import WaitlistBox from "./WaitlistBox";
+import { HowPanel, LearnPanel, MonthCard, NextBar, useBoxTabs } from "./BoxTabs";
 import { count } from "./count";
 import { PM_OPEN, PM_OPENS, PM_SAVE } from "@/lib/prepare-me";
 
@@ -433,36 +434,9 @@ function CoursesTab({ sector }: { sector: Sector }) {
   );
 }
 
-type BoxTab = "how" | "learn" | "months" | "start";
-const BOX_TABS: { id: BoxTab; label: string; short: string; icon: ReactNode }[] = [
-  { id: "how", label: "How it works", short: "How", icon: <path d="M4 6h16M4 12h10M4 18h6M17 15l3 3-3 3" /> },
-  { id: "learn", label: "What you'll learn", short: "Learn", icon: <path d="M3 8l9-4 9 4-9 4-9-4Zm4 2v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5" /> },
-  { id: "months", label: "Month by month", short: "Months", icon: <path d="M5 5h14v15H5zM5 10h14M9 3v4M15 3v4" /> },
-  { id: "start", label: "Get started", short: "Start", icon: <path d="M8 5v14l11-7L8 5Z" /> },
-];
-
 /** The Prepare Me box: what it is, in four short tabs. The way in sits under the last tab, Get started. */
 function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]>; weeks: NonNullable<Sector["weeks"]> }) {
-  const [tab, setTab] = useState<BoxTab>("how");
-  const refs = useRef<Partial<Record<BoxTab, HTMLButtonElement | null>>>({});
-  const tabRow = useRef<HTMLDivElement>(null);
-  const next = BOX_TABS[BOX_TABS.findIndex((t) => t.id === tab) + 1];
-  /** From the Next button: open the next tab, and bring the tabs back into view if the reader has scrolled past them. */
-  function go(id: BoxTab) {
-    setTab(id);
-    refs.current[id]?.focus({ preventScroll: true });
-    const top = tabRow.current?.getBoundingClientRect().top ?? 0;
-    if (top < 80) tabRow.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  }
-  function onKey(e: KeyboardEvent) {
-    const i = BOX_TABS.findIndex((t) => t.id === tab);
-    const to = { ArrowRight: i + 1, ArrowLeft: i - 1 + BOX_TABS.length, Home: 0, End: BOX_TABS.length - 1 }[e.key];
-    if (to === undefined) return;
-    e.preventDefault();
-    const id = BOX_TABS[to % BOX_TABS.length].id;
-    setTab(id);
-    refs.current[id]?.focus();
-  }
+  const { tab, go, next, row } = useBoxTabs("About Prepare Me");
 
   return (
     <section className="mt-14" aria-labelledby="product">
@@ -471,69 +445,15 @@ function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]
       </h2>
       <p className="mt-3 max-w-[56ch] text-lg text-slate-700">{product.summary}</p>
 
-      <div ref={tabRow} role="tablist" aria-label="About Prepare Me" onKeyDown={onKey} className="mt-6 grid scroll-mt-24 grid-cols-4 gap-1.5 px-3 sm:gap-2 sm:px-5">
-        {BOX_TABS.map((t) => {
-          const on = t.id === tab;
-          return (
-            <button
-              key={t.id}
-              ref={(el) => {
-                refs.current[t.id] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`box-${t.id}`}
-              aria-selected={on}
-              aria-controls="box-panel"
-              aria-label={t.label}
-              tabIndex={on ? 0 : -1}
-              onClick={() => setTab(t.id)}
-              className={`relative flex cursor-pointer flex-col items-center gap-1 rounded-t-2xl border-2 border-b-0 border-ink px-1 pb-2.5 pt-2 text-center text-[0.8125rem] font-bold leading-tight sm:text-base ${
-                on ? "z-10 -mb-0.5 bg-white pb-3 text-ink" : "bg-lilac text-ink"
-              }`}
-            >
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                {t.icon}
-              </svg>
-              <span className="sm:hidden">{t.short}</span>
-              <span className="hidden sm:inline">{t.label}</span>
-            </button>
-          );
-        })}
-      </div>
+      {row}
 
       <div className="pop overflow-hidden !rounded-xl text-ink">
         <div role="tabpanel" id="box-panel" aria-labelledby={`box-${tab}`} className="min-h-[19rem] p-5 sm:p-8">
-          {tab === "how" && (
-            <>
-              <h3 className="text-xl font-bold">One small task a day, about 8 minutes</h3>
-              <ol className="mt-5 grid gap-5 sm:grid-cols-2">
-                {product.how.map((h, i) => (
-                  <li key={h.title} className="flex gap-4">
-                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full border-2 border-ink bg-marigold font-bold text-ink" aria-hidden>
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-bold">{h.title}</p>
-                      <p className="mt-1 text-slate-700">{h.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </>
-          )}
+          {tab === "how" && <HowPanel heading="One small task a day, about 8 minutes" steps={product.how} />}
 
           {tab === "learn" && (
             <>
-              <h3 className="text-xl font-bold">The skills PM interviews test</h3>
-              <dl className="mt-4 divide-y divide-slate-200">
-                {product.learn.map((l) => (
-                  <div key={l.skill} className="py-3 sm:flex sm:gap-6">
-                    <dt className="font-bold text-ink sm:w-48 sm:flex-none">{l.skill}</dt>
-                    <dd className="mt-1 text-slate-700 sm:mt-0">{l.covers}</dd>
-                  </div>
-                ))}
-              </dl>
+              <LearnPanel heading="The skills PM interviews test" rows={product.learn} />
               <h3 className="mt-6 font-bold">Companies you&apos;ll practise on</h3>
               <dl className="mt-2 space-y-1">
                 {product.companies.map((c) => (
@@ -549,20 +469,7 @@ function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]
           {tab === "months" && (
             <ol className="space-y-4">
               {product.months.map((m) => (
-                <li key={m.month} className="rounded-lg border-2 border-ink p-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 className="text-lg font-bold">
-                      Month {m.month}: {m.title}
-                    </h3>
-                    <span className="rounded-full bg-lilac px-3 py-0.5 text-sm font-bold text-ink">{m.when}</span>
-                  </div>
-                  <ul className="mt-2 grid gap-x-6 gap-y-1 text-slate-700 sm:grid-flow-col sm:grid-cols-2 sm:grid-rows-2">
-                    {m.weeks.map((w, i) => (
-                      <li key={w}>
-                        <span className="text-slate-500">Week {(m.month - 1) * 4 + i + 1}:</span> {w}
-                      </li>
-                    ))}
-                  </ul>
+                <MonthCard key={m.month} {...m}>
                   {m.month === 1 && (
                     <details className="group mt-3">
                       <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-bold [&::-webkit-details-marker]:hidden">
@@ -585,7 +492,7 @@ function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]
                       </div>
                     </details>
                   )}
-                </li>
+                </MonthCard>
               ))}
             </ol>
           )}
@@ -610,14 +517,7 @@ function ProductBox({ product, weeks }: { product: NonNullable<Sector["product"]
         </div>
 
         {next ? (
-          <div className="flex justify-end border-t-2 border-ink bg-slate-50 p-4 sm:px-8">
-            <button type="button" onClick={() => go(next.id)} className="btn btn-primary w-full !py-3 sm:w-auto sm:!px-7">
-              Next: {next.label}
-              <svg viewBox="0 0 24 24" className="h-5 w-5 flex-none" fill="none" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="m9 6 6 6-6 6" />
-              </svg>
-            </button>
-          </div>
+          <NextBar label={next.label} onClick={() => go(next.id)} />
         ) : (
           <div className="flex flex-col gap-3 border-t-2 border-ink bg-lilac p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8">
             <p className="text-sm text-ink">{PM_OPEN ? "Free, about 6 minutes. Then ₹299 a month." : `Opens ${PM_OPENS}. Week 1 is free, then ₹299 a month.`} For ages 18 and over.</p>

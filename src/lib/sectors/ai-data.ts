@@ -194,6 +194,41 @@ export const AI_DATA_SECTOR: Sector = {
     summary:
       "We're building Prepare Me for data and AI jobs: one small task a day, explained out loud, with honest feedback on what to fix. It isn't open yet.",
     jobs: ["Data analyst", "Junior data scientist", "Machine learning engineer (entry level)"],
+    plan: {
+      how: [
+        { title: "Learn one idea", text: "A 2-minute lesson, like mean versus median or why a model overfits, with a weak and a strong answer side by side." },
+        { title: "Answer it", text: "One interview question: a SQL query, a number to explain, or a case. Say your answer out loud, or type it." },
+        { title: "See what to fix", text: "Honest feedback on your reasoning and how clearly you explained it, with a score out of 10 you can watch go up." },
+        { title: "Test yourself each week", text: "Each week ends with a mock interview, so you can see how far you've come." },
+      ],
+      learn: [
+        { skill: "SQL", covers: "Joins, GROUP BY and window functions: the queries data analyst tests ask for most." },
+        { skill: "Statistics", covers: "Mean and median, sampling, A/B tests and p-values, in words you can say in an interview." },
+        { skill: "Business cases", covers: "Find why a number moved, choose what to measure, and tell a real change from noise." },
+        { skill: "Machine learning", covers: "Overfitting, data leakage, picking the right metric, and when a simple model is enough." },
+        { skill: "Explaining results", covers: "Tell a manager who isn't a data person what you found in two minutes, and talk about your projects." },
+      ],
+      months: [
+        {
+          month: 1,
+          title: "Analyst basics",
+          weeks: ["SQL you'll be tested on", "Statistics you'll be asked", "Why a number moved", "Your projects and a full mock"],
+          sample: "Orders on a food app fell 12% last Tuesday. What would you check, and in what order?",
+        },
+        {
+          month: 2,
+          title: "Going deeper",
+          weeks: ["Window functions and harder SQL", "A/B tests", "Machine learning basics", "Case questions on real data"],
+          sample: "Your test group bought 1% more than the others. Would you launch the change? What else do you need to know?",
+        },
+        {
+          month: 3,
+          title: "Interview-ready",
+          weeks: ["Python for data (pandas)", "Working with AI models", "Take-home assignments", "The final interviews"],
+          sample: "Your fraud model is 95% accurate. Why might that still be a bad model?",
+        },
+      ],
+    },
     pm: PM_OPEN
       ? "Want to manage AI products instead? You can practise for product manager interviews now."
       : `Want to manage AI products instead? PM practice opens ${PM_OPENS}.`,

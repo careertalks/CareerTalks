@@ -195,6 +195,41 @@ export const FINTECH_SECTOR: Sector = {
     summary:
       "We're building Prepare Me for fintech jobs: one small task a day, answered out loud, with honest feedback on what to fix. It isn't open yet.",
     jobs: ["Risk and fraud analyst", "Credit analyst", "KYC and compliance analyst"],
+    plan: {
+      how: [
+        { title: "Learn one thing", text: "A 2-minute lesson, like why a UPI payment fails or how a lender reads a credit report, with a weak and a strong answer side by side." },
+        { title: "Answer it", text: "One interview question or case. Say your answer out loud, or type it, as you would in the room." },
+        { title: "See what to fix", text: "Honest feedback on your reasoning and how clearly you explained it, with a score out of 10 you can watch go up." },
+        { title: "Test yourself each week", text: "Each week ends with a mock interview, so you can see how far you've come." },
+      ],
+      learn: [
+        { skill: "How money moves", covers: "UPI, cards, bank transfers, loans and KYC, explained simply enough that you can explain them back." },
+        { skill: "Fraud and risk", covers: "Spot fraud patterns and mule accounts, weigh blocked fraud against blocked genuine customers, and say which rule you'd change." },
+        { skill: "Credit", covers: "Judge a borrower with little credit history, and do EMI and interest maths quickly and out loud." },
+        { skill: "Working with data", covers: "Excel and basic SQL, and finding out why a number like late repayments went up." },
+        { skill: "Rules and your story", covers: "RBI rules in plain words, \u201cwhy fintech?\u201d, and stories from your own life." },
+      ],
+      months: [
+        {
+          month: 1,
+          title: "The basics",
+          weeks: ["How payments and loans work", "Fraud and risk", "Credit decisions", "Your stories and a full mock"],
+          sample: "A customer says \u20b92,000 left their account but the shop never got it. What probably happened, and what do you tell them?",
+        },
+        {
+          month: 2,
+          title: "Real cases",
+          weeks: ["KYC and compliance", "Excel and SQL questions", "Case interviews", "Fraud and credit rounds, start to finish"],
+          sample: "Your fraud rule blocks 300 genuine customers a day. Do you loosen it? What would you want to know first?",
+        },
+        {
+          month: 3,
+          title: "Interview-ready",
+          weeks: ["RBI rules that change the job", "How lenders use AI models", "Your applications", "The final interviews"],
+          sample: "A new model approves loans faster but turns down more first-time borrowers. Is that a problem?",
+        },
+      ],
+    },
     pm: PM_OPEN
       ? "Want a product manager job at a fintech company? You can practise for that now."
       : `Want a product manager job at a fintech company? PM practice opens ${PM_OPENS}.`,

@@ -76,6 +76,13 @@ export type Sector = {
     jobs: string[];
     /** Optional pointer to PM practice, for careers with product jobs (fintech, software, AI). Keep it modest. */
     pm?: string;
+    /** What it will be, in the same tabs as PM's box. Planned, so no dates and no company names. */
+    plan?: {
+      how: { title: string; text: string }[];
+      learn: { skill: string; covers: string }[];
+      /** sample: one real question from that month, so readers can judge the level. */
+      months: { month: number; title: string; weeks: string[]; sample: string }[];
+    };
   };
   weeks?: { week: number; title: string; days: { day: number; title: string }[] }[];
   /** Must be the person's exact words, checked against a news report or recording. */

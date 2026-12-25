@@ -192,6 +192,41 @@ export const SOFTWARE_SECTOR: Sector = {
     summary:
       "We're building Prepare Me for software jobs: one small task a day, explained out loud, with honest feedback on what to fix. It isn't open yet.",
     jobs: ["Software developer (fresher roles)", "Software test (QA) engineer", "Full-stack web developer"],
+    plan: {
+      how: [
+        { title: "Learn one pattern", text: "A 2-minute lesson on one idea, like a hash map or two pointers, with a weak and a strong explanation side by side." },
+        { title: "Solve it out loud", text: "One interview problem. Explain your approach before you code, as you would with an interviewer watching." },
+        { title: "See what to fix", text: "Honest feedback on your approach, the edge cases you missed and how clearly you explained, with a score out of 10." },
+        { title: "Test yourself each week", text: "Each week ends with a mock technical round, so you can see how far you've come." },
+      ],
+      learn: [
+        { skill: "Coding problems", covers: "Arrays, strings, hash maps, two pointers, recursion and trees: the patterns behind most fresher coding tests." },
+        { skill: "Explaining as you code", covers: "Say your approach before you type, catch edge cases, and work out how fast it runs (Big O) without guessing." },
+        { skill: "CS basics", covers: "The OOP, DBMS, SQL, operating system and networking questions technical rounds ask freshers." },
+        { skill: "Your projects", covers: "Explain what you built, why you built it that way, and what you'd change now." },
+        { skill: "The HR round", covers: "\u201cTell me about yourself\u201d, \u201cwhy this company?\u201d, and good questions to ask back." },
+      ],
+      months: [
+        {
+          month: 1,
+          title: "Pass the coding test",
+          weeks: ["Coding out loud", "Arrays, strings and hash maps", "Debugging and edge cases", "Your projects and a full mock"],
+          sample: "Find the first letter in a word that doesn't repeat. Tell me your approach before you write any code.",
+        },
+        {
+          month: 2,
+          title: "The technical round",
+          weeks: ["Recursion, trees and graphs", "OOP and DBMS questions", "SQL and APIs", "Service and product company rounds"],
+          sample: "Your college fest's sign-up page takes 8 seconds to load. Walk me through how you'd find out why.",
+        },
+        {
+          month: 3,
+          title: "Interview-ready",
+          weeks: ["Timed rounds", "Simple system design", "Coding with AI tools, and when not to trust them", "The final interviews"],
+          sample: "How would you design a short-link service, like the ones in a WhatsApp forward? Start small.",
+        },
+      ],
+    },
     pm: PM_OPEN
       ? "Want to be a product manager at a tech company instead? You can practise for that now."
       : `Want to be a product manager at a tech company instead? PM practice opens ${PM_OPENS}.`,
