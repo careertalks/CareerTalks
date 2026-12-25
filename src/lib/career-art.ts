@@ -11,7 +11,7 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "software-development": {
     src: "/images/careers/software-development.webp",
-    alt: "Two developers at a shared desk: one sketches a flow on a whiteboard while the other types.",
+    alt: "Two developers at a shared desk: one sketches a flow on a small whiteboard while the other types.",
   },
   telecommunications: {
     src: "/images/careers/telecommunications.webp",
@@ -19,11 +19,11 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "business-entrepreneurship": {
     src: "/images/careers/business-entrepreneurship.webp",
-    alt: "Two young founders pack their first orders into boxes in a small office, one taping a parcel, one on a laptop.",
+    alt: "Two young founders pack their first orders into boxes in a small office, one checking a laptop.",
   },
   "retail-logistics": {
     src: "/images/careers/retail-logistics.webp",
-    alt: "A warehouse supervisor with a scanner walks between tall shelves, chatting with a worker pushing a trolley of parcels.",
+    alt: "A warehouse supervisor walks between tall shelves of boxes, talking with a worker pushing a trolley of parcels.",
   },
   "digital-marketing": {
     src: "/images/careers/digital-marketing.webp",
@@ -39,11 +39,11 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "clean-tech": {
     src: "/images/careers/clean-tech.webp",
-    alt: "Two engineers inspect rows of solar panels on a city rooftop, one with a clipboard, a water tank behind them.",
+    alt: "Two engineers inspect rows of solar panels on a city rooftop, one writing on a clipboard.",
   },
   "healthcare-management": {
     src: "/images/careers/healthcare-management.webp",
-    alt: "At a hospital reception desk, an administrator with a clipboard talks with a nurse while families wait nearby.",
+    alt: "At a hospital reception desk, an administrator with a clipboard talks with a nurse while patients wait nearby.",
   },
   automotive: {
     src: "/images/careers/automotive.webp",
@@ -51,11 +51,11 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "law-legal": {
     src: "/images/careers/law-legal.webp",
-    alt: "A young lawyer in a black coat and white bands goes through a case file with a worried client, law books behind them.",
+    alt: "A young lawyer in a dark suit goes through a document with a worried client, shelves of law books behind them.",
   },
   "fashion-design": {
     src: "/images/careers/fashion-design.webp",
-    alt: "A fashion designer drapes green fabric on a dress form while an older tailor works at a sewing machine.",
+    alt: "A fashion designer pins fabric on a dress form while a tailor works at a sewing machine nearby.",
   },
   "human-resources": {
     src: "/images/careers/human-resources.webp",
@@ -63,11 +63,11 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "architecture-planning": {
     src: "/images/careers/architecture-planning.webp",
-    alt: "Two architects lean over a drawing table as one places a tiny tree on a white model of a house.",
+    alt: "Two architects lean over a drawing table as one places a tiny tree on a white model of a building.",
   },
   "education-social-work": {
     src: "/images/careers/education-social-work.webp",
-    alt: "A teacher on a low stool reads a picture book with a small group of schoolchildren sitting on a mat.",
+    alt: "A teacher reads a picture book with a small group of children sitting on a mat in a bright classroom.",
   },
   "creative-arts": {
     src: "/images/careers/creative-arts.webp",
@@ -83,6 +83,14 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "product-management": {
     src: "/images/careers/product-management.webp",
-    alt: "A product manager talks through app sketches on a wall of sticky notes with a designer and an engineer at a round table.",
+    alt: "A product manager talks through app sketches on a wall of sticky notes with a designer and an engineer at the table.",
+  },
+  "sales-business-development": {
+    src: "/images/careers/sales-business-development.webp",
+    alt: "A saleswoman shows a shop owner something on her tablet across the counter while he listens, arms crossed.",
+  },
+  "ux-design": {
+    src: "/images/careers/ux-design.webp",
+    alt: "A UX designer takes notes while an older woman tries an app on her phone, paper screen sketches on the table between them.",
   },
 };
