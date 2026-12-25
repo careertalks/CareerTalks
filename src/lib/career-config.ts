@@ -133,9 +133,9 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     shortTitle: "FinTech",
     cluster: "tech",
     icon: "\u{1F4B3}",
-    description: "Explore careers in financial analytics, payments innovation, and blockchain technology that are shaping the future of money.",
-    heroDescription: "Where finance meets technology. Unlock career opportunities in digital payments, cryptocurrency, algorithmic trading, and the platforms reshaping how the world handles money.",
-    stats: { avgSalary: "$115,000", growthRate: "20%", topRoles: ["Blockchain Developer", "Financial Analyst", "Product Manager"] },
+    description: "Explore careers in digital payments, lending and fraud prevention at the apps that are changing how India pays, borrows and saves.",
+    heroDescription: "Where finance meets technology. See what people at payments, lending and investing apps really do, from catching fraud to deciding who gets a loan.",
+    stats: { avgSalary: "$115,000", growthRate: "20%", topRoles: ["Risk and Fraud Analyst", "Credit Analyst", "KYC and Compliance Analyst"] },
   },
   "business-entrepreneurship": {
     slug: "business-entrepreneurship",
