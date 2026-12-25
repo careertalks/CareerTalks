@@ -269,6 +269,130 @@ export const careerSources: Record<CareerSlug, CareerSourceConfig> = {
     },
   },
 
+  "finance-accounting": {
+    slug: "finance-accounting",
+    cluster: "business",
+    feeds: [
+      { url: "https://bfsi.economictimes.indiatimes.com/rss/topstories", name: "ET BFSI", type: "news", frequency: "daily", region: "india" },
+      { url: "https://www.business-standard.com/rss/finance-103.rss", name: "Business Standard Finance", type: "news", frequency: "daily", region: "india" },
+      { url: "https://www.taxscan.in/feed", name: "Taxscan", type: "news", frequency: "daily", region: "india" },
+    ],
+    jobKeywords: {
+      primary: ["accountant", "auditor", "financial analyst", "tax", "accounts executive"],
+      india: ["audit associate", "accounts executive", "financial analyst"],
+      exclude: ["director", "VP"],
+      remotiveCategory: "finance",
+      adzunaCategory: "accounting-finance-jobs",
+      adzunaCountries: ["us", "in", "gb"],
+      museCategory: "Accounting",
+    },
+    contentTags: {
+      devto: ["finance", "accounting"],
+      medium: ["finance", "accounting"],
+      newsapiQuery: "audit OR accounting OR GST OR financial results India",
+      subreddits: ["Accounting", "CharteredAccountants", "IndiaInvestments"],
+    },
+  },
+
+  "consulting": {
+    slug: "consulting",
+    cluster: "business",
+    feeds: [
+      { url: "https://economictimes.indiatimes.com/industry/rssfeeds/13352306.cms", name: "ET Industry", type: "news", frequency: "daily", region: "india" },
+      { url: "https://www.business-standard.com/rss/companies-101.rss", name: "Business Standard Companies", type: "news", frequency: "daily", region: "india" },
+      { url: "https://www.livemint.com/rss/companies", name: "Mint Companies", type: "news", frequency: "daily", region: "india" },
+    ],
+    jobKeywords: {
+      primary: ["consultant", "business analyst", "strategy analyst", "research analyst"],
+      india: ["business analyst", "associate consultant", "research analyst"],
+      exclude: ["director", "VP"],
+      remotiveCategory: "all-others",
+      adzunaCategory: "consultancy-jobs",
+      adzunaCountries: ["us", "in", "gb"],
+      museCategory: "Consulting",
+    },
+    contentTags: {
+      devto: ["consulting", "strategy"],
+      medium: ["consulting", "strategy"],
+      newsapiQuery: "management consulting OR business strategy India",
+      subreddits: ["consulting", "MBA", "india"],
+    },
+  },
+
+  "ux-design": {
+    slug: "ux-design",
+    cluster: "creative",
+    feeds: [
+      { url: "https://inc42.com/feed/", name: "Inc42", type: "news", frequency: "daily", region: "india" },
+      { url: "https://yourstory.com/feed", name: "YourStory", type: "news", frequency: "daily", region: "india" },
+    ],
+    jobKeywords: {
+      primary: ["ux designer", "ui designer", "product designer", "ux researcher"],
+      india: ["ux designer", "ui designer", "ux research intern"],
+      exclude: ["director", "VP"],
+      remotiveCategory: "design",
+      adzunaCategory: "creative-design-jobs",
+      adzunaCountries: ["us", "in", "gb"],
+      museCategory: "Design and UX",
+    },
+    contentTags: {
+      devto: ["ux", "design"],
+      medium: ["ux", "design"],
+      newsapiQuery: "UX design OR app redesign OR user experience India",
+      subreddits: ["UXDesign", "userexperience", "UI_Design"],
+    },
+  },
+
+  "sales-business-development": {
+    slug: "sales-business-development",
+    cluster: "business",
+    feeds: [
+      { url: "https://inc42.com/feed/", name: "Inc42", type: "news", frequency: "daily", region: "india" },
+      { url: "https://entrackr.com/rss", name: "Entrackr", type: "news", frequency: "daily", region: "india" },
+      { url: "https://retail.economictimes.indiatimes.com/rss/topstories", name: "ET Retail", type: "news", frequency: "daily", region: "india" },
+    ],
+    jobKeywords: {
+      primary: ["sales", "business development", "inside sales", "account executive", "sales development"],
+      india: ["business development executive", "inside sales", "sales executive"],
+      exclude: ["director", "VP"],
+      remotiveCategory: "sales-business",
+      adzunaCategory: "sales-jobs",
+      adzunaCountries: ["us", "in", "gb"],
+      museCategory: "Sales",
+    },
+    contentTags: {
+      devto: ["sales", "saas"],
+      medium: ["sales", "saas"],
+      newsapiQuery: "B2B sales OR SaaS sales OR business development India",
+      subreddits: ["sales", "salestechniques", "india"],
+    },
+  },
+
+  "core-engineering": {
+    slug: "core-engineering",
+    cluster: "science",
+    feeds: [
+      { url: "https://manufacturing.economictimes.indiatimes.com/rss/topstories", name: "ET Manufacturing", type: "news", frequency: "daily", region: "india" },
+      { url: "https://infra.economictimes.indiatimes.com/rss/topstories", name: "ET Infra", type: "news", frequency: "daily", region: "india" },
+      { url: "https://energy.economictimes.indiatimes.com/rss/topstories", name: "ET EnergyWorld", type: "news", frequency: "daily", region: "india" },
+    ],
+    jobKeywords: {
+      primary: ["mechanical engineer", "electrical engineer", "civil engineer", "design engineer", "graduate engineer trainee"],
+      india: ["graduate engineer trainee", "site engineer", "design engineer"],
+      exclude: ["director", "VP"],
+      remotiveCategory: "all-others",
+      adzunaCategory: "engineering-jobs",
+      adzunaCountries: ["us", "in", "gb"],
+      museCategory: "Engineering",
+    },
+    contentTags: {
+      devto: ["engineering", "manufacturing"],
+      medium: ["engineering", "manufacturing"],
+      newsapiQuery: "manufacturing OR infrastructure OR power plant engineering India",
+      subreddits: ["engineering", "MechanicalEngineering", "civilengineering"],
+    },
+  },
+
   "retail-logistics": {
     slug: "retail-logistics",
     cluster: "business",

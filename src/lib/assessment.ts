@@ -150,6 +150,11 @@ export const assessmentQuestions: AQuestion[] = [
 
 /** Where each career sits on the four scales (+1 is the first pole). */
 const careerStyle: Record<CareerSlug, Record<Axis, number>> = {
+  "finance-accounting": { structure: 0.8, solo: 0.2, analysis: 0.8, depth: 0.4 },
+  "sales-business-development": { structure: -0.4, solo: -0.9, analysis: -0.3, depth: -0.6 },
+  consulting: { structure: 0.0, solo: -0.6, analysis: 0.7, depth: -0.5 },
+  "core-engineering": { structure: 0.6, solo: 0.3, analysis: 0.6, depth: 0.8 },
+  "ux-design": { structure: -0.3, solo: -0.1, analysis: 0.1, depth: 0.3 },
   "ai-data-science": { structure: 0.3, solo: 0.6, analysis: 0.9, depth: 0.7 },
   "software-development": { structure: 0.3, solo: 0.6, analysis: 0.6, depth: 0.6 },
   fintech: { structure: 0.6, solo: 0.1, analysis: 0.7, depth: 0.3 },

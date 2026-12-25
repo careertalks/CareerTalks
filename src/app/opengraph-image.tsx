@@ -106,7 +106,7 @@ export default async function Image() {
           }}
         >
           Free career guidance for students and young professionals.
-          20 career paths, 11 interactive tools, 100% free.
+          25 career paths, 11 interactive tools, 100% free.
         </div>
 
         {/* Bottom badge */}

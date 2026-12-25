@@ -97,6 +97,36 @@ export interface CareerNote {
 }
 
 export const careerNotes: Record<CareerSlug, CareerNote> = {
+  "finance-accounting": {
+    suits: "you are careful with numbers and like things to add up exactly",
+    day: "Checking accounts and records, preparing tax and audit work, and explaining what the numbers say about a business.",
+    hard: "Busy seasons around year-end and tax deadlines mean long hours, and small mistakes matter.",
+    tryThis: "Download one listed company's annual report and find its sales, its profit and how much cash it has.",
+  },
+  "sales-business-development": {
+    suits: "you enjoy talking to new people and don't mind hearing no",
+    day: "Finding possible customers, calling and meeting them, understanding what they need, and following up until they decide.",
+    hard: "Most calls end in no, and pay often depends on targets, so some months are stressful.",
+    tryThis: "Pick a product you like and explain to a friend, in two minutes, why they should buy it. Ask them what nearly made them say no.",
+  },
+  consulting: {
+    suits: "you like breaking big, messy problems into smaller ones and presenting a clear answer",
+    day: "Gathering facts and numbers, building slides and spreadsheets, and talking to clients about what to do next.",
+    hard: "Deadlines are tight, travel can be frequent, and getting in usually means passing several case interviews.",
+    tryThis: "Ask yourself why a shop near you is busier than the one next to it, and list three things you'd check to find out.",
+  },
+  "core-engineering": {
+    suits: "you like knowing how machines, circuits or buildings work, and why they fail",
+    day: "Designing and checking parts or plans, solving problems on a factory floor or site, and making sure work is safe and on time.",
+    hard: "Sites and plants can be far from cities, and the job asks you to keep your engineering basics sharp years after college.",
+    tryThis: "Take apart something broken at home, like an old fan or charger, and write down what each part does.",
+  },
+  "ux-design": {
+    suits: "you notice when an app is confusing and want to know why",
+    day: "Talking to users, sketching and testing screens, and agreeing with product managers and developers on what to build.",
+    hard: "You'll need a portfolio to get hired, and your work is judged by how real people use it, not by how it looks.",
+    tryThis: "Watch a family member use an app they find hard, without helping. Note every place they get stuck.",
+  },
   "ai-data-science": {
     suits: "you like working out why something happened, and you don't mind checking the same numbers twice",
     day: "Cleaning messy data, testing whether a pattern is real, and explaining the result to people who just want a yes or no.",

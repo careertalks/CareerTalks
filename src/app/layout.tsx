@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     template: "%s | CareerTalks",
   },
   description:
-    "Free career guidance for students and young professionals. Explore 20 career paths, read industry insights, and build your future \u2014 no signups required.",
+    "Free career guidance for students and young professionals. Explore 25 career paths, read industry insights, and build your future \u2014 no signups required.",
   keywords: [
     "career guidance",
     "career paths",
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     siteName: "CareerTalks",
     title: "CareerTalks | Shape Your Tomorrow, Today",
     description:
-      "Free career guidance for students and young professionals. Explore 20 career paths with real industry insights.",
+      "Free career guidance for students and young professionals. Explore 25 career paths with real industry insights.",
     images: [
       {
         url: "https://careertalks.space/opengraph-image",

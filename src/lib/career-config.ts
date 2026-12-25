@@ -18,7 +18,12 @@ export type CareerSlug =
   | "healthcare-management"
   | "hospitality-management"
   | "education-social-work"
-  | "creative-arts";
+  | "creative-arts"
+  | "finance-accounting"
+  | "sales-business-development"
+  | "consulting"
+  | "core-engineering"
+  | "ux-design";
 
 export type Cluster = "tech" | "business" | "science" | "creative";
 
@@ -306,6 +311,61 @@ export const careerConfigs: Record<CareerSlug, CareerConfig> = {
     description: "Bring ideas to life \u2014 discover careers in the creative arts, from design to leadership in culture-shaping campaigns.",
     heroDescription: "Turn creativity into a career. From UX/UI design and motion graphics to art direction, game design, and creative entrepreneurship.",
     stats: { avgSalary: "$70,000", growthRate: "14%", topRoles: ["UX/UI Designer", "Art Director", "Motion Designer"] },
+  },
+  "finance-accounting": {
+    slug: "finance-accounting",
+    title: "Finance & Accounting",
+    shortTitle: "Finance",
+    cluster: "business",
+    icon: "\u{1F9FE}",
+    description: "Explore careers in audit, accounts, tax and financial analysis, where you check the numbers companies run on.",
+    heroDescription: "Every company needs people who keep its money honest and its numbers right. See what audit associates, accountants and financial analysts really do, from checking a balance sheet to building a forecast.",
+    // US median pay and 2025-35 growth for accountants and auditors, BLS Occupational Outlook Handbook (read 25 Dec 2026).
+    stats: { avgSalary: "$83,680", growthRate: "5%", topRoles: ["Audit Associate", "Financial Analyst", "Accounts and Tax Executive"] },
+  },
+  "sales-business-development": {
+    slug: "sales-business-development",
+    title: "Sales & Business Development",
+    shortTitle: "Sales",
+    cluster: "business",
+    icon: "\u{1F91D}",
+    description: "Explore careers in sales and business development, where you find customers, understand what they need and win their trust.",
+    heroDescription: "Most companies grow only as fast as they can sell. See what sales and business development teams really do, from the first call with a customer to closing the deal.",
+    // US median pay and 2025-35 growth for wholesale and manufacturing sales representatives, BLS OOH (read 25 Dec 2026).
+    stats: { avgSalary: "$76,460", growthRate: "0%", topRoles: ["Business Development Executive", "Inside Sales Representative", "Field Sales Executive"] },
+  },
+  consulting: {
+    slug: "consulting",
+    title: "Consulting",
+    shortTitle: "Consulting",
+    cluster: "business",
+    icon: "\u{1F9ED}",
+    description: "Explore careers in consulting, where you break a client's problem into parts, find the facts and recommend what to do.",
+    heroDescription: "Companies hire consultants when a problem is too big or too new to solve alone. See what analysts and associates at consulting and research firms really do, from the first case interview to the client meeting.",
+    // US median pay and 2025-35 growth for management analysts, BLS OOH (read 25 Dec 2026).
+    stats: { avgSalary: "$101,860", growthRate: "10%", topRoles: ["Business Analyst", "Associate Consultant", "Research Analyst"] },
+  },
+  "core-engineering": {
+    slug: "core-engineering",
+    title: "Core Engineering",
+    shortTitle: "Core Engineering",
+    cluster: "science",
+    icon: "\u{2699}\u{FE0F}",
+    description: "Explore careers in mechanical, electrical and civil engineering, designing, building and running the things around us.",
+    heroDescription: "Factories, power plants, roads and buildings all need engineers who understand how things work and why they fail. See what graduate engineer trainees, design engineers and site engineers really do.",
+    // US median pay and 2025-35 growth for mechanical engineers, BLS OOH (read 25 Dec 2026).
+    stats: { avgSalary: "$104,110", growthRate: "11%", topRoles: ["Graduate Engineer Trainee", "Design Engineer", "Site and Production Engineer"] },
+  },
+  "ux-design": {
+    slug: "ux-design",
+    title: "UX Design",
+    shortTitle: "UX Design",
+    cluster: "creative",
+    icon: "\u{270F}\u{FE0F}",
+    description: "Explore careers in UX design, where you make apps and websites easy to use by understanding the people who use them.",
+    heroDescription: "Every app you use was shaped by someone who watched people struggle with it and fixed it. See what UX designers, UI designers and UX researchers really do, from the first sketch to testing with real users.",
+    // US median pay and 2025-35 growth for web and digital interface designers, BLS OOH (read 25 Dec 2026).
+    stats: { avgSalary: "$104,000", growthRate: "6%", topRoles: ["UX Designer", "UI Designer", "UX Researcher"] },
   },
 };
 

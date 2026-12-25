@@ -1642,6 +1642,27 @@ export const extendedCareerData: ExtendedCareerData[] = [
 // ============================================================================
 
 export const rouletteFunFacts: Record<CareerSlug, string[]> = {
+  // The five below are from the US Bureau of Labor Statistics Occupational Outlook Handbook (read 25 Dec 2026).
+  "finance-accounting": [
+    "Accountants and auditors held about 1.6 million jobs in the US in 2025.",
+    "In the US, about 1 in 5 accountants and auditors work at accounting, tax and payroll firms.",
+  ],
+  "sales-business-development": [
+    "Wholesale and manufacturing sales representatives held about 1.57 million jobs in the US in 2025.",
+    "One sales region can cover several states, so some sales reps travel for days or weeks at a time.",
+  ],
+  consulting: [
+    "The US government's job handbook says management analysts are often called management consultants.",
+    "In the US, about 14% of management analysts are self-employed, paid by the hour or by the project.",
+  ],
+  "core-engineering": [
+    "The US Bureau of Labor Statistics calls mechanical engineering one of the broadest engineering fields.",
+    "In the US, the biggest employer of mechanical engineers is engineering and design services firms.",
+  ],
+  "ux-design": [
+    "Web and digital interface designers held about 132,700 jobs in the US in 2025.",
+    "In the US, about 13% of web and digital interface designers are self-employed.",
+  ],
   "ai-data-science": [
     "Data scientists spend 80% of their time cleaning data, not modeling!",
     "The average data scientist changes jobs every 3-4 years due to high demand.",

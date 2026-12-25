@@ -76,7 +76,7 @@ export default function Home() {
 
   return (
     <div className="bg-paper text-ink">
-      {/* ===== HERO: headline + the index of 20 careers ===== */}
+      {/* ===== HERO: headline + the index of 25 careers ===== */}
       <section className="border-b border-sage">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 pt-14 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-20">
           <div className="max-w-xl">
@@ -89,7 +89,7 @@ export default function Home() {
               , then get ready for it.
             </h1>
             <p className="mt-7 text-lg leading-[1.7] text-ink-soft">
-              Plain-spoken guides to 20 careers: what the work is really like, what it
+              Plain-spoken guides to 25 careers: what the work is really like, what it
               pays, and how people get in. Written for students, and for anyone
               thinking about a change.
             </p>
@@ -98,7 +98,7 @@ export default function Home() {
                 href="#careers"
                 className="inline-flex justify-center whitespace-nowrap px-6 py-3.5 rounded-md bg-forest text-paper font-semibold hover:bg-forest-deep transition-colors"
               >
-                Browse the 20 careers
+                Browse the 25 careers
               </Link>
               <Link href="/quiz" className="ink-link font-semibold text-forest sm:whitespace-nowrap">
                 Not sure yet? Take the 3-minute quiz
@@ -116,7 +116,7 @@ export default function Home() {
           {/* The index: the one memorable element on the page */}
           <div id="careers" className="scroll-mt-24">
             <div className="flex items-end justify-between gap-4 pb-4 border-b-2 border-forest-deep">
-              <h2 className="font-display text-2xl text-forest-deep">The 20 careers</h2>
+              <h2 className="font-display text-2xl text-forest-deep">The 25 careers</h2>
               <HandNote className="text-ink-soft whitespace-nowrap text-[1.25rem] -mb-0.5">pick one, read for 10 min</HandNote>
             </div>
             <div className="grid sm:grid-cols-2 gap-x-10">

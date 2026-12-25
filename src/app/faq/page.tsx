@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Is everything really free? What's the catch?",
     answer:
-      "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. You can read every article, take the career quiz, and explore all 20 career paths without signing up for anything. Prepare mE, our interview practice app, is a separate product: Week 1 is free, and the full plan is paid. We always say which part is paid before you start.",
+      "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. You can read every article, take the career quiz, and explore all 25 career paths without signing up for anything. Prepare mE, our interview practice app, is a separate product: Week 1 is free, and the full plan is paid. We always say which part is paid before you start.",
   },
   {
     question: "How do I choose between 20 different career paths?",
@@ -29,7 +29,7 @@ const faqs = [
   {
     question: "How often is new content published?",
     answer:
-      "We publish new articles and guides regularly across all 20 career paths. We also update existing articles when industry trends, salary data, or job market conditions change significantly.",
+      "We publish new articles and guides regularly across all 25 career paths. We also update existing articles when industry trends, salary data, or job market conditions change significantly.",
   },
   {
     question: "How accurate are the salary and growth rate figures?",

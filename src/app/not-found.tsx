@@ -5,7 +5,7 @@ import { HandUnderline, HandNote } from "@/components/HandDrawn";
 export const metadata: Metadata = {
   title: "Page Not Found",
   description:
-    "The page you're looking for doesn't exist. Browse our 20 career paths, take a career quiz, or explore interactive tools.",
+    "The page you're looking for doesn't exist. Browse our 25 career paths, take a career quiz, or explore interactive tools.",
   robots: { index: false, follow: true },
 };
 
@@ -29,7 +29,7 @@ export default function NotFound() {
             Go to the homepage
           </Link>
           <Link href="/#careers" className="ink-link font-semibold text-forest">
-            The 20 careers
+            The 25 careers
           </Link>
           <Link href="/tools" className="ink-link font-semibold text-forest">
             Tools

@@ -40,7 +40,7 @@ export default function AboutPage() {
           </p>
 
           <h2>What you&apos;ll find here</h2>
-          <p>We cover 20 careers in four groups. For each one there are:</p>
+          <p>We cover 25 careers in four groups. For most of them there are:</p>
           <ul>
             <li><strong>Plain guides</strong> to what the work involves day to day.</li>
             <li><strong>Skill roadmaps</strong> that say what to learn, and in what order.</li>
@@ -86,7 +86,7 @@ export default function AboutPage() {
             href="/#careers"
             className="px-6 py-3.5 rounded-md bg-forest text-paper font-semibold hover:bg-forest-deep transition-colors"
           >
-            Browse the 20 careers
+            Browse the 25 careers
           </Link>
           <Link href="/faq" className="ink-link font-semibold text-forest">
             Read the FAQ

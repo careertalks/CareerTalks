@@ -62,7 +62,7 @@ export default function Footer() {
               CareerTalks
             </Link>
             <p className="mt-4 leading-relaxed text-sage/80">
-              Free, plain-spoken guides to 20 careers, for students and for anyone
+              Free, plain-spoken guides to 25 careers, for students and for anyone
               thinking about a change.
             </p>
           </div>

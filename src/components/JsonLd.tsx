@@ -121,7 +121,7 @@ export function EducationalOrganizationJsonLd() {
     name: "CareerTalks",
     url: "https://careertalks.space",
     description:
-      "Free career guidance platform for students and young professionals. Explore 20 career paths with interactive tools, salary guides, and skill roadmaps.",
+      "Free career guidance platform for students and young professionals. Explore 25 career paths with interactive tools, salary guides, and skill roadmaps.",
     logo: {
       "@type": "ImageObject",
       url: "https://careertalks.space/logo.png",

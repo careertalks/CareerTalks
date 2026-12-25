@@ -422,7 +422,7 @@ export default function SalaryCalculator() {
                 onChange={(e) => setSelectedCareer(e.target.value as CareerSlug)}
                 className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
               >
-                {Object.entries(careerConfigs).map(([slug, config]) => (
+                {Object.entries(careerConfigs).filter(([slug]) => SALARY_DATA.some((d) => d.slug === slug)).map(([slug, config]) => (
                   <option key={slug} value={slug}>
                     {config.title}
                   </option>
@@ -497,7 +497,7 @@ export default function SalaryCalculator() {
                   onChange={(e) => setCompareCareer(e.target.value as CareerSlug)}
                   className="w-full mt-3 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
                 >
-                  {Object.entries(careerConfigs).map(([slug, config]) => (
+                  {Object.entries(careerConfigs).filter(([slug]) => SALARY_DATA.some((d) => d.slug === slug)).map(([slug, config]) => (
                     <option key={slug} value={slug}>
                       {config.title}
                     </option>
