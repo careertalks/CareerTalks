@@ -31,7 +31,7 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "real-estate": {
     src: "/images/careers/real-estate.webp",
-    alt: "A property consultant shows a young family around an empty, sunlit flat, pointing to the balcony.",
+    alt: "A property consultant shows a young family around an empty, sunlit flat, pointing towards the balcony.",
   },
   "hospitality-management": {
     src: "/images/careers/hospitality-management.webp",
@@ -71,7 +71,7 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   },
   "creative-arts": {
     src: "/images/careers/creative-arts.webp",
-    alt: "An illustrator draws on a tablet at a desk by a sunny window, artwork pinned on the wall and a cup of chai beside her.",
+    alt: "An illustrator draws on a tablet at a desk by an open window, artwork pinned on the wall and a cup of tea beside her.",
   },
   fintech: {
     src: "/images/careers/fintech.webp",
@@ -92,5 +92,9 @@ export const careerArt: Partial<Record<CareerSlug, { src: string; alt: string }>
   "ux-design": {
     src: "/images/careers/ux-design.webp",
     alt: "A UX designer takes notes while an older woman tries an app on her phone, paper screen sketches on the table between them.",
+  },
+  "finance-accounting": {
+    src: "/images/careers/finance-accounting.webp",
+    alt: "An audit associate ticks through a folder of invoices while an older colleague leans in and points at a page.",
   },
 };
