@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/faq" },
   title: "FAQ",
   description:
     "Answers to common questions about CareerTalks — how to use our free career guidance platform, explore 25 career paths, and make the most of our interactive tools.",

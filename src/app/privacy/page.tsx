@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy",
   description:
     "CareerTalks privacy policy — how we handle your data, what we collect, and your rights as a user of our free career guidance platform.",
@@ -41,10 +42,13 @@ export default function PrivacyPage() {
             collected through analytics.
           </p>
           <p>
-            <strong>Email addresses:</strong> This site doesn&apos;t ask for your
-            email address. If you joined our old email list before, you can
-            unsubscribe through the link in any of those emails, or ask us to
-            delete your address.
+            <strong>Waitlists:</strong> On career pages where Prepare Me isn&apos;t
+            open yet, you can leave a WhatsApp number or an email address to hear
+            when it opens. We save what you leave, with the career you picked, and
+            use it only to tell you when that career opens. Email{" "}
+            <a href="mailto:hello@careertalks.space" className="ink-link">hello@careertalks.space</a>{" "}
+            and we&apos;ll delete it. If you joined our old email list before,
+            you can unsubscribe through the link in any of those emails.
           </p>
           <p>
             <strong>Local storage:</strong> Some interactive tools (quizzes,
@@ -113,8 +117,8 @@ export default function PrivacyPage() {
             Contact
           </h2>
           <p>
-            If you have questions about this privacy policy, please reach out
-            through our social media channels.
+            If you have questions about this privacy policy, email us at{" "}
+            <a href="mailto:hello@careertalks.space" className="ink-link">hello@careertalks.space</a>.
           </p>
         </section>
       </div>

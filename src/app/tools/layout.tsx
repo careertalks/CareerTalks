@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/tools" },
   title: "Tools & Games",
   description:
     "11 free interactive career tools — assessments, quizzes, simulators, and calculators to help you discover your ideal career path. No signup required.",

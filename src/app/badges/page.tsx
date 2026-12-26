@@ -55,9 +55,9 @@ const badges: Badge[] = [
     id: "duel-champion",
     name: "Duel Champion",
     icon: "⚔️",
-    description: "Crowned a career champion",
-    howToUnlock: "Complete a full Career Duels tournament",
-    tool: "Career Duels",
+    description: "Explored a career path, step by step",
+    howToUnlock: "Pick a career in Career Pathways",
+    tool: "Career Pathways",
     toolUrl: "/duels",
   },
   {
@@ -78,6 +78,42 @@ const badges: Badge[] = [
     tool: "Career Explorer",
     toolUrl: "/career-explorer",
   },
+  {
+    id: "assessment-master",
+    name: "Assessment Master",
+    icon: "📊",
+    description: "Completed the Career Assessment",
+    howToUnlock: "Finish the Career Assessment",
+    tool: "Career Assessment",
+    toolUrl: "/assessment",
+  },
+  {
+    id: "day-explorer",
+    name: "Day Explorer",
+    icon: "🎬",
+    description: "Lived through a day in a career",
+    howToUnlock: "Finish a day in Day in the Life",
+    tool: "Day in the Life",
+    toolUrl: "/day-in-life",
+  },
+  {
+    id: "compatibility-checker",
+    name: "Compatibility Checker",
+    icon: "💕",
+    description: "Found your career compatibility match",
+    howToUnlock: "Get a result in Career Compatibility",
+    tool: "Career Compatibility",
+    toolUrl: "/compatibility",
+  },
+  {
+    id: "salary-seeker",
+    name: "Salary Seeker",
+    icon: "💰",
+    description: "Looked at how pay grows in a career",
+    howToUnlock: "Use the Salary Calculator",
+    tool: "Salary Calculator",
+    toolUrl: "/salary-calculator",
+  },
 ];
 
 export default function BadgesPage() {
@@ -92,7 +128,8 @@ export default function BadgesPage() {
     setIsLoading(false);
   }, []);
 
-  const unlockedCount = unlockedBadges.size;
+  // Count only badges shown here, so the total always matches the cards.
+  const unlockedCount = badges.filter((b) => unlockedBadges.has(b.id)).length;
   const totalCount = badges.length;
   const progressPercent = (unlockedCount / totalCount) * 100;
 

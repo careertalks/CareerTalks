@@ -29,7 +29,7 @@ export default function SectorPage({ sector }: { sector: Sector }) {
   const [answers, setAnswers] = useState<number[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
   const [round, setRound] = useState(0);
-  const quiz = sector.quiz[round];
+  const quiz = sector.quiz[round].map(arrange);
   const tabRefs = useRef<Partial<Record<TabId, HTMLButtonElement | null>>>({});
 
   useEffect(() => {
@@ -214,6 +214,21 @@ function NewsTab({ news, title }: { news: News; title: string }) {
       )}
     </>
   );
+}
+
+/**
+ * Moves the best option to a position picked from the question's id. The data files mostly keep the best
+ * option in the middle, which made "always pick the middle one" score full marks. Same id, same order,
+ * so the server and the browser agree.
+ */
+function arrange(q: QuizQuestion): QuizQuestion {
+  let h = 0;
+  for (const c of q.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const n = q.options.length;
+  const target = h % n;
+  const others = q.options.filter((_, i) => i !== q.best);
+  const options = [...others.slice(0, target), q.options[q.best], ...others.slice(target)];
+  return { ...q, options, best: target };
 }
 
 function QuizTab({

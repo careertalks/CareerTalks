@@ -75,7 +75,7 @@ const tools: Tool[] = [
     id: 8,
     emoji: "🔍",
     name: "Career Explorer",
-    tagline: "Filter, compare, and research 20+ careers",
+    tagline: "Filter, compare, and research 25 careers",
     timeEstimate: "~5 min",
     href: "/career-explorer",
   },

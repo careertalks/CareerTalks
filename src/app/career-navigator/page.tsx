@@ -1,5 +1,6 @@
 "use client";
 
+import { unlockBadge } from "@/lib/badges";
 import { useState } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -85,6 +86,7 @@ export default function CareerNavigator() {
       // Check if terminal node
       if (option.nextNode === null) {
         setShowResults(true);
+        unlockBadge("navigator");
       } else {
         setCurrentNodeId(option.nextNode);
       }
@@ -284,7 +286,7 @@ export default function CareerNavigator() {
                   Start Over
                 </button>
                 <Link
-                  href="/careers"
+                  href="/#careers"
                   className="px-6 py-3 rounded-lg font-semibold text-indigo-300 border border-indigo-500/50 hover:border-indigo-400 transition-colors"
                 >
                   Browse All Careers

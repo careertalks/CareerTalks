@@ -1,4 +1,5 @@
 "use client";
+import { unlockBadge } from "@/lib/badges";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -54,6 +55,7 @@ export default function CareerPathwaysPage() {
   const handleCareerSelect = (careerSlug: CareerSlug) => {
     setSelectedCareer(careerSlug);
     setSelectedFork(null);
+    unlockBadge("duel-champion");
   };
 
   // Phase 1: Stream Selection

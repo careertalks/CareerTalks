@@ -1,4 +1,5 @@
 "use client";
+import { unlockBadge } from "@/lib/badges";
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -288,7 +289,10 @@ export default function CareerExplorerPage() {
                     Comparing {compareList.length} career{compareList.length !== 1 ? "s" : ""}
                   </span>
                   <button
-                    onClick={() => setShowComparison(true)}
+                    onClick={() => {
+                      setShowComparison(true);
+                      unlockBadge("explorer");
+                    }}
                     className="px-3 py-1 bg-blue-600 text-white text-sm font-semibold rounded hover:bg-blue-700 transition"
                   >
                     View

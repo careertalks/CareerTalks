@@ -18,7 +18,7 @@ export function WebsiteJsonLd() {
     name: "CareerTalks",
     url: "https://careertalks.space",
     description:
-      "Comprehensive career guidance for 20+ industries. Interactive guides, skill roadmaps, and expert insights to help you find your path.",
+      "Plain-spoken guides to 25 careers. Interactive guides, skill roadmaps, and expert insights to help you find your path.",
     publisher: {
       "@type": "Organization",
       name: "CareerTalks",

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/salary-calculator" },
   title: "Salary Calculator",
   description:
-    "Project your 10-year salary growth across 20 careers in India and globally. Compare earnings, see career level progression, and plan your financial future.",
+    "Project your 10-year salary growth across 25 careers. Compare earnings, see career level progression, and plan your financial future.",
   keywords: [
     "salary calculator",
     "career salary comparison",

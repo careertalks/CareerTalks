@@ -1,5 +1,6 @@
 "use client";
 
+import { unlockBadge } from "@/lib/badges";
 import { useState } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -216,7 +217,7 @@ export default function ZodiacPage() {
                   prefilledMessage={zodiac.shareText}
                 />
                 <Link
-                  href="/careers"
+                  href="/#careers"
                   className="px-6 py-3 rounded-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-700 transition-colors text-center"
                 >
                   Browse All Careers
@@ -276,7 +277,10 @@ export default function ZodiacPage() {
           {zodiacConfigs.map((zodiac, index) => (
             <button
               key={zodiac.sign}
-              onClick={() => setSelectedSign(zodiac.sign)}
+              onClick={() => {
+                setSelectedSign(zodiac.sign);
+                unlockBadge("zodiac-explorer");
+              }}
               className="group relative"
               style={{
                 animation: `slideInUp 0.6s ease-out ${index * 0.05}s both`,

@@ -6,6 +6,7 @@ import { HandUnderline } from "@/components/HandDrawn";
 
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog",
   description:
     "Career insights, industry trends, and practical advice for students and young professionals. Read our latest articles on future-proofing your career.",

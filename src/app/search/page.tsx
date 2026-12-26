@@ -16,10 +16,10 @@ const tools = [
   { name: "Skill Match", description: "Rate your skills and find matching careers", href: "/skill-match", icon: "🧩", time: "~3 min" },
   { name: "Career Pathways", description: "10-year career progressions by high school stream", href: "/duels", icon: "🛤️", time: "~5 min" },
   { name: "Career Navigator", description: "Choose-your-own-adventure career tool", href: "/career-navigator", icon: "🧭", time: "~5 min" },
-  { name: "Career Explorer", description: "Filter and compare 20+ careers side by side", href: "/career-explorer", icon: "🔍", time: "~5 min" },
-  { name: "Day in the Life", description: "Interactive work day simulator for 6 careers", href: "/day-in-life", icon: "🎮", time: "~5 min" },
+  { name: "Career Explorer", description: "Filter and compare 25 careers side by side", href: "/career-explorer", icon: "🔍", time: "~5 min" },
+  { name: "Day in the Life", description: "Interactive work day simulator for 11 careers", href: "/day-in-life", icon: "🎮", time: "~5 min" },
   { name: "Career Compatibility", description: "2-player career compatibility test", href: "/compatibility", icon: "👯", time: "~3 min" },
-  { name: "Salary Calculator", description: "10-year salary projection across 20 careers", href: "/salary-calculator", icon: "💰", time: "~3 min" },
+  { name: "Salary Calculator", description: "10-year salary projection across 25 careers", href: "/salary-calculator", icon: "💰", time: "~3 min" },
 ];
 
 interface SearchResult {

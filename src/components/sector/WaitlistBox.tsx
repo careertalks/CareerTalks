@@ -103,7 +103,7 @@ export default function WaitlistBox({ sector, waitlist }: { sector: string; wait
             </form>
           )}
           <div aria-live="polite">
-            {state === "bad" && <p className="mt-2 text-sm font-bold text-ink">That doesn&apos;t look like an Indian mobile number or an email. Please check it.</p>}
+            {state === "bad" && <p className="mt-2 text-sm font-bold text-ink">That doesn&apos;t look like a WhatsApp number or an email. If you live outside India, put your country code first, like +44.</p>}
             {state === "error" && <p className="mt-2 text-sm font-bold text-ink">It didn&apos;t save. Please try again in a minute.</p>}
           </div>
           <p className="mt-3 text-sm text-ink">

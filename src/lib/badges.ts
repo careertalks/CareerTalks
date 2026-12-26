@@ -77,7 +77,7 @@ export function getBadgeById(
     "duel-champion": {
       name: "Duel Champion",
       icon: "⚔️",
-      description: "Crowned a career champion",
+      description: "Explored a career path, step by step",
     },
     navigator: {
       name: "Pathfinder",

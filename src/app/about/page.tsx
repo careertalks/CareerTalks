@@ -5,9 +5,10 @@ import { ecosystem, buildUtmUrl } from "@/lib/ecosystem-config";
 import { HandUnderline } from "@/components/HandDrawn";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About CareerTalks",
   description:
-    "CareerTalks provides free, comprehensive career guidance for students and young professionals across 20 industries. Learn about our mission and approach.",
+    "CareerTalks provides free, comprehensive career guidance for students and young professionals across 25 careers. Learn about our mission and approach.",
 };
 
 export default function AboutPage() {
@@ -44,16 +45,16 @@ export default function AboutPage() {
           <ul>
             <li><strong>Plain guides</strong> to what the work involves day to day.</li>
             <li><strong>Skill roadmaps</strong> that say what to learn, and in what order.</li>
-            <li><strong>Stories</strong> from people who made their way into the field.</li>
+            <li><strong>Ways in:</strong> the usual routes people take into the field.</li>
             <li><strong>Pay and job-market context</strong>, so you can plan with open eyes.</li>
           </ul>
 
           <h2>The four groups</h2>
           <ul>
             <li><strong>Tech &amp; Data:</strong> AI and data, software, FinTech, telecom, product management.</li>
-            <li><strong>Business &amp; Commerce:</strong> business and startups, retail and logistics, digital marketing, real estate, hospitality.</li>
-            <li><strong>Science &amp; Health:</strong> biotech, clean tech, healthcare, automotive.</li>
-            <li><strong>People &amp; Creative:</strong> law, fashion, HR, architecture, education, creative arts.</li>
+            <li><strong>Business &amp; Commerce:</strong> business and startups, retail and logistics, digital marketing, real estate, hospitality, finance, sales, consulting.</li>
+            <li><strong>Science &amp; Health:</strong> biotech, clean tech, healthcare, automotive, core engineering.</li>
+            <li><strong>People &amp; Creative:</strong> law, fashion, HR, architecture, education, creative arts, UX design.</li>
           </ul>
 
           <h2>What&apos;s free, and what isn&apos;t</h2>
@@ -62,7 +63,7 @@ export default function AboutPage() {
             sign-up. That will not change.
           </p>
           <p>
-            Prepare mE, our interview practice app, is a separate product. Week 1 is free,
+            Prepare Me, our interview practice app, is a separate product. Week 1 is free,
             and after that it costs ₹299 a month. We always say which part is paid before you
             start.
           </p>

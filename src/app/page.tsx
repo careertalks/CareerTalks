@@ -161,7 +161,7 @@ export default function Home() {
       <section className="bg-forest-deep text-paper">
         <div className="max-w-6xl mx-auto px-5 sm:px-8 py-16 sm:py-20 grid lg:grid-cols-[1.2fr_1fr] gap-12 items-center">
           <div className="max-w-xl">
-            <p className="text-marigold font-semibold">Prepare mE, from CareerTalks</p>
+            <p className="text-marigold font-semibold">Prepare Me, from CareerTalks</p>
             <h2 className="mt-3 font-display text-4xl sm:text-[2.75rem] leading-[1.1]">
               Could you pass a product manager interview today?
             </h2>

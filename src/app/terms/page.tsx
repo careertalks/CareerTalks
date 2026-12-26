@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Use",
   description:
     "Terms of use for CareerTalks — guidelines for using our free career guidance platform, content, and interactive tools.",
@@ -120,8 +121,8 @@ export default function TermsPage() {
             Contact
           </h2>
           <p>
-            If you have questions about these terms, please reach out through
-            our social media channels.
+            If you have questions about these terms, email us at{" "}
+            <a href="mailto:hello@careertalks.space" className="ink-link">hello@careertalks.space</a>.
           </p>
         </section>
       </div>

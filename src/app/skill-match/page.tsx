@@ -1,4 +1,5 @@
 "use client";
+import { unlockBadge } from "@/lib/badges";
 import { useState } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -69,6 +70,7 @@ export default function SkillMatchPage() {
 
     setMatches(topMatches);
     setShowResults(true);
+    unlockBadge("skill-seeker");
   };
 
   const getTopSkills = () => {
@@ -390,7 +392,7 @@ export default function SkillMatchPage() {
               ↻ Retake Assessment
             </button>
             <Link
-              href="/careers"
+              href="/#careers"
               className="px-6 py-3 rounded-xl font-semibold text-indigo-600 bg-white border-2 border-indigo-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all text-center"
             >
               Browse All Careers

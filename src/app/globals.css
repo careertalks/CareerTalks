@@ -374,6 +374,12 @@ body {
   border-bottom: 2px solid var(--color-forest-deep);
 }
 
+/* Wide tables scroll sideways on phones instead of pushing the page wider. */
+@media (max-width: 640px) {
+  .article-content table { display: block; overflow-x: auto; }
+  .article-content th, .article-content td { white-space: nowrap; }
+}
+
 /* ===== ANIMATIONS ===== */
 @keyframes slide-up {
   from { transform: translateY(100%); opacity: 0; }

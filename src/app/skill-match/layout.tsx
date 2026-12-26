@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/skill-match" },
   title: "Skill Match",
   description:
     "Rate your skills and find your top 5 career matches. Our free skill-based career matching tool analyzes 8 key competencies to recommend the best career paths for you.",

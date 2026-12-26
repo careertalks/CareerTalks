@@ -1,4 +1,5 @@
 "use client";
+import { unlockBadge } from "@/lib/badges";
 import { useState, useRef } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -52,6 +53,7 @@ export default function CareerRoulettePage() {
     // Simulate animation duration
     setTimeout(() => {
       setSelectedCareerIndex(randomIndex);
+      unlockBadge("roulette-lucky");
       const selectedCareerData = careers[randomIndex];
       const careerFunFacts = rouletteFunFacts[selectedCareerData.slug];
       const randomFact =

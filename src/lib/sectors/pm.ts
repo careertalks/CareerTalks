@@ -231,7 +231,7 @@ export const PM_SECTOR: Sector = {
         provider: "NextLeap",
         programme: "Product Manager Fellowship",
         fee: "\u20b944,990",
-        detail: "Offer price, due to rise after 27 December. 16 weeks, live classes, placement support.",
+        detail: "Offer price. 16 weeks, live classes, placement support.",
         url: "https://nextleap.app/course/product-management-course",
       },
       {

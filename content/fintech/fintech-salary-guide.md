@@ -223,6 +223,8 @@ US has higher purchasing power despite higher absolute spending.
 
 ## Salary Growth Timeline (India)
 
+| Years | Pay | Typical role |
+|-------|-----|--------------|
 | Year 0-1 | ₹8-12L | Junior developer/analyst |
 | Year 2-3 | ₹14-20L | Mid-level specialist |
 | Year 4-5 | ₹22-35L | Senior engineer/PM |

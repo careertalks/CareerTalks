@@ -14,7 +14,7 @@ const faqs = [
   {
     question: "Is everything really free? What's the catch?",
     answer:
-      "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. You can read every article, take the career quiz, and explore all 25 career paths without signing up for anything. Prepare mE, our interview practice app, is a separate product: Week 1 is free, and the full plan is paid. We always say which part is paid before you start.",
+      "Yes, everything on CareerTalks is free: no hidden costs and no content behind paywalls. We believe career guidance is a right, not a privilege. You can read every article, take the career quiz, and explore all 25 career paths without signing up for anything. Prepare Me, our interview practice app, is a separate product: Week 1 is free, and the full plan is paid. We always say which part is paid before you start.",
   },
   {
     question: "How do I choose between so many career paths?",
@@ -49,7 +49,7 @@ const faqs = [
   {
     question: "How can I suggest a career path or topic to cover?",
     answer:
-      "We'd love to hear from you! You can reach out to us through our social media channels. We're always looking to expand our coverage and improve our content based on what readers actually want to learn about.",
+      "We'd love to hear from you! Email us at hello@careertalks.space. We're always looking to expand our coverage and improve our content based on what readers actually want to learn about.",
   },
 ];
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/zodiac" },
   title: "Zodiac Career Match",
   description:
     "Discover career paths aligned with your zodiac sign. A fun, free tool that matches your astrological traits to real career opportunities.",

@@ -1,5 +1,6 @@
 "use client";
 
+import { unlockBadge } from "@/lib/badges";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import CareerPicture from "@/components/CareerPicture";
@@ -73,6 +74,9 @@ function AnswerList({ ranked, answers }: { ranked: Ranked; answers: number[] }) 
 
 
 function Results({ answers, onRestart }: { answers: number[]; onRestart: () => void }) {
+  useEffect(() => {
+    unlockBadge("quiz-master");
+  }, []);
   const ranked = rankCareers(answers);
   const top = ranked[0];
   const runner = ranked[1];
