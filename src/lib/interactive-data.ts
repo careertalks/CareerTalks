@@ -1341,7 +1341,7 @@ export const extendedCareerData: ExtendedCareerData[] = [
   },
   {
     slug: "biotech-pharma",
-    salaryRange: { min: 75000, max: 200000 },
+    salaryRange: { min: 40330, max: 84940 }, // BLS OEWS May 2025, biological technicians: lowest 10% to top 10%, the same job as the page headline
     educationLevels: [
       "Bachelor's in Biology/Chemistry",
       "Master's in Biotechnology",

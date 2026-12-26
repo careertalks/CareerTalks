@@ -17,11 +17,11 @@ For aspiring automotive professionals, understanding these trends is essential �
 
 ## Electrification Is Accelerating — Globally and in India
 
-The global EV market is projected to reach over 25% of all car sales in 2025, with approximately 20.7 million EVs sold worldwide. By 2030, EVs are expected to represent 42% of global car sales. Battery prices have fallen to approximately $80 per kilowatt-hour (kWh) — approaching the threshold where EVs become cost-competitive with combustion vehicles without government subsidies.
+Forecasts expected EVs to pass 25% of global car sales in 2025, or roughly 20 million cars. By 2030, EVs are expected to represent 42% of global car sales. Battery prices have fallen to approximately $80 per kilowatt-hour (kWh) — approaching the threshold where EVs become cost-competitive with combustion vehicles without government subsidies.
 
 **India's EV market is exploding.** EV sales reached 2.3 million units in 2025 (8% of all vehicle registrations), led by electric two-wheelers (1.28 million units) and electric three-wheelers (800,000 units). Electric four-wheelers sold 175,000 units. Consumer interest in EVs is growing rapidly, with industry surveys showing increasing willingness among Indian buyers to consider electric vehicles for their next purchase. The market is projected to reach $164 billion by 2033 at a 57% CAGR.
 
-**Government support is driving investment.** The PM E-DRIVE scheme (₹10,900 crore) subsidizes EV purchases and charging infrastructure (targeting 72,000 new public chargers). The PLI scheme has attracted ₹1.75 lakh crore in total investments, targeting 50 GWh of battery manufacturing capacity by 2030. FAME III, expected by late 2025 or early 2026, will expand support to battery-swapping infrastructure, hydrogen fuel cells, and rural EV adoption.
+**Government support is driving investment.** The PM E-DRIVE scheme (₹10,900 crore) subsidizes EV purchases and charging infrastructure (targeting 72,000 new public chargers). The PLI scheme has attracted ₹1.75 lakh crore in total investments, targeting 50 GWh of battery manufacturing capacity by 2030.
 
 **What this means for your career:** EV engineering talent demand will continue growing for at least the next decade. The skills most in demand: battery system design, BMS development, power electronics, electric motor design, thermal management, and EV software. Professionals with EV expertise command 20-40% salary premiums over traditional automotive engineers. India's developing EV manufacturing ecosystem (from cell manufacturing to vehicle assembly) creates opportunities at every level — from technicians to research scientists.
 

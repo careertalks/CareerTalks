@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
+  openGraph: shareCard("/terms", "Terms of Use", "Terms of use for CareerTalks — guidelines for using our free career guidance platform, content, and interactive tools."),
   title: "Terms of Use",
   description:
     "Terms of use for CareerTalks — guidelines for using our free career guidance platform, content, and interactive tools.",

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
+  openGraph: shareCard("/privacy", "Privacy Policy", "CareerTalks privacy policy — how we handle your data, what we collect, and your rights as a user of our free career guidance platform."),
   title: "Privacy Policy",
   description:
     "CareerTalks privacy policy — how we handle your data, what we collect, and your rights as a user of our free career guidance platform.",

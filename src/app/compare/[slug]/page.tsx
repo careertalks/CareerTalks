@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import {
   careerConfigs,
   clusterConfigs,
@@ -64,6 +65,11 @@ export async function generateMetadata({
     alternates: {
       canonical: `https://careertalks.space/compare/${slug}`,
     },
+    openGraph: shareCard(
+      `/compare/${slug}`,
+      `${configA.shortTitle} vs ${configB.shortTitle}: Career Comparison`,
+      `Compare ${configA.title} and ${configB.title} side by side: pay, growth, top roles, and which fits you better.`,
+    ),
   };
 }
 

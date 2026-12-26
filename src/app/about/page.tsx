@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import Link from "next/link";
 
 import { ecosystem, buildUtmUrl } from "@/lib/ecosystem-config";
@@ -6,6 +7,7 @@ import { HandUnderline } from "@/components/HandDrawn";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
+  openGraph: shareCard("/about", "About CareerTalks", "CareerTalks provides free, comprehensive career guidance for students and young professionals across 25 careers. Learn about our mission and approach."),
   title: "About CareerTalks",
   description:
     "CareerTalks provides free, comprehensive career guidance for students and young professionals across 25 careers. Learn about our mission and approach.",

@@ -45,8 +45,9 @@ export async function generateMetadata({
     },
     openGraph: {
       title: `${config.title} Career Path | CareerTalks`,
-      description: config.description,
+      description,
       type: "website",
+      url: `https://careertalks.space/careers/${career}`,
       ...(careerArt[career as CareerSlug] && {
         images: [
           {

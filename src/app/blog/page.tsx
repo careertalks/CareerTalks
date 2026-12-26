@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 import Link from "next/link";
 import { getArticlesByCategory } from "@/lib/articles";
 import ArticleCard from "@/components/ArticleCard";
@@ -7,6 +8,7 @@ import { HandUnderline } from "@/components/HandDrawn";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
+  openGraph: shareCard("/blog", "Blog", "Career insights, industry trends, and practical advice for students and young professionals. Read our latest articles on future-proofing your career."),
   title: "Blog",
   description:
     "Career insights, industry trends, and practical advice for students and young professionals. Read our latest articles on future-proofing your career.",

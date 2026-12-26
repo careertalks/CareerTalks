@@ -69,11 +69,9 @@ export const metadata: Metadata = {
       },
     ],
   },
+  // Only the card style: X then reads each page's own title, text and picture from its openGraph tags.
   twitter: {
     card: "summary_large_image",
-    title: "CareerTalks",
-    description: "Free career guidance for students and young professionals.",
-    images: ["https://careertalks.space/opengraph-image"],
   },
   alternates: {
     canonical: "https://careertalks.space",

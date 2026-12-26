@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { shareCard } from "@/lib/share";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/salary-calculator" },
+  openGraph: shareCard("/salary-calculator", "Salary Calculator", "Project your 10-year salary growth across 25 careers. Compare earnings, see career level progression, and plan your financial future."),
   title: "Salary Calculator",
   description:
     "Project your 10-year salary growth across 25 careers. Compare earnings, see career level progression, and plan your financial future.",

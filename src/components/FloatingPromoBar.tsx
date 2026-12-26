@@ -37,7 +37,18 @@ export default function FloatingPromoBar() {
     return () => clearInterval(interval);
   }, [targets.length]);
 
-  if (dismissed || targets.length === 0 || isHidden(pathname)) return null;
+  const visible = !dismissed && targets.length > 0 && !isHidden(pathname);
+
+  // While the bar shows, leave room for it at the bottom of the page, so it never covers the last thing on it.
+  useEffect(() => {
+    if (!visible) return;
+    document.body.style.paddingBottom = "56px";
+    return () => {
+      document.body.style.paddingBottom = "";
+    };
+  }, [visible]);
+
+  if (!visible) return null;
 
   const project = targets[currentIndex];
 

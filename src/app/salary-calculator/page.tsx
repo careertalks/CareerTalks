@@ -778,11 +778,12 @@ export default function SalaryCalculator() {
               <div className="space-y-3">
                 {salaryData.levels.map((level, idx) => {
                   const isCurrentLevel = idx === currentLevel;
-                  const yearRange = `Year ${idx * 2}-${(idx + 1) * 2}`;
-                  const salaryRange = `${formatSalary(getSalaryAtYear(salaryData, idx * 2, isIndia), isIndia)} - ${formatSalary(
-                    getSalaryAtYear(salaryData, (idx + 1) * 2, isIndia),
-                    isIndia
-                  )}`;
+                  const last = idx === salaryData.levels.length - 1;
+                  const yearRange = last ? `Year ${idx * 2} and after` : `Year ${idx * 2}-${(idx + 1) * 2}`;
+                  const from = formatSalary(getSalaryAtYear(salaryData, idx * 2, isIndia), isIndia);
+                  const to = formatSalary(getSalaryAtYear(salaryData, (idx + 1) * 2, isIndia), isIndia);
+                  // The top level doesn't grow in these figures, so show one number, not "$172K - $172K".
+                  const salaryRange = from === to ? `About ${from}` : `${from} - ${to}`;
 
                   return (
                     <div
@@ -819,7 +820,7 @@ export default function SalaryCalculator() {
             {/* Growth Summary */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="p-6 rounded-xl bg-green-50 border border-green-200">
-                <p className="text-sm text-gray-600 mb-2">10-Year Earnings</p>
+                <p className="text-sm text-gray-600 mb-2">Pay in year 10</p>
                 <h3 className="text-2xl font-bold text-green-700">
                   {formatSalary(finalSalary, isIndia)}
                 </h3>

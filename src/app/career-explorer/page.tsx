@@ -185,7 +185,7 @@ export default function CareerExplorerPage() {
               {/* Salary Range */}
               <div>
                 <h3 className="text-xs uppercase font-semibold text-gray-500 mb-3">
-                  Minimum Salary
+                  Minimum Salary (US$)
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {SALARY_THRESHOLDS.map((threshold) => (
@@ -357,7 +357,7 @@ export default function CareerExplorerPage() {
                       <div className="mb-4">
                         <div className="flex justify-between items-center mb-2">
                           <span className="text-xs text-gray-600 font-semibold">
-                            Salary Range
+                            Salary Range (US$)
                           </span>
                           <span className="text-xs text-gray-900 font-bold">
                             {formatSalary(extended.salaryRange.min)} -{" "}
@@ -560,7 +560,7 @@ function ComparisonView({
               {/* Salary Range Row */}
               <tr className="bg-white border-b border-gray-200 hover:bg-gray-50">
                 <td className="px-6 py-4 font-semibold text-gray-900">
-                  Salary Range
+                  Salary Range (US$)
                 </td>
                 {comparisons.map((comp) => (
                   <td
@@ -729,7 +729,7 @@ function ComparisonView({
                   <>
                     <div>
                       <span className="font-semibold text-gray-900 block mb-1">
-                        Salary Range
+                        Salary Range (US$)
                       </span>
                       <span className="text-gray-700">
                         {formatSalary(comp.extended.salaryRange.min)} -{" "}

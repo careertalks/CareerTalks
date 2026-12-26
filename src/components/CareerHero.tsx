@@ -12,7 +12,7 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
   const art = careerArt[careerSlug];
 
   return (
-    <section className="bg-paper border-b border-sage">
+    <section className="bg-paper border-b border-sage overflow-x-clip">
       <div className="max-w-[960px] mx-auto px-5 sm:px-8 pt-10 pb-10">
         <nav className="flex items-center gap-2 text-sm text-ink-soft mb-6" aria-label="Breadcrumb">
           <Link href="/" className="ink-link hover:text-ink">Home</Link>
@@ -38,7 +38,7 @@ export default function CareerHero({ career: careerSlug }: { career: CareerSlug 
 
         <dl className="mt-7 grid sm:grid-cols-[auto_1fr] gap-x-10 gap-y-4 border-t border-sage pt-5 max-w-[720px]">
           <div>
-            <dt className="text-sm text-ink-soft">Typical salary (US figure)</dt>
+            <dt className="text-sm text-ink-soft">{career.stats.salaryLabel ?? "Typical salary (US figure)"}</dt>
             <dd className="mt-0.5 font-semibold text-ink">{career.stats.avgSalary} a year</dd>
           </div>
           <div>

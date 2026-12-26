@@ -260,7 +260,7 @@ export default function CareerRoulettePage() {
               {/* Career Details */}
               <div className="grid grid-cols-2 gap-4 mb-8">
                 <div className="bg-slate-700/50 rounded-lg p-4">
-                  <p className="text-gray-400 text-sm mb-1">Median Salary</p>
+                  <p className="text-gray-400 text-sm mb-1">Median salary (US figure)</p>
                   <p className="text-xl font-bold text-emerald-400">
                     {selectedCareer.stats.avgSalary}
                   </p>
